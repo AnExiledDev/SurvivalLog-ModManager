@@ -3,8 +3,8 @@ Preview: images/mod-manager-steam.png
 Required items: Exiled's Toolkit (3857695440). SteamCMD cannot set it; add it on the item page.
 
 Description (Steam BBCode):
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png[/img][/url]
-[img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png[/img]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
+[img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png?v=2[/img]
 
 [h2]Before you subscribe[/h2]
 [list]
