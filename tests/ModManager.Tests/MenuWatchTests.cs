@@ -4,7 +4,7 @@ using Xunit;
 namespace ModManager.Tests;
 
 /// <summary>
-/// The Mods buttons in the Esc menu and on the title screen are placed by Exiled's Toolkit, which fits every mod's
+/// The BepInEx Mods buttons in the Esc menu and on the title screen are placed by Exiled's Toolkit, which fits every mod's
 /// buttons into the menu together. The Mods page must leave the game's pages alone: a button of its own would be
 /// placed outside that fit and push the menu off screen again, and a watcher on a game page wakes on every change the
 /// game makes there. Run in Jint on PageFake.js with fake game frames.
