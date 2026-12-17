@@ -316,7 +316,7 @@
       },
       gmRestartBtn: 'RESTART GAME', gmRestartAsk: 'Restart the game now?', gmRestartYes: 'RESTART NOW',
       gmRestartBody: 'The game closes and Steam opens it again. Your run is saved the same way as when you close the game window.',
-      gmNoRestartBody: 'The game can\'t restart itself this time. It saves your run as it does when you close its window. Then start it again from Steam to use the changes.',
+      gmNoRestartBody: 'The game closes and saves your run, the same as when you close its window. Start it again from Steam to use the changes.',
       gmBadges: { wait: 'NEEDS YOUR CONFIRM', failed: 'NOT LOADED', blocked: 'BLOCKED', overridden: 'DUPLICATE', pending: 'AFTER RESTART', script: 'SCRIPTS' },
       gmWorkshop: 'Workshop', gmLocal: 'Local mod', gmUpdated: day => 'Updated ' + day, gmTurnOn: 'Turn on', gmTurnOff: 'Turn off',
       gmLines: {
@@ -673,7 +673,7 @@
       gmRestartText: (n, f) => n && f ? '你改了 ' + n + ' 处设置，有 ' + f + ' 个刚订阅的 Mod，重启游戏后生效。' : n ? '你改了 ' + n + ' 处设置，重启游戏后生效。' : f ? '有 ' + f + ' 个刚订阅的 Mod，重启游戏后生效。' : 'Mod 的改动在重启游戏后生效。',
       gmRestartBtn: '重启游戏', gmRestartAsk: '现在重启游戏？', gmRestartYes: '立即重启',
       gmRestartBody: '游戏将退出，并通过 Steam 自动重新打开。你的进度会像关闭游戏窗口时一样保存。',
-      gmNoRestartBody: '这次无法自动重启。游戏会像关闭窗口时一样保存你的进度，然后请从 Steam 重新打开游戏，改动才会生效。',
+      gmNoRestartBody: '游戏会像关闭窗口时一样保存你的进度并退出。请从 Steam 重新打开游戏，改动才会生效。',
       gmBadges: { wait: '等待你确认', failed: '没有加载', blocked: '已屏蔽', overridden: '重复的副本', pending: '重启后生效', script: '含脚本' },
       gmWorkshop: '创意工坊', gmLocal: '本地 Mod', gmUpdated: day => '更新于 ' + day, gmTurnOn: '开启', gmTurnOff: '关闭',
       gmLines: {

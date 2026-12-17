@@ -127,11 +127,29 @@ public sealed class WorkshopPageTests
 
         var quitAsk = DrawnAfter(stuck, "fire('click', { target: act('gmRestart') })");
 
-        Assert.Contains("The game can&#39;t restart itself this time.", quitAsk);
+        Assert.Contains("Start it again from Steam to use the changes.", quitAsk);
         stuck.Execute("fire('click', { target: act('gmRestartYes') })");
 
         Assert.Equal("", Posted(stuck, "restartGame"));
         Assert.Equal("slmod|modmanager|quitGame", Posted(stuck, "quitGame"));
+    }
+
+    [Fact]
+    public void A_game_that_sends_no_canRestart_gets_QUIT_GAME_and_never_a_restart()
+    {
+        // Since game 1.2.24402 the game's Mods page has no restart, and its list no longer carries canRestart.
+        var engine = Page(Mods.Replace("\"canRestart\": true,", ""));
+
+        var drawn = KnownFactsTests.Drawn(engine);
+
+        Assert.Contains("QUIT GAME", drawn);
+        Assert.DoesNotContain("RESTART GAME", drawn);
+
+        engine.Execute("fire('click', { target: act('gmRestart') })");
+        engine.Execute("fire('click', { target: act('gmRestartYes') })");
+
+        Assert.Equal("", Posted(engine, "restartGame"));
+        Assert.Equal("slmod|modmanager|quitGame", Posted(engine, "quitGame"));
     }
 
     [Fact]

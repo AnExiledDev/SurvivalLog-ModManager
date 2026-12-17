@@ -133,15 +133,11 @@ internal sealed class GameModControls
     });
 
     /// <summary>
-    /// Restarts the game through Steam. Null when it is on its way out, else why not; the game then stays open, as it
-    /// does on the game's screen, and the page offers to quit instead.
+    /// Says why the game can't restart. Since 1.2.24402 the game has no restart of its own (ModRestart only quits) and
+    /// its Mods page no longer sends canRestart, so the page shows QUIT GAME and only an old page asks for this.
     /// </summary>
     public BilingualText? Restart() => Run("restart the game", () =>
-    {
-        _log("restarting the game for the mod changes");
-
-        return ModRestart.TryRestart() ? null : new BilingualText("The game can't restart itself this time. Quit, then start it again from Steam.", "这次无法自动重启。请退出游戏，然后从 Steam 重新打开。");
-    });
+        new BilingualText("The game can't restart itself. Quit, then start it again from Steam.", "游戏无法自动重启。请退出游戏，然后从 Steam 重新打开。"));
 
     private static readonly BilingualText SettingsLocked = new("The game can't save its mod settings right now.", "游戏现在无法保存 Mod 设置。");
 
