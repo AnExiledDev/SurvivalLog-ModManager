@@ -87,7 +87,7 @@ internal sealed class GameModControls
     {
         if (ScriptMod(key, out var mod) is { } refusal) return refusal;
 
-        if (!ModScriptConsent.CanConfirm(mod)) return new BilingualText("The game won't take a confirm for this mod right now.", "游戏现在不接受对这个 Mod 的确认。");
+        if (!ModScriptConsent.CanConfirm(mod)) return new BilingualText("The game can't confirm this mod's scripts right now.", "游戏现在无法确认这个 Mod 的脚本。");
 
         if (!ModScriptConsent.Confirm(mod, out var error)) return Unsaved(error);
 
