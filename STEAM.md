@@ -3,12 +3,12 @@ Preview: images/mod-manager-steam.png
 Required items: Exiled's Toolkit (3857695440). SteamCMD cannot set it; add it on the item page.
 
 Description (Steam BBCode):
-[url=https://sldb.core-directive.com/en/mods/install/][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png[/img][/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png[/img]
 
 [h2]Before you subscribe[/h2]
 [list]
-[*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://sldb.core-directive.com/en/mods/install/]this guide[/url]. The game's mod menu can't load it.[/*]
+[*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.28.0 or later.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
@@ -46,7 +46,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\mod-manager.log.
 [hr][/hr]
 [h2]简体中文[/h2]
 [list]
-[*]这是一个 BepInEx 模组。请先按[url=https://sldb.core-directive.com/en/mods/install/]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
+[*]这是一个 BepInEx 模组。请先按[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.28.0 或更高版本。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
