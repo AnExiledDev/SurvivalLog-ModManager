@@ -2,7 +2,7 @@
 
 An in-game Mods screen for Survival Log. It lists every BepInEx mod you have installed, shows whether each one loaded, turns mods on or off, installs their updates, and lets you change their settings without leaving the game or opening a .cfg file.
 
-Open it with the BepInEx Mods button in the Esc menu or on the title screen, or set a key for it (`OpenKey`, unbound by default).
+Open it with the Mods button in the Esc menu or on the title screen, or set a key for it (`OpenKey`, unbound by default).
 
 ## Features
 

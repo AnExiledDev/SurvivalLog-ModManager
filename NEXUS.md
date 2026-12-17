@@ -4,7 +4,7 @@ Summary: An in-game Mods screen. See every installed mod, turn mods on or off, c
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/1-save-safe.png[/img][/center]
 
-Mod Manager adds a Mods screen to Survival Log. It lists every BepInEx mod you have installed, shows whether each one loaded, and lets you change their settings, turn them on or off, uninstall them and install their updates, all without opening a .cfg file. Open it with the BepInEx Mods button in the Esc menu or on the title screen, or set a key for it (OpenKey in the config, unbound by default).
+Mod Manager adds a Mods screen to Survival Log. It lists every BepInEx mod you have installed, shows whether each one loaded, and lets you change their settings, turn them on or off, uninstall them and install their updates, all without opening a .cfg file. Open it with the Mods button in the Esc menu or on the title screen, or set a key for it (OpenKey in the config, unbound by default).
 
 [size=5]Main features[/size]
 [list]
@@ -88,7 +88,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-ModManage
 [line]
 [size=5]简体中文[/size]
 
-Mod Manager 为 Survival Log 加入一个模组界面。它列出你安装的每个 BepInEx 模组，显示每个模组是否已加载，并让你修改设置、开启或关闭模组、卸载模组、安装更新，全程不用打开 .cfg 文件。点击 Esc 菜单或标题画面中的「BepInEx 模组」按钮即可打开，也可以为它设置按键（配置中的 OpenKey，默认不绑定）。
+Mod Manager 为 Survival Log 加入一个模组界面。它列出你安装的每个 BepInEx 模组，显示每个模组是否已加载，并让你修改设置、开启或关闭模组、卸载模组、安装更新，全程不用打开 .cfg 文件。点击 Esc 菜单或标题画面中的「模组」按钮即可打开，也可以为它设置按键（配置中的 OpenKey，默认不绑定）。
 
 [size=5]主要功能[/size]
 [list]

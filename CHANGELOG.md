@@ -3,7 +3,6 @@
 ## 0.21.4
 
 - Made for Survival Log 1.2.24330.
-- The Mods button in the Esc menu and on the title screen is now called BepInEx Mods, so you can tell it apart from the game's Mod button.
 
 ## 0.21.3
 

@@ -1,10 +1,11 @@
 using Jint;
+using ModManager.Core;
 using Xunit;
 
 namespace ModManager.Tests;
 
 /// <summary>
-/// The BepInEx Mods buttons in the Esc menu and on the title screen are placed by Exiled's Toolkit, which fits every mod's
+/// The Mods buttons in the Esc menu and on the title screen are placed by Exiled's Toolkit, which fits every mod's
 /// buttons into the menu together. The Mods page must leave the game's pages alone: a button of its own would be
 /// placed outside that fit and push the menu off screen again, and a watcher on a game page wakes on every change the
 /// game makes there. Run in Jint on PageFake.js with fake game frames.
@@ -40,6 +41,14 @@ public class MenuWatchTests
 
         Assert.Equal(0, (int)engine.Evaluate("watched.length").AsNumber());
         Assert.Equal(0, (int)engine.Evaluate("looked.length").AsNumber());
+    }
+
+    /// <summary>The button keeps the name players know it by, in English and in Chinese.</summary>
+    [Fact]
+    public void The_button_is_called_Mods()
+    {
+        Assert.Equal("Mods", ModsButtonLabel.English);
+        Assert.Equal("模组", ModsButtonLabel.Chinese);
     }
 
     private static Engine Page()
