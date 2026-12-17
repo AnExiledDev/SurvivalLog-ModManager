@@ -1,5 +1,5 @@
 Name: Mod Manager
-Summary: An in-game Mods screen. See every installed mod, turn mods on or off, change settings, install updates and browse Nexus mods without leaving the game. It runs your Steam Workshop mods too, and installs BepInEx mods from the Workshop. It also shows which mods clash, finds the mod behind a crash, and warns about mods installed wrong. Needs Exiled's Toolkit.
+Summary: An in-game Mods screen. See every installed mod, turn mods on or off, change settings, install updates and browse Nexus mods without leaving the game. It runs your Steam Workshop mods too, and installs BepInEx mods from the Workshop. It also shows which mods clash, finds the mod behind a crash and spots bad installs. Needs Exiled's Toolkit.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/1-save-safe.png[/img][/center]
