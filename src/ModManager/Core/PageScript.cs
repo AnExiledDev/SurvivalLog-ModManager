@@ -101,6 +101,8 @@ public static class PageScript
         json.Append(",\"dataCheck\":").Append(DataCheckJson(view.DataCheck));
         json.Append(",\"codeCheck\":").Append(CodeCheckJson(view.CodeCheck));
         json.Append(",\"startPlan\":").Append(StartPlanJson(view));
+        json.Append(",\"gameMods\":").Append(GameModsJson(view.Game));
+        json.Append(",\"workshop\":").Append(WorkshopJson(view.Workshop));
 
         return json.Append('}').ToString();
     }
@@ -133,6 +135,7 @@ public static class PageScript
         json.Append(",\"errors\":").Append(List(mod.Errors, ErrorJson));
         json.Append(",\"install\":").Append(InstallJson(mod.Install));
         json.Append(",\"rollback\":").Append(RollbackJson(mod.Rollback, mod.Version));
+        json.Append(",\"workshop\":").Append(mod.Workshop is { } workshop ? "{\"id\":" + Str(workshop.ItemId.ToString(CultureInfo.InvariantCulture)) + ",\"name\":" + Str(workshop.Name) + "}" : "null");
         json.Append(",\"changelog\":").Append(ChangelogJson(mod.Changelog));
         json.Append(",\"switch\":").Append(SwitchJson(mod.Switch));
         json.Append(",\"update\":").Append(UpdateJson(mod.Update));
@@ -482,6 +485,110 @@ public static class PageScript
         InstallState.Failed failed => "{\"kind\":\"failed\",\"reason\":" + Str(failed.Reason) + "}",
         InstallState.Refused refused => "{\"kind\":\"refused\",\"reason\":" + Str(refused.Reason) + "}",
         _ => throw new ArgumentOutOfRangeException(nameof(install), install, null),
+    };
+
+    public static string GameModsJson(GameModsView game)
+    {
+        var json = new StringBuilder("{");
+
+        json.Append("\"ready\":").Append(Bool(game.Ready));
+        json.Append(",\"error\":").Append(game.Error == null ? "null" : Str(game.Error));
+        json.Append(",\"safeMode\":").Append(Bool(game.SafeMode));
+        json.Append(",\"readOnly\":").Append(Bool(game.ReadOnly));
+        json.Append(",\"restartNotice\":").Append(Bool(game.RestartNotice));
+        json.Append(",\"canRestart\":").Append(Bool(game.CanRestart));
+        json.Append(",\"changes\":").Append(Int(game.Changes));
+        json.Append(",\"fresh\":").Append(Int(game.Fresh));
+        json.Append(",\"problems\":").Append(Int(game.Problems));
+        json.Append(",\"mods\":").Append(List(game.Mods, GameModJson));
+        json.Append(",\"pendingItems\":").Append(List(game.PendingItems, Str));
+
+        return json.Append('}').ToString();
+    }
+
+    private static string GameModJson(GameMod mod)
+    {
+        var json = new StringBuilder("{");
+
+        json.Append("\"key\":").Append(Int(mod.Key));
+        json.Append(",\"name\":").Append(Str(mod.Name));
+        json.Append(",\"author\":").Append(Str(mod.Author));
+        json.Append(",\"version\":").Append(Str(mod.Version));
+        json.Append(",\"workshop\":").Append(Bool(mod.IsWorkshop));
+        json.Append(",\"updated\":").Append(Str(mod.UpdatedDay));
+        json.Append(",\"reason\":").Append(Str(mod.Reason));
+        json.Append(",\"line\":").Append(Str(mod.Line));
+        json.Append(",\"help\":").Append(Str(mod.Help));
+        json.Append(",\"mark\":").Append(Str(mod.Mark));
+        json.Append(",\"problem\":").Append(Bool(mod.IsProblem));
+        json.Append(",\"badges\":").Append(List(mod.Badges, Str));
+        json.Append(",\"hasToggle\":").Append(Bool(mod.HasToggle));
+        json.Append(",\"enabled\":").Append(Bool(mod.Enabled));
+        json.Append(",\"pending\":").Append(Bool(mod.Pending));
+        json.Append(",\"itemId\":").Append(Str(mod.ItemId));
+        json.Append(",\"depName\":").Append(Str(mod.DepName));
+        json.Append(",\"depItemId\":").Append(Str(mod.DepItemId));
+        json.Append(",\"depKey\":").Append(mod.DepKey is { } depKey ? Int(depKey) : "null");
+        json.Append(",\"movable\":").Append(Bool(mod.Movable));
+        json.Append(",\"canMoveUp\":").Append(Bool(mod.CanMoveUp));
+        json.Append(",\"canMoveDown\":").Append(Bool(mod.CanMoveDown));
+        json.Append(",\"blurb\":").Append(Str(mod.Blurb));
+        json.Append(",\"canConfirm\":").Append(Bool(mod.CanConfirm));
+        json.Append(",\"canReEnable\":").Append(Bool(mod.CanReEnable));
+        json.Append(",\"script\":").Append(mod.Script is { } script ? "{\"files\":" + Int(script.Files) + ",\"api\":" + Int(script.Api) + ",\"publisher\":" + Str(script.Publisher) + ",\"publisherChanged\":" + Bool(script.PublisherChanged) + ",\"change\":" + Str(script.Change) + ",\"systemReason\":" + Str(script.SystemReason) + ",\"runtimeReason\":" + Str(script.RuntimeReason) + "}" : "null");
+
+        return json.Append('}').ToString();
+    }
+
+    public static string WorkshopJson(WorkshopView workshop)
+    {
+        var json = new StringBuilder("{");
+
+        json.Append("\"status\":").Append(Str(WorkshopStatusName(workshop.Status)));
+        json.Append(",\"error\":").Append(workshop.Error == null ? "null" : Str(workshop.Error));
+        json.Append(",\"items\":").Append(List(workshop.Items, WorkshopItemJson));
+
+        return json.Append('}').ToString();
+    }
+
+    private static string WorkshopItemJson(WorkshopRecord record)
+    {
+        var json = new StringBuilder("{");
+
+        json.Append("\"id\":").Append(Str(record.ItemId.ToString(CultureInfo.InvariantCulture)));
+        json.Append(",\"name\":").Append(Str(record.Name));
+        json.Append(",\"state\":").Append(Str(record.State switch
+        {
+            WorkshopItemState.Installed => record.IsHeldBack ? "held" : "installed",
+            WorkshopItemState.Removed => "removed",
+            _ => "skipped",
+        }));
+        json.Append(",\"skip\":").Append(Str(record.Skip switch
+        {
+            WorkshopSkip.NoPlugin => "noPlugin",
+            WorkshopSkip.Refused => "refused",
+            WorkshopSkip.Conflict => "conflict",
+            WorkshopSkip.Blocked => "blocked",
+            WorkshopSkip.NoDll => "noDll",
+            _ => "",
+        }));
+        json.Append(",\"why\":").Append(record.Why == null ? "null" : Str(record.Why));
+        json.Append(",\"files\":").Append(List(record.Files, file => Str(file.Target)));
+        json.Append(",\"guids\":").Append(List(record.Guids, Str));
+        json.Append(",\"powers\":").Append(List(record.Powers.Select(name => Enum.TryParse<Power>(name, out var power) && Enum.IsDefined(typeof(Power), power) ? PowerName(power) : null).OfType<string>(), Str));
+
+        return json.Append('}').ToString();
+    }
+
+    private static string WorkshopStatusName(WorkshopStatus status) => status switch
+    {
+        WorkshopStatus.Waiting => "waiting",
+        WorkshopStatus.Off => "off",
+        WorkshopStatus.SafeMode => "safeMode",
+        WorkshopStatus.NoSteam => "noSteam",
+        WorkshopStatus.Looking => "looking",
+        WorkshopStatus.Done => "done",
+        _ => throw new ArgumentOutOfRangeException(nameof(status), status, null),
     };
 
     private static string PowerName(Power power) => power switch

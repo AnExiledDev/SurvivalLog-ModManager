@@ -20,7 +20,7 @@ namespace ModManager;
 public sealed class Plugin : BasePlugin
 {
     public const string Guid = "com.dev.survivallog.modmanager";
-    public const string Version = "0.21.4";
+    public const string Version = "0.22.0";
 
     /// <summary>The Toolkit version whose internals this build was made against.</summary>
     private const string ToolkitVersion = ">=0.28.0";
@@ -47,10 +47,13 @@ public sealed class Plugin : BasePlugin
         var showToast = Config.Bind("Updates", "ShowToast", true,
             "After the update check at the start, show one message saying how many mods have updates. Click it to see them. Default: on.\n" +
             "启动时检查更新后，显示一条消息，说明有多少个模组有更新。点击即可查看。默认开启。");
+        var workshopInstalls = Config.Bind("Workshop", "AutoInstall", true,
+            "Install the BepInEx mods you subscribe to on the Steam Workshop. Once the game has loaded its mods, and each time Steam downloads or updates an item, the Mod Manager copies the item's plugin files into BepInEx/plugins, and they load the next time you start the game. When you unsubscribe from an item, its files come out again. If you already have the same mod from somewhere else, the Workshop copy is skipped. Turning this off stops new copies, and the mods already copied stay installed. Default: on.\n" +
+            "安装你在 Steam 创意工坊订阅的 BepInEx 模组。游戏加载完 Mod 后，以及每次 Steam 下载或更新条目时，模组管理器会把条目的插件文件复制到 BepInEx/plugins，下次启动游戏时加载。取消订阅后，它的文件会被移走。如果你已经从别处安装了同一个模组，就跳过创意工坊的副本。关闭后不再复制，已经复制的模组仍然保留。默认开启。");
 
         try
         {
-            Start(openKey, checkForUpdates, wikiDownloads, showToast);
+            Start(openKey, checkForUpdates, wikiDownloads, showToast, workshopInstalls);
         }
         catch (Exception ex) when (ex is MissingMethodException or TypeLoadException or MissingFieldException)
         {
@@ -59,7 +62,7 @@ public sealed class Plugin : BasePlugin
     }
 
     /// <summary>Kept apart from Load so a Toolkit that is too old fails here, where Load can catch it.</summary>
-    private void Start(ConfigEntry<KeyCode> openKey, ConfigEntry<bool> checkForUpdates, ConfigEntry<bool> wikiDownloads, ConfigEntry<bool> showToast)
+    private void Start(ConfigEntry<KeyCode> openKey, ConfigEntry<bool> checkForUpdates, ConfigEntry<bool> wikiDownloads, ConfigEntry<bool> showToast, ConfigEntry<bool> workshopInstalls)
     {
         var log = new ModLog(Log, "mod-manager.log");
         var startLine = $"===== Mod Manager {Version} started";
@@ -91,10 +94,14 @@ public sealed class Plugin : BasePlugin
         var page = new WebPage(typeof(Plugin).Assembly, "ModManager.page.js", PageScript.Api, PageCommand.Prefix + "noscript", log.Write);
         var tables = new GameTables(log.Write);
         var code = new CodeScan(log.Write);
+        var gameMods = new GameModControls(log.Write);
+        var workshop = new WorkshopInstalls(folders, Paths.BepInExRootPath, () => workshopInstalls.Value, catalog.DllPathsByGuid, log.Write);
+        var patches = new PatchKit(new Harmony(Guid), log.Write);
 
         // Hooked in Load, so the copy is taken before any later mod's hook on the same step runs.
-        tables.Hook(new PatchKit(new Harmony(Guid), log.Write));
-        var session = new ModsSession(page, catalog, items, updates, checks, nexus, fits, installer, watch, tables, code, starts, new SavedFile(Path.Combine(Paths.BepInExRootPath, "mod-manager", "profiles.txt"), "profiles", log.Write), () => openKey.Value, () => checkForUpdates.Value, () => wikiDownloads.Value, () => showToast.Value, log.Write);
+        tables.Hook(patches);
+        workshop.Hook(patches);
+        var session = new ModsSession(page, catalog, items, updates, checks, nexus, fits, installer, watch, tables, code, starts, gameMods, workshop, new SavedFile(Path.Combine(Paths.BepInExRootPath, "mod-manager", "profiles.txt"), "profiles", log.Write), () => openKey.Value, () => checkForUpdates.Value, () => wikiDownloads.Value, () => showToast.Value, log.Write);
 
         // Walked on a worker from now, so the item pickers usually find the icons ready.
         WebIcons.StartScan();
@@ -105,6 +112,12 @@ public sealed class Plugin : BasePlugin
 
         // Each download reads the setting when it starts, so a change only needs the open screen redrawn.
         LiveSettings.Watch(wikiDownloads, _ => session.Refresh());
+        LiveSettings.Watch(workshopInstalls, isOn =>
+        {
+            if (isOn) workshop.Wake();
+
+            session.Refresh();
+        });
         AddComponent<Ticker>();
     }
 

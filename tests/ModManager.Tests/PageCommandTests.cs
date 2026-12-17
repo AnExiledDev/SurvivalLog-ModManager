@@ -123,4 +123,42 @@ public class PageCommandTests
     {
         Assert.IsType<PageCommand.Unknown>(PageCommand.Parse(message));
     }
+
+    [Fact]
+    public void Game_mod_commands_carry_the_mod_key_and_what_to_do()
+    {
+        Assert.Equal(new PageCommand.GameModSwitch(3, true), PageCommand.Parse("slmod|modmanager|gameSwitch|3|1"));
+        Assert.Equal(new PageCommand.GameModSwitch(12, false), PageCommand.Parse("slmod|modmanager|gameSwitch|12|0"));
+        Assert.Equal(new PageCommand.GameModMove(2, GameMove.Top), PageCommand.Parse("slmod|modmanager|gameMove|2|top"));
+        Assert.Equal(new PageCommand.GameModMove(2, GameMove.Down), PageCommand.Parse("slmod|modmanager|gameMove|2|down"));
+        Assert.Equal(new PageCommand.GameModConfirm(5), PageCommand.Parse("slmod|modmanager|gameConfirm|5"));
+        Assert.Equal(new PageCommand.GameModReEnable(5), PageCommand.Parse("slmod|modmanager|gameReEnable|5"));
+        Assert.Equal(new PageCommand.GameModSteam(3857163840, false), PageCommand.Parse("slmod|modmanager|gameSteam|3857163840|0"));
+        Assert.Equal(new PageCommand.GameModSteam(18446744073709551615, true), PageCommand.Parse("slmod|modmanager|gameSteam|18446744073709551615|1"));
+        Assert.Equal(new PageCommand.OpenGameModsFolder(), PageCommand.Parse("slmod|modmanager|gameFolder"));
+        Assert.Equal(new PageCommand.RestartGame(), PageCommand.Parse("slmod|modmanager|restartGame"));
+        Assert.Equal(new PageCommand.WorkshopRescan(), PageCommand.Parse("slmod|modmanager|workshopRescan"));
+        Assert.Equal(new PageCommand.WorkshopReinstall(3857163840), PageCommand.Parse("slmod|modmanager|workshopReinstall|3857163840"));
+    }
+
+    [Theory]
+    [InlineData("slmod|modmanager|gameSwitch|0|1")]
+    [InlineData("slmod|modmanager|gameSwitch|-1|1")]
+    [InlineData("slmod|modmanager|gameSwitch|abc|1")]
+    [InlineData("slmod|modmanager|gameSwitch|3|yes")]
+    [InlineData("slmod|modmanager|gameSwitch|3")]
+    [InlineData("slmod|modmanager|gameMove|3|sideways")]
+    [InlineData("slmod|modmanager|gameMove|3|Up")]
+    [InlineData("slmod|modmanager|gameConfirm|%201")]
+    [InlineData("slmod|modmanager|gameSteam|0|0")]
+    [InlineData("slmod|modmanager|gameSteam|18446744073709551616|0")]
+    [InlineData("slmod|modmanager|gameSteam|42|2")]
+    [InlineData("slmod|modmanager|gameFolder|C%3A%2FWindows")]
+    [InlineData("slmod|modmanager|restartGame|now")]
+    [InlineData("slmod|modmanager|workshopReinstall|0")]
+    [InlineData("slmod|modmanager|workshopReinstall|1e5")]
+    public void A_game_mod_or_Workshop_command_with_a_bad_part_is_ignored(string message)
+    {
+        Assert.IsType<PageCommand.Unknown>(PageCommand.Parse(message));
+    }
 }

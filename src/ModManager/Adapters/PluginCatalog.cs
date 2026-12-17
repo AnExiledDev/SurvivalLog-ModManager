@@ -102,7 +102,7 @@ internal sealed class PluginCatalog
             Errors = errors.ByMod.TryGetValue(mod.Guid, out var own) ? own : Array.Empty<ModProblem>(),
             Known = KnownFactsOf.For(mod, _updates.Index, _updates.Nexus, installed, HashOf(mod.Guid)),
             Fit = _fitOf(HashOf(mod.Guid)),
-        }));
+        }).Select(mod => WorkshopOwned.Mark(mod, WorkshopOf(mod.Guid))));
 
         return (listed, errors.Unclaimed, _errors.Dropped);
     }
@@ -134,6 +134,9 @@ internal sealed class PluginCatalog
     /// The values mods reported writing that the last table check found written over, by the mod whose value it was.
     /// Empty until the tables are checked.
     /// </summary>
+    /// <summary>The Workshop item that installed a plugin, by GUID.</summary>
+    public Func<string, WorkshopRecord?> WorkshopOf { get; set; } = _ => null;
+
     public IReadOnlyDictionary<string, IReadOnlyList<ClaimOverlap>> WrittenOver { get; set; } = new Dictionary<string, IReadOnlyList<ClaimOverlap>>();
 
     /// <summary>Read fresh each time: a mod may patch late, or unpatch when it reloads.</summary>
@@ -527,6 +530,13 @@ internal sealed class PluginCatalog
             .Where(dll => dll.Start != null && dll.Sha256 != null)
             .Select(dll => (CurrentPath(dll.Start!), dll.Sha256!))
             .GroupBy(dll => dll.Item2).Select(group => group.First()).ToList();
+
+    /// <summary>Where each installed plugin's DLL is now, on or off, by GUID. Mods uninstalled this session are left out.</summary>
+    public IReadOnlyDictionary<string, string> DllPathsByGuid() =>
+        Plugins().Select(plugin => plugin.Metadata.GUID).Concat(OffAtStart().Select(off => off.Plugin.Guid)).Distinct()
+            .Select(guid => (Guid: guid, Start: StartPathOf(guid)))
+            .Where(dll => dll.Start != null && !_trashed.ContainsKey(dll.Start))
+            .ToDictionary(dll => dll.Guid, dll => CurrentPath(dll.Start!), StringComparer.Ordinal);
 
     private string? StartPathOf(string guid) => Find(guid)?.Location ?? OffAtStart().Where(off => off.Plugin.Guid == guid).Select(off => off.Path).FirstOrDefault();
 

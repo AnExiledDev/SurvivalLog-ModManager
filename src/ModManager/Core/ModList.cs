@@ -156,6 +156,9 @@ public sealed record ModEntry(string Guid, string Name, string Version, string F
     /// <summary>It has the UninstallPrep setting, which makes a save safe to load without the mod, so UNINSTALL points to it first.</summary>
     public bool OffersUninstallPrep { get; init; }
 
+    /// <summary>The Workshop item the Mod Manager installed it from; null when it came from anywhere else.</summary>
+    public WorkshopSource? Workshop { get; init; }
+
     /// <summary>The name the mod asks to be shown by, else the one its plugin declares.</summary>
     public string DisplayName => Info.Name?.English ?? Name;
 
@@ -218,6 +221,12 @@ public sealed record ModsView(IReadOnlyList<ModEntry> Mods, IReadOnlyList<string
 
     /// <summary>The mods behind the newest errors of the last session, when it did not close normally; null when it did.</summary>
     public IReadOnlyList<string>? LastCrash { get; init; }
+
+    /// <summary>The mods in the game's mod list, for WORKSHOP.</summary>
+    public GameModsView Game { get; init; } = GameModsView.Failed("not read yet");
+
+    /// <summary>The BepInEx mods the Mod Manager installs from the player's Workshop items, for WORKSHOP.</summary>
+    public WorkshopView Workshop { get; init; } = WorkshopView.None;
 }
 
 /// <summary>

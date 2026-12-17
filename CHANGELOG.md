@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.22.0
+
+- New WORKSHOP page beside MODS. It lists the mods the game loads itself: Workshop items you subscribe to and folders in the game's Mods folder. It is the same list as the game's Mods screen, and a change on one shows on the other. Turn mods on or off, move them in the load order, confirm a mod's scripts, and see why a mod didn't load. Changes apply after a restart, and RESTART GAME restarts the game through Steam.
+- BepInEx mods you subscribe to on the Steam Workshop now install themselves. The Mod Manager copies their plugin files into `BepInEx\plugins`, and they load at the next game start. When Steam updates the item, the files are replaced. When you unsubscribe, they come out again. The WORKSHOP page lists each one with its files and what it can do. The new `AutoInstall` setting under Workshop turns this off.
+- Mods installed from the Workshop are marked "From the Workshop" on their page.
+- Fixed: with the TRASH tab showing, the top row of the screen ran past the window's edge. The tab names now get smaller when they don't fit.
+- Made for Survival Log 1.2.24330.
+
 ## 0.21.4
 
 - Made for Survival Log 1.2.24330.

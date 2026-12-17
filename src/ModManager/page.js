@@ -290,7 +290,93 @@
       pendOn: 'turns on', pendOff: 'turns off', pendUninstalled: 'uninstalled',
       pendUpdate: tag => 'update to ' + tag + ' installed', pendRollback: version => 'rolled back to ' + version,
       pendSetting: label => label + ' changed, applies after a restart', pendSettingMaybe: label => label + ' changed, may apply only after a restart',
-      quitTitle: 'Quit the game now?', quitBody: 'The game saves your run as it does when you close its window. Start it again to use the changes.', quitYes: 'QUIT NOW'
+      quitTitle: 'Quit the game now?', quitBody: 'The game saves your run as it does when you close its window. Start it again to use the changes.', quitYes: 'QUIT NOW',
+      pageWorkshop: 'WORKSHOP', pipWorkshop: 'WORKSHOP', fromWorkshop: 'From the Workshop',
+      moveTop: 'Move to the top', moveBottom: 'Move to the bottom',
+      gmTitle: 'Game mods',
+      gmIntro: 'Mods the game loads itself: Workshop items you subscribe to and folders in the game\'s Mods folder. This is the same list as the game\'s Mods screen, and a change made here shows there too.',
+      gmFolder: 'OPEN THE MODS FOLDER', gmSteam: 'VIEW IN STEAM', gmAll: 'All', gmOn: 'On', gmOff: 'Off', gmProblems: 'Problems',
+      gmOrderHint: 'When two mods change the same number or rule, the one higher up wins. When two change the same character\'s looks, the lower one wins. If nothing clashes, leave the order as it is. A new order takes effect after a restart.',
+      gmNoneShown: 'No mods match.', gmEmpty: 'No mods yet. Put a mod in the Mods folder in the game\'s folder, or subscribe to one on the Workshop.',
+      gmFreshName: id => 'Workshop item ' + id, gmFreshLine: 'Just subscribed. Its name shows and it loads after you restart the game.',
+      gmErrorTitle: 'Couldn\'t read the game\'s mod list.', gmReason: text => 'Reason: ' + text,
+      gmSafeMode: 'The game started in safe mode, so it loaded no mods from the Workshop or the Mods folder.',
+      gmNotReady: 'The game loaded no mods this time. Restart the game to load them.',
+      gmReadOnly: 'The game can\'t save mod settings right now, so the switches are off.',
+      gmRestartText: (n, f) => {
+        const settings = n === 1 ? '1 setting' : n + ' settings';
+
+        if (n && f) return 'You changed ' + settings + ' and subscribed to ' + (f === 1 ? '1 new mod' : f + ' new mods') + '. They take effect after you restart the game.';
+
+        if (n) return 'You changed ' + settings + '. ' + (n === 1 ? 'It takes' : 'They take') + ' effect after you restart the game.';
+
+        if (f) return (f === 1 ? '1 mod you just subscribed to loads' : f + ' mods you just subscribed to load') + ' after you restart the game.';
+
+        return 'Changes to mods take effect after you restart the game.';
+      },
+      gmRestartBtn: 'RESTART GAME', gmRestartAsk: 'Restart the game now?', gmRestartYes: 'RESTART NOW',
+      gmRestartBody: 'The game closes and Steam opens it again. Your run is saved the same way as when you close the game window.',
+      gmNoRestartBody: 'The game can\'t restart itself this time. It saves your run as it does when you close its window. Then start it again from Steam to use the changes.',
+      gmBadges: { wait: 'NEEDS YOUR CONFIRM', failed: 'NOT LOADED', blocked: 'BLOCKED', overridden: 'DUPLICATE', pending: 'AFTER RESTART', script: 'SCRIPTS' },
+      gmWorkshop: 'Workshop', gmLocal: 'Local mod', gmUpdated: day => 'Updated ' + day, gmTurnOn: 'Turn on', gmTurnOff: 'Turn off',
+      gmLines: {
+        confirmed: 'Confirmed, runs after a restart', reEnabled: 'Turned back on, takes effect after a restart',
+        slow: 'Its scripts ran too slowly, so the game turned this mod off', systemOff: 'Turned off the last time it ran',
+        stopped: 'The game paused all script mods', blocked: 'Blocked by the game, unsubscribe from it', dep: name => 'Needs ' + name,
+        cycle: 'Needs a mod that needs it back, not loaded', damaged: 'Files damaged, not loaded', newer: 'Needs a newer version of the game',
+        limits: 'Over the game\'s size limits for a mod, not loaded', enabledLimit: 'Too many mods turned on, this one didn\'t load', idShortage: 'Ran out of ids, not loaded',
+        publisherUnknown: 'Couldn\'t find the publisher, start the game online and confirm then', scriptNew: 'Has scripts, loads after you confirm',
+        scriptAgain: 'Its scripts changed, confirm again', overridden: 'Duplicate copy, not used', notLoaded: 'Not loaded',
+        runtime: 'Its scripts were stopped this session', simplified: 'Some looks were simplified', local: 'Local mod', noBlurb: 'The author wrote no summary'
+      },
+      gmHelps: {
+        confirmed: ['Confirmed', 'Its scripts start running after you restart the game.'],
+        reEnabled: ['Turned back on', 'Takes effect after you restart the game.'],
+        slow: ['Its scripts ran too slowly, so the game turned this mod off', 'Last time, this mod\'s scripts ran too slowly and held the game back, so the game turned the mod off. Turn it back on and restart the game to use it again. It may make the game stutter.'],
+        systemOff: ['Turned off the last time it ran', 'The game turned this mod\'s scripts off the last time it ran. The reason is below. Turn it back on and restart the game to use it again.'],
+        stopped: ['The game paused all script mods', 'The game paused every script mod, so this one won\'t load for now.'],
+        blocked: ['The game blocked this mod', 'It is known to cause problems, so it won\'t load. Unsubscribe from it on the Workshop.'],
+        depOff: [m => 'Needs ' + m.depName, m => 'This mod works together with ' + m.depName + ', but ' + m.depName + ' isn\'t loaded right now. Turn it on or fix its problem first, then restart the game.'],
+        depMissing: [m => 'Needs ' + m.depName, m => 'This mod works together with ' + m.depName + '. Subscribe to it first, then restart the game.'],
+        cycle: ['Needs a mod that needs it back, not loaded', 'This mod and a mod it needs each need the other, so the game can\'t tell which to load first. Contact the author.'],
+        damagedLocal: ['Files damaged, not loaded', 'Download this mod again and replace its files in the Mods folder. If that doesn\'t help, contact the author.'],
+        damagedWorkshop: ['Files damaged, not loaded', 'Unsubscribe from it on the Workshop, then subscribe again. If that doesn\'t help, contact the author.'],
+        newer: ['Needs a newer version of the game', 'Update the game to the latest version. If it\'s already the latest, this mod was made for a test build. Wait for the game update, or contact the author.'],
+        limits: ['This mod is too big, not loaded', 'Its file size or the amount of content in it is over the game\'s limit for one mod. Contact the author.'],
+        enabledLimit: ['Too many mods turned on', 'More mods are turned on than the game allows, and this one is past the limit, so it didn\'t load. Turn off some you don\'t use, or move this one up, then restart the game.'],
+        idShortage: ['Ran out of ids, not loaded', 'The game ran out of ids to give mod content, so this mod didn\'t load. Turn off some mods you don\'t use and restart the game.'],
+        consent: [m => m.line === 'publisherUnknown' ? 'Couldn\'t find the publisher' : m.script && m.script.change === 'new' ? 'You need to confirm before it loads' : 'Its scripts changed, confirm again', m => m.line === 'publisherUnknown' ? 'The game couldn\'t look up who published this mod. Start the game while you are online, then confirm it.' : 'Confirm, then restart the game for its scripts to run. Without a confirm, this mod won\'t load.'],
+        overridden: ['Duplicate copy', 'You have two copies of this mod installed. The game uses the other one, so this one is not used. To use this one, turn the other off or move it out.'],
+        other: ['Not loaded', 'This mod didn\'t load.'],
+        runtime: ['Its scripts were stopped this session', 'This session, this mod\'s scripts ran into a problem and the game stopped them. Turn them back on and restart the game to use them again. It may make the game stutter.']
+      },
+      gmChanges: {
+        new: 'First time turned on', again: 'The game lost the record that you confirmed it, so confirm it again', scripts: 'The scripts changed since you last confirmed',
+        publisher: 'The publisher is not the one you confirmed', source: 'It comes from a different place than when you confirmed',
+        dependencies: 'A mod it needs now comes from a different place', rules: 'The game\'s rules got stricter, and this mod no longer passes them',
+        takeover: 'A local copy took over from the Workshop item you confirmed'
+      },
+      gmReEnable: 'TURN BACK ON', gmConfirm: 'CONFIRM', gmGoTo: name => 'GO TO ' + name.toUpperCase(), gmDepSteam: name => 'VIEW ' + name.toUpperCase() + ' IN STEAM',
+      gmConfirmTitle: 'Turn on a mod with scripts',
+      gmConfirmBody: 'This mod has scripts that someone other than the game\'s makers wrote. They can only use what the game lets mods use. After you confirm, restart the game for them to run.',
+      gmConfirmRisk: 'Script mods run code their author wrote. The game limits what that code can do, but only turn on script mods from authors you trust.',
+      gmScriptFiles: 'Script files', gmScriptApi: 'API version', gmPublisher: 'Publisher (Steam)', gmWhyConfirm: 'Why you need to confirm it',
+      wsTitle: 'BepInEx mods from the Workshop',
+      wsIntro: 'Workshop items that hold BepInEx mods are copied into BepInEx/plugins, and they load the next time you start the game. Unsubscribe on the Workshop to take one out again.',
+      wsStatus: { waiting: 'Waiting for the game to finish loading its mods.', off: 'Turned off in the Mod Manager\'s settings, under Workshop.', safeMode: 'The game started in safe mode, so Workshop mods aren\'t checked this time.', noSteam: 'Steam isn\'t running, so the Workshop can\'t be checked.', looking: 'Checking your Workshop items.', done: '' },
+      wsErrorTitle: 'Something went wrong while checking the Workshop.', wsRescan: 'CHECK AGAIN', wsInstallAgain: 'INSTALL AGAIN',
+      wsNone: 'None of your Workshop items holds a BepInEx mod.',
+      wsStates: { installed: 'INSTALLED', held: 'NOT UPDATED', removed: 'REMOVED', noPlugin: 'NOT A PLUGIN', refused: 'REFUSED', conflict: 'DUPLICATE', blocked: 'BLOCKED', skipped: 'SKIPPED' },
+      wsExplain: {
+        installed: 'Copied into BepInEx/plugins. It loads when the game starts.',
+        held: 'The Workshop has a newer version, but it wasn\'t copied, so the one you have stays.',
+        removed: 'Its files were deleted from BepInEx/plugins, so it stays out until you install it again.',
+        noPlugin: 'Has DLLs, but none is a BepInEx plugin, so nothing was copied.',
+        refused: 'Its files couldn\'t be read or weren\'t safe to copy, so nothing was copied.',
+        conflict: 'You already have this mod from somewhere else, so it wasn\'t copied.',
+        blocked: 'The game blocked this Workshop item, so it wasn\'t copied.'
+      },
+      wsPowers: powers => 'Its code can ' + andList(powers) + '. Mods can have good reasons for this. Unsubscribe if you don\'t trust where it comes from.'
     },
     zh: {
       loaded: '已加载', settings: '项设置', toggle: '切换', close: '关闭', search: '搜索所有设置',
@@ -571,7 +657,83 @@
       pendOn: '将开启', pendOff: '将关闭', pendUninstalled: '已卸载',
       pendUpdate: tag => '已安装更新 ' + tag, pendRollback: version => '已退回到 ' + version,
       pendSetting: label => '「' + label + '」已修改，重启后生效', pendSettingMaybe: label => '「' + label + '」已修改，可能需要重启才生效',
-      quitTitle: '现在退出游戏？', quitBody: '游戏会像关闭窗口时一样保存你的进度。重新启动游戏即可使用这些改动。', quitYes: '立即退出'
+      quitTitle: '现在退出游戏？', quitBody: '游戏会像关闭窗口时一样保存你的进度。重新启动游戏即可使用这些改动。', quitYes: '立即退出',
+      pageWorkshop: '创意工坊', pipWorkshop: '创意工坊', fromWorkshop: '来自创意工坊',
+      moveTop: '移到最前', moveBottom: '移到最后',
+      gmTitle: '游戏 Mod',
+      gmIntro: '由游戏加载的 Mod：你在创意工坊订阅的条目，以及游戏 Mods 文件夹里的文件夹。这和游戏的 Mod 界面是同一份列表，在这里的改动那边也会看到。',
+      gmFolder: '打开 Mods 文件夹', gmSteam: '在 Steam 中查看', gmAll: '全部', gmOn: '已启用', gmOff: '已禁用', gmProblems: '有问题',
+      gmOrderHint: '多个 Mod 改同一个数值或规则时，以排在前面的为准；换同一个角色外观时，以排在后面的为准。没有冲突就不用调，调整后重启游戏生效。',
+      gmNoneShown: '没有符合条件的 Mod。', gmEmpty: '还没有 Mod。把 Mod 放进游戏目录的 Mods 文件夹，或在创意工坊订阅。',
+      gmFreshName: id => '创意工坊条目 ' + id, gmFreshLine: '刚订阅，重启游戏后会显示名称并加载。',
+      gmErrorTitle: '读不到游戏的 Mod 列表。', gmReason: text => '原因：' + text,
+      gmSafeMode: '当前为安全模式，社区内容未加载。',
+      gmNotReady: '本次启动没有加载 Mod，重启游戏后生效。',
+      gmReadOnly: '现在无法保存 Mod 设置，开关已停用。',
+      gmRestartText: (n, f) => n && f ? '你改了 ' + n + ' 处设置，有 ' + f + ' 个刚订阅的 Mod，重启游戏后生效。' : n ? '你改了 ' + n + ' 处设置，重启游戏后生效。' : f ? '有 ' + f + ' 个刚订阅的 Mod，重启游戏后生效。' : 'Mod 的改动在重启游戏后生效。',
+      gmRestartBtn: '重启游戏', gmRestartAsk: '现在重启游戏？', gmRestartYes: '立即重启',
+      gmRestartBody: '游戏将退出，并通过 Steam 自动重新打开。你的进度会像关闭游戏窗口时一样保存。',
+      gmNoRestartBody: '这次无法自动重启。游戏会像关闭窗口时一样保存你的进度，然后请从 Steam 重新打开游戏，改动才会生效。',
+      gmBadges: { wait: '等待你确认', failed: '没有加载', blocked: '已屏蔽', overridden: '重复的副本', pending: '重启后生效', script: '含脚本' },
+      gmWorkshop: '创意工坊', gmLocal: '本地 Mod', gmUpdated: day => '更新于 ' + day, gmTurnOn: '开启', gmTurnOff: '关闭',
+      gmLines: {
+        confirmed: '已确认，重启游戏后运行', reEnabled: '已重新启用，重启游戏后生效',
+        slow: '脚本运行太慢，游戏已关掉这个 Mod', systemOff: '上次运行时被停用',
+        stopped: '游戏暂停了全部脚本 Mod', blocked: '已被游戏屏蔽，建议取消订阅', dep: name => '需要「' + name + '」才能使用',
+        cycle: '和其它 Mod 互相依赖，没有加载', damaged: '文件损坏，没有加载', newer: '需要更新版本的游戏',
+        limits: '超出单个 Mod 的大小限制，没有加载', enabledLimit: '启用的 Mod 太多，这个没有加载', idShortage: '编号不够分，没有加载',
+        publisherUnknown: '查不到发布者，联网启动后再确认', scriptNew: '含脚本，确认后才会加载',
+        scriptAgain: '脚本有变化，需要你再次确认', overridden: '重复的副本，没有使用', notLoaded: '没有加载',
+        runtime: '脚本这一局被停用了', simplified: '部分外观被简化了', local: '本地 Mod', noBlurb: '作者没有写简介'
+      },
+      gmHelps: {
+        confirmed: ['已确认', '重启游戏后脚本开始运行。'],
+        reEnabled: ['已重新启用', '重启游戏后生效。'],
+        slow: ['脚本运行太慢，游戏已关掉这个 Mod', '这个 Mod 的脚本上次运行太慢、拖累了游戏，游戏已把这个 Mod 关掉。重新启用后重启游戏生效；重新启用可能导致卡顿。'],
+        systemOff: ['上次运行时被停用', '这个 Mod 的脚本上次运行时被停用，原因见下。重新启用后重启游戏生效。'],
+        stopped: ['游戏暂停了全部脚本 Mod', '游戏暂停了全部脚本 Mod，这个 Mod 暂时不会加载。'],
+        blocked: ['这个 Mod 已被游戏屏蔽', '它已知会导致问题，不会加载。建议在创意工坊取消订阅。'],
+        depOff: [m => '需要「' + m.depName + '」才能使用', m => '这个 Mod 要和「' + m.depName + '」一起用，但「' + m.depName + '」现在没有加载。请先启用它或解决它的问题，然后重启游戏。'],
+        depMissing: [m => '需要「' + m.depName + '」才能使用', m => '这个 Mod 要和「' + m.depName + '」一起用。请先订阅它，然后重启游戏。'],
+        cycle: ['和其它 Mod 互相依赖，没有加载', '这个 Mod 和它依赖的 Mod 互相依赖，游戏无法决定先加载谁。请联系作者。'],
+        damagedLocal: ['文件损坏，没有加载', '请重新下载这个 Mod，替换 Mods 文件夹里的文件；仍不行请联系作者。'],
+        damagedWorkshop: ['文件损坏，没有加载', '请在创意工坊取消订阅后重新订阅；仍不行请联系作者。'],
+        newer: ['需要更新版本的游戏', '请把游戏更新到最新版本。如果已经是最新版本，说明这个 Mod 是给测试版做的，请等游戏更新，或联系作者。'],
+        limits: ['这个 Mod 太大了，没有加载', '它的文件大小或内容数量超出了游戏对单个 Mod 的限制。请联系作者。'],
+        enabledLimit: ['启用的 Mod 太多了', '同时启用的 Mod 超过了上限，排在后面的这个没有加载。关掉一些不用的 Mod，或把它往前排，然后重启游戏。'],
+        idShortage: ['编号不够分，没有加载', '游戏能分配给 Mod 内容的编号用完了，这个 Mod 没有加载。关掉一些不用的 Mod 后重启游戏。'],
+        consent: [m => m.line === 'publisherUnknown' ? '查不到发布者' : m.script && m.script.change === 'new' ? '启用前需要你确认' : '脚本有变化，需要你再次确认', m => m.line === 'publisherUnknown' ? '游戏查不到这个 Mod 的发布者。请联网启动游戏，然后再确认。' : '确认后重启游戏，脚本才会运行；不确认的话这个 Mod 不会加载。'],
+        overridden: ['重复的副本', '你同时装了这个 Mod 的两份，游戏正在使用另一份，这一份没有使用。想用这一份，请把另一份关掉或移走。'],
+        other: ['没有加载', '这个 Mod 没能加载。'],
+        runtime: ['脚本这一局被停用了', '这一局里这个 Mod 的脚本运行出了问题，游戏已停用它的脚本。重新启用后重启游戏生效；重新启用可能导致卡顿。']
+      },
+      gmChanges: {
+        new: '第一次启用', again: '确认记录已丢失，需要重新确认', scripts: '脚本自上次确认后有改动',
+        publisher: '发布者与上次确认时不同', source: '来源与上次确认时不同',
+        dependencies: '依赖的 Mod 换了来源', rules: '游戏规则收紧后，这个 Mod 没通过检查',
+        takeover: '本地副本接管了上次确认的创意工坊条目'
+      },
+      gmReEnable: '重新启用', gmConfirm: '确认启用', gmGoTo: name => '查看「' + name + '」', gmDepSteam: name => '在 Steam 中查看「' + name + '」',
+      gmConfirmTitle: '启用含脚本的 Mod',
+      gmConfirmBody: '这个 Mod 含第三方编写的脚本，只能调用游戏提供的接口。确认后重启游戏生效。',
+      gmConfirmRisk: '脚本 Mod 会运行作者写的程序。游戏限制了它能做的事，但建议只启用你信任的作者的脚本 Mod。',
+      gmScriptFiles: '脚本文件', gmScriptApi: '接口版本', gmPublisher: '发布者 (Steam)', gmWhyConfirm: '需要确认的原因',
+      wsTitle: '创意工坊里的 BepInEx 模组',
+      wsIntro: '含有 BepInEx 模组的创意工坊条目会被复制到 BepInEx/plugins，下次启动游戏时加载。想去掉的话，在创意工坊取消订阅即可。',
+      wsStatus: { waiting: '正在等游戏加载完它的 Mod。', off: '已在模组管理器的设置里关闭（Workshop 分组）。', safeMode: '游戏以安全模式启动，这次不检查创意工坊模组。', noSteam: 'Steam 没有运行，无法检查创意工坊。', looking: '正在检查你的创意工坊条目。', done: '' },
+      wsErrorTitle: '检查创意工坊时出错了。', wsRescan: '重新检查', wsInstallAgain: '重新安装',
+      wsNone: '你的创意工坊条目里没有 BepInEx 模组。',
+      wsStates: { installed: '已安装', held: '未更新', removed: '已移除', noPlugin: '不是插件', refused: '已拒绝', conflict: '重复', blocked: '已屏蔽', skipped: '已跳过' },
+      wsExplain: {
+        installed: '已复制到 BepInEx/plugins，游戏启动时加载。',
+        held: '创意工坊上有更新的版本，但没有复制过来，所以保留你现有的版本。',
+        removed: '它的文件已从 BepInEx/plugins 删除，在你重新安装之前不会放回去。',
+        noPlugin: '含有 DLL，但都不是 BepInEx 插件，所以没有复制。',
+        refused: '它的文件被拒绝了，所以没有复制。',
+        conflict: '你已经从别处装了这个模组，所以没有复制。',
+        blocked: '游戏屏蔽了这个创意工坊条目，所以没有复制。'
+      },
+      wsPowers: powers => '它的代码可以' + powers.join('、') + '。模组这样做可能有正当理由。如果不信任它的来源，请取消订阅。'
     }
   };
 
@@ -583,6 +745,7 @@
     query: '',
     lang: 'en',
     tab: '',
+    headerFit: '',
     binding: null,
     pending: null,
     notes: {},
@@ -616,6 +779,12 @@
     pendOpen: true,
     confirmQuit: false,
     pendItems: [],
+    // WORKSHOP: which game mods show, the mod whose scripts wait to be confirmed, whether RESTART GAME asks first, and the
+    // mod a GO TO button jumped to.
+    gameFilter: 'all',
+    gameConfirm: null,
+    confirmRestart: false,
+    gameJump: null,
     // Set while a trash action is on its way, so its note shows on the TRASH page.
     noteFor: '',
     // BROWSE: what the player searched, which mods and which order, and the mod whose request was last copied.
@@ -762,9 +931,11 @@
 #slmm .tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; } #slmm .tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
 #slmm .bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; } #slmm .br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
-#slmm .hd { display: flex; align-items: center; gap: 22px; padding: 0 30px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.1); }
+#slmm .hd { display: flex; align-items: center; gap: 18px; min-width: 0; padding: 0 30px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.1); }
 #slmm .hd-title { font-family: var(--display); font-size: 2.3rem; color: #fff; letter-spacing: 3px; line-height: 1; }
-#slmm .hd-tabs { display: flex; align-items: center; gap: 28px; }
+#slmm .hd-tabs { display: flex; align-items: center; gap: 24px; flex-shrink: 0; }
+#slmm .hd.tight .hd-tabs { gap: 18px; }
+#slmm .hd.tight .hd-title { font-size: 2rem; letter-spacing: 2px; }
 #slmm .hd-tabs .hd-title { cursor: pointer; transition: color .2s; display: flex; align-items: center; gap: 10px; }
 #slmm .hd-tabs .hd-title:not(.on) { color: #555; }
 #slmm .hd-tabs .hd-title:not(.on):hover { color: #999; }
@@ -818,6 +989,42 @@
 #slmm .hd-health i { font-style: normal; font-family: var(--mono); font-size: .85rem; letter-spacing: 0; color: #111; background: #888; border-radius: 3px; padding: 2px 7px; }
 #slmm .hd-health.err i { background: var(--red); }
 #slmm .hd-health.warn i { background: #e8813a; }
+#slmm .win.page-workshop .bd { grid-template-columns: 1fr; }
+#slmm .win.page-workshop .rail { display: none; }
+#slmm .hd-workshop i { font-style: normal; font-family: var(--mono); font-size: .85rem; letter-spacing: 0; color: #111; background: #888; border-radius: 3px; padding: 2px 7px; }
+#slmm .hd-workshop i:empty { display: none; }
+#slmm .hd-workshop.err i { background: var(--red); }
+#slmm .hd-workshop.warn i { background: #e8813a; }
+#slmm .workshop-page .notice { margin: 16px 0 0; }
+#slmm .gm-sec + .gm-sec { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+#slmm .gm-head { display: flex; gap: 18px; align-items: flex-start; justify-content: space-between; }
+#slmm .gm-head > div:first-child { flex: 1; min-width: 0; }
+#slmm .gm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+#slmm .gm-hint { margin-top: 10px; font-size: .85rem; }
+#slmm .gm-item { padding: 12px 16px; margin-top: 10px; border: 1px solid rgba(255,255,255,0.08); border-left: 3px solid #555; background: rgba(0,0,0,0.25); }
+#slmm .gm-item.bad { border-left-color: var(--red); }
+#slmm .gm-item.warn { border-left-color: #e8813a; }
+#slmm .gm-item.off .mname { opacity: .5; }
+#slmm .gm-item.flash { animation: gmFlash 1.6s ease-out; }
+@keyframes gmFlash { from { background: rgba(235,163,8,0.25); } to { background: rgba(0,0,0,0.25); } }
+#slmm .gm-row { display: flex; gap: 14px; align-items: center; }
+#slmm .gm-main { flex: 1; min-width: 0; }
+#slmm .gm-name { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#slmm .gm-name .mname { max-width: 100%; }
+#slmm .gm-line { margin-top: 4px; color: #999; font-size: .9rem; line-height: 1.4; }
+#slmm .gm-line.bad { color: #f08070; }
+#slmm .gm-line.warn { color: #f0a060; }
+#slmm .gm-moves { display: flex; gap: 4px; }
+#slmm .gm-moves .key-btn { padding: 4px 8px; font-size: .75rem; }
+#slmm .gm-moves .key-btn.no { opacity: .3; pointer-events: none; }
+#slmm .gm-help { margin-top: 10px; padding: 10px 12px; border-left: 2px solid rgba(235,163,8,0.4); background: rgba(255,255,255,0.03); }
+#slmm .gm-help b, #slmm .gm-confirm b { color: #ddd; }
+#slmm .gm-bad { color: #f0a060; }
+#slmm .gm-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#slmm .gm-confirm { margin-top: 10px; padding: 12px 14px; border: 1px solid rgba(235,163,8,0.45); background: rgba(235,163,8,0.05); }
+#slmm .gm-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin-top: 8px; font-size: .9rem; color: #bbb; }
+#slmm .gm-facts span:nth-child(odd) { color: #888; }
+#slmm .key-btn.go { border-color: rgba(235,163,8,0.6); color: var(--amber); }
 #slmm .hl-sum { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
 #slmm .hl-pip { font-family: var(--mono); font-size: .85rem; letter-spacing: 1px; padding: 4px 10px; border: 1px solid rgba(255,255,255,0.15); color: #bbb; }
 #slmm .hl-pip.err { color: #f08070; border-color: rgba(220,80,60,0.5); background: rgba(220,80,60,0.08); }
@@ -858,13 +1065,17 @@
 #slmm .un-cfg { display: flex; align-items: center; gap: 8px; margin-top: 10px; cursor: pointer; }
 #slmm .errs-page { padding: 26px 40px 40px; }
 #slmm .errs-page .sec-t { margin-bottom: 8px; }
-#slmm .hd-deco { font-family: var(--mono); font-size: .85rem; color: var(--amber); opacity: .75; letter-spacing: 1px; display: flex; gap: 14px; }
+/* The header often has no room for these words. They are only decoration, so a group that doesn't fit drops onto a
+   second line that is cut off, and the empty first item lets even the first group drop. They give way before the
+   key hints do. */
+#slmm .hd-deco { flex: 0 100 auto; min-width: 0; height: 1.3em; overflow: hidden; font-family: var(--mono); font-size: .85rem; line-height: 1.3; white-space: nowrap; color: var(--amber); opacity: .75; letter-spacing: 1px; display: flex; flex-wrap: wrap; column-gap: 14px; }
+#slmm .hd-deco::before { content: ''; height: 1.3em; margin-right: -14px; }
 #slmm .hd-deco b { color: #fff; font-weight: 400; opacity: .8; }
 #slmm .hd-sp { flex: 1; }
-#slmm .seg { display: flex; border: 1px solid #444; border-radius: 3px; overflow: hidden; }
+#slmm .seg { display: flex; flex-shrink: 0; border: 1px solid #444; border-radius: 3px; overflow: hidden; }
 #slmm .hd-discord { flex-shrink: 0; cursor: pointer; padding: 7px 14px; border-radius: 3px; background: #5865f2; color: #fff; font: 700 .8rem var(--mono); letter-spacing: 1.5px; white-space: nowrap; transition: background .2s; }
 #slmm .hd-discord:hover { background: #4752c4; }
-#slmm .seg span { font-family: var(--mono); font-size: .85rem; padding: 5px 12px; color: #888; cursor: pointer; }
+#slmm .seg span { font-family: var(--mono); font-size: .85rem; padding: 5px 12px; color: #888; cursor: pointer; white-space: nowrap; }
 #slmm .seg span.on { background: rgba(235,163,8,0.18); color: var(--amber); }
 #slmm .kbd { font-family: var(--mono); font-size: .8rem; color: #aaa; border: 1px solid #555; border-bottom-width: 2px; border-radius: 3px; padding: 1px 7px; }
 #slmm .hint-k { font-family: var(--mono); font-size: .8rem; color: #666; display: flex; gap: 8px; align-items: center; }
@@ -1331,7 +1542,7 @@
 <div class="stage"><div class="win">
   <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
   <div class="hd">
-    <div class="hd-tabs"><div class="hd-title hd-browse" data-page="browse"><span data-word="pageBrowse"></span></div><div class="hd-title on" data-page="mods">MODS</div><div class="hd-title hd-profiles" data-page="profiles"><span data-word="pageProfiles"></span></div><div class="hd-title hd-health" data-page="health"><span data-word="pageHealth"></span><i data-count="health"></i></div><div class="hd-title hd-trash" data-page="trash"><span data-word="pageTrash"></span><i data-count="trash"></i></div></div>
+    <div class="hd-tabs"><div class="hd-title hd-browse" data-page="browse"><span data-word="pageBrowse"></span></div><div class="hd-title on" data-page="mods">MODS</div><div class="hd-title hd-workshop" data-page="workshop"><span data-word="pageWorkshop"></span><i data-count="workshop"></i></div><div class="hd-title hd-profiles" data-page="profiles"><span data-word="pageProfiles"></span></div><div class="hd-title hd-health" data-page="health"><span data-word="pageHealth"></span><i data-count="health"></i></div><div class="hd-title hd-trash" data-page="trash"><span data-word="pageTrash"></span><i data-count="trash"></i></div></div>
     <div class="hd-deco"><span>// MOD MANAGER</span><span><b data-count="loaded">0</b> <span data-word="loaded"></span></span><span><b data-count="settings">0</b> <span data-word="settings"></span></span></div>
     <div class="hd-sp"></div>
     <div class="hd-discord" data-act="discord"><span data-word="discord"></span></div>
@@ -1369,6 +1580,21 @@
     const scale = Math.min((window.innerWidth || STAGE_WIDTH) / STAGE_WIDTH, (window.innerHeight || STAGE_HEIGHT) / STAGE_HEIGHT);
 
     $('.stage').style.transform = 'translate(-50%,-50%) scale(' + scale + ')';
+  }
+
+  // Six tabs in big letters don't always fit the header, so when they overflow the tab names get smaller. Only the tab
+  // names, their counts and the TRASH tab change the fit, so the header is measured only when one of those changes.
+  function fitHeader() {
+    if (!root.classList.contains('on')) return;
+
+    const trashTab = $('[data-page="trash"]');
+    const key = $('.hd-tabs').textContent + '|' + trashTab.style.display;
+    if (key === state.headerFit) return;
+
+    state.headerFit = key;
+    const hd = $('.hd');
+    hd.classList.remove('tight');
+    if (hd.scrollWidth > hd.clientWidth) hd.classList.add('tight');
   }
 
   // Hands a panel to Exiled's Toolkit to be drawn at the player's UI size. Before the Toolkit's script has loaded it
@@ -1510,6 +1736,10 @@
     $('.win').classList.toggle('page-health', state.page === 'health');
     $('.win').classList.toggle('page-browse', state.page === 'browse');
     $('.win').classList.toggle('page-profiles', state.page === 'profiles');
+    $('.win').classList.toggle('page-workshop', state.page === 'workshop');
+    $('[data-page="workshop"]').classList.toggle('err', workshopLevel() === 'err');
+    $('[data-page="workshop"]').classList.toggle('warn', workshopLevel() === 'warn');
+    $('[data-count="workshop"]').textContent = workshopCount() ? String(workshopCount()) : '';
     $('[data-page="trash"]').style.display = trashed.length || state.page === 'trash' ? '' : 'none';
     setCount('trash', trashed.length);
     $('[data-page="health"]').classList.toggle('err', healthWorst === 'err');
@@ -1519,6 +1749,7 @@
 
     root.querySelectorAll('[data-word]').forEach(el => { el.textContent = word(el.dataset.word); });
     $('.hd-discord').title = word('discordTip');
+    fitHeader();
     root.querySelectorAll('[data-lang]').forEach(el => el.classList.toggle('on', el.dataset.lang === state.lang));
     root.querySelectorAll('[data-filter]').forEach(el => el.classList.toggle('on', el.dataset.filter === state.filter));
     searchBox.placeholder = word('search');
@@ -2039,7 +2270,8 @@
       (hasLoggedErrors(m) ? '<span class="pip errp">' + esc(word('pipError')) + '</span>' : hasErrors(m) ? '<span class="pip wrnp">' + esc(word('pipWarning')) + '</span>' : '') +
       (m.known.broken ? '<span class="pip errp">' + esc(word('pipBroken')) + '</span>' : '') +
       (isMissingGameCode(m) ? '<span class="pip wrnp">' + esc(word('pipOutdated')) + '</span>' : '') +
-      updatePip(m);
+      updatePip(m) +
+      (m.workshop ? '<span class="pip untp">' + esc(word('pipWorkshop')) + '</span>' : '');
 
     return '<div class="mod' + (isSelected ? ' sel' : '') + (m.loaded ? '' : ' off') + '" data-mod="' + esc(m.guid) + '" style="animation-delay:' + delay + 'ms">' +
       badge(m, 'mono') +
@@ -2048,9 +2280,9 @@
   }
 
   function renderPane() {
-    if (state.page === 'trash' || state.page === 'health' || state.page === 'browse' || state.page === 'profiles') {
+    if (state.page === 'trash' || state.page === 'health' || state.page === 'browse' || state.page === 'profiles' || state.page === 'workshop') {
       showOwnTab(null, null);
-      morph(pane, state.page === 'trash' ? trashPage() : state.page === 'health' ? healthPage() : state.page === 'browse' ? browsePage() : profilesPage());
+      morph(pane, state.page === 'trash' ? trashPage() : state.page === 'health' ? healthPage() : state.page === 'browse' ? browsePage() : state.page === 'workshop' ? workshopPage() : profilesPage());
 
       return;
     }
@@ -2171,10 +2403,11 @@
     const author = m.author ? '<span class="id">' + esc(word('by')) + ' <b>' + esc(m.author) + '</b></span>' : '';
     const category = m.category && word('categories')[m.category] ? '<span class="id"><b>' + esc(word('categories')[m.category]) + '</b></span>' : '';
     const library = m.library ? '<span class="id"><b>' + esc(word('library')) + '</b></span>' : '';
+    const workshopTag = m.workshop ? '<span class="id"><b>' + esc(word('fromWorkshop')) + '</b></span>' : '';
 
     const nexus = m.known.nexus && !m.known.nexus.newer ? '<span class="id upd-ok" title="' + esc(m.known.nexus.version) + '">' + esc(word('nexusCurrent')) + '</span>' : '';
 
-    return '<div class="meta"><span class="id">v<b>' + esc(m.version) + '</b></span>' + updateStatus(m.update) + nexus + author + category + library + '<span class="id"><b>' + esc(m.guid) + '</b></span>' + file + '</div>';
+    return '<div class="meta"><span class="id">v<b>' + esc(m.version) + '</b></span>' + updateStatus(m.update) + nexus + author + category + library + workshopTag + '<span class="id"><b>' + esc(m.guid) + '</b></span>' + file + '</div>';
   }
 
   // How the update check went, beside the version. An available update gets its own notice instead.
@@ -2501,6 +2734,252 @@
     const stops = m.switch.stops.length ? ' ' + word('alsoStops')(m.switch.stops.join(', ')) : '';
 
     return notice('', word('pendingOffTitle'), word('pendingOffBody') + stops);
+  }
+
+  // ===== WORKSHOP: the game's mod list, and the BepInEx mods copied from the Workshop =====
+
+  const GAME_FILTERS = { all: 'gmAll', on: 'gmOn', off: 'gmOff', problems: 'gmProblems' };
+
+  function gameMods() {
+    return state.view && state.view.gameMods ? state.view.gameMods : { ready: false, error: null, safeMode: false, readOnly: true, restartNotice: false, canRestart: false, changes: 0, fresh: 0, problems: 0, mods: [], pendingItems: [] };
+  }
+
+  function workshop() {
+    return state.view && state.view.workshop ? state.view.workshop : { status: 'waiting', error: null, items: [] };
+  }
+
+  // Items with no DLL are mods for the game's loader only, which the list above already shows.
+  function workshopItems() {
+    return workshop().items.filter(item => item.skip !== 'noDll');
+  }
+
+  function isWorkshopProblem(item) {
+    return item.state === 'held' || item.state === 'skipped' && item.skip !== 'noPlugin';
+  }
+
+  function workshopCount() {
+    return gameMods().problems + workshopItems().filter(isWorkshopProblem).length;
+  }
+
+  function workshopLevel() {
+    return gameMods().mods.some(m => m.mark === 'bad') || workshopItems().some(item => item.skip === 'blocked' || item.skip === 'refused') ? 'err' : workshopCount() ? 'warn' : '';
+  }
+
+  function inGameFilter(m, kind) {
+    switch (kind) {
+      case 'on': return m.enabled;
+      case 'off': return !m.enabled;
+      case 'problems': return m.problem;
+      default: return true;
+    }
+  }
+
+  function workshopPage() {
+    const g = gameMods();
+    const count = kind => g.mods.filter(m => inGameFilter(m, kind)).length;
+    const chips = '<div class="gm-chips">' + Object.keys(GAME_FILTERS).map(key => '<div class="chip' + (key === state.gameFilter ? ' on' : '') + '" data-gmfilter="' + key + '"><span>' + esc(word(GAME_FILTERS[key])) + '</span> <i>' + count(key) + '</i></div>').join('') + '</div>';
+    const shown = g.mods.filter(m => inGameFilter(m, state.gameFilter));
+    const hint = g.mods.some(m => m.movable) ? '<div class="cf-intro gm-hint">' + esc(word('gmOrderHint')) + '</div>' : '';
+    const rows = shown.length ? shown.map(gameModRow).join('') : '<div class="hl-note">' + esc(word(g.mods.length ? 'gmNoneShown' : 'gmEmpty')) + '</div>';
+    const fresh = g.pendingItems.map(id => '<div class="gm-item"><div class="gm-row"><div class="gm-main"><div class="mname">' + esc(word('gmFreshName')(id)) + '</div><div class="gm-line">' + esc(word('gmFreshLine')) + '</div></div>' +
+      '<div class="key-btn" data-act="gmSteam" data-item="' + esc(id) + '">' + esc(word('gmSteam')) + ' &#x2197;</div></div></div>').join('');
+
+    return '<div class="errs-page workshop-page"><div class="gm-sec"><div class="gm-head"><div><div class="sec-t">' + esc(word('gmTitle')) + ' &middot; ' + g.mods.length + '</div><div class="cf-intro">' + esc(word('gmIntro')) + '</div></div>' +
+      '<div class="key-btn" data-act="gmFolder">' + esc(word('gmFolder')) + '</div></div>' +
+      gameNotices(g) + restartBar(g) + (g.mods.length ? chips + hint : '') + rows + fresh + '</div>' +
+      workshopSection() + '</div>';
+  }
+
+  function gameNotices(g) {
+    const note = state.modNote && state.modNote.guid === '#game-mods' ? notice(state.modNote.warn ? 'warn' : 'ok', '', state.lang === 'zh' ? state.modNote.zh : state.modNote.en) : '';
+
+    if (g.error) return note + notice('warn', word('gmErrorTitle'), word('gmReason')(g.error));
+
+    const safeMode = g.safeMode ? notice('warn', '', word('gmSafeMode')) : '';
+    const notReady = !g.ready && !g.safeMode ? notice('', '', word('gmNotReady')) : '';
+    const readOnly = g.readOnly && g.ready && g.mods.length ? notice('warn', '', word('gmReadOnly')) : '';
+
+    return note + safeMode + notReady + readOnly;
+  }
+
+  // What waits for a restart, with the button the game's screen has for it.
+  function restartBar(g) {
+    if (!g.changes && !g.fresh && !g.restartNotice) return '';
+
+    const button = '<div class="key-btn go" data-act="gmRestart">' + esc(word(g.canRestart ? 'gmRestartBtn' : 'quitGame')) + '</div>';
+    const ask = state.confirmRestart ? '<div class="gm-confirm"><b>' + esc(word(g.canRestart ? 'gmRestartAsk' : 'quitTitle')) + '</b><div class="hl-b">' + esc(word(g.canRestart ? 'gmRestartBody' : 'gmNoRestartBody')) + '</div>' +
+      '<div class="gm-acts"><div class="key-btn go" data-act="gmRestartYes">' + esc(word(g.canRestart ? 'gmRestartYes' : 'quitYes')) + '</div><div class="key-btn" data-act="gmRestartNo">' + esc(word('cancel')) + '</div></div></div>' : '';
+
+    return '<div class="notice upd gm-restart"><span class="ico">&#x21BB;</span><div><div>' + esc(word('gmRestartText')(g.changes, g.fresh)) + '</div><div class="acts">' + button + '</div>' + ask + '</div></div>';
+  }
+
+  function gameModRow(m) {
+    const g = gameMods();
+    const pips = m.badges.map(badge => '<span class="pip ' + (GAME_BADGE_PIPS[badge] || 'untp') + '">' + esc(word('gmBadges')[badge] || badge) + '</span>').join('');
+    const facts = [m.author ? word('by') + ' ' + m.author : '', m.version ? 'v' + m.version : '', word(m.workshop ? 'gmWorkshop' : 'gmLocal'), m.updated ? word('gmUpdated')(m.updated) : ''].filter(Boolean).join(' \u00b7 ');
+    const steam = m.itemId ? '<div class="key-btn" data-act="gmSteam" data-item="' + esc(m.itemId) + '">' + esc(word('gmSteam')) + ' &#x2197;</div>' : '';
+    const toggle = m.hasToggle ? '<label class="setting-toggle' + (g.readOnly ? ' locked' : '') + '" title="' + esc(word(m.enabled ? 'gmTurnOff' : 'gmTurnOn')) + '"><input type="checkbox" data-gmswitch="' + m.key + '"' + (m.enabled ? ' checked' : '') + (g.readOnly ? ' disabled' : '') + '><span class="track"></span><span class="knob"></span></label>' : '';
+    const classes = 'gm-item' + (m.mark ? ' ' + m.mark : '') + (m.enabled ? '' : ' off') + (state.gameJump === m.key ? ' flash' : '');
+
+    return '<div class="' + classes + '" data-gm="' + m.key + '"><div class="gm-row"><div class="gm-main"><div class="gm-name"><span class="mname">' + esc(m.name) + '</span>' + pips + '</div>' +
+      '<div class="msub">' + esc(facts) + '</div><div class="gm-line' + (m.mark ? ' ' + m.mark : '') + '">' + esc(gameLine(m)) + '</div></div>' +
+      steam + gameMoves(m, g) + toggle + '</div>' + gameHelp(m, g) + scriptConfirm(m) + '</div>';
+  }
+
+  const GAME_BADGE_PIPS = { wait: 'wrnp', failed: 'errp', blocked: 'errp', overridden: 'offp', pending: 'chg', script: 'untp' };
+
+  function gameLine(m) {
+    if (m.line === 'blurb') return m.blurb;
+
+    const line = word('gmLines')[m.line];
+
+    return typeof line === 'function' ? line(m.depName) : line || '';
+  }
+
+  function gameMoves(m, g) {
+    if (!m.movable || g.readOnly) return '';
+
+    const move = (where, glyph, isAllowed) => '<div class="key-btn' + (isAllowed ? '' : ' no') + '" data-act="gmMove" data-key="' + m.key + '" data-move="' + where + '" title="' + esc(word(GAME_MOVE_WORDS[where])) + '">' + glyph + '</div>';
+
+    return '<div class="gm-moves">' + move('top', '&#x2912;', m.canMoveUp) + move('up', '&#x25B2;', m.canMoveUp) + move('down', '&#x25BC;', m.canMoveDown) + move('bottom', '&#x2913;', m.canMoveDown) + '</div>';
+  }
+
+  const GAME_MOVE_WORDS = { top: 'moveTop', up: 'moveUp', down: 'moveDown', bottom: 'moveBottom' };
+
+  // What the row's problem means and what to do about it, as the game's screen says it.
+  function gameHelp(m, g) {
+    const help = word('gmHelps')[m.help];
+
+    if (!help) return '';
+
+    const title = typeof help[0] === 'function' ? help[0](m) : help[0];
+    const how = typeof help[1] === 'function' ? help[1](m) : help[1];
+    const button = (act, text, extra) => '<div class="key-btn' + (extra || '') + '" data-act="' + act + '" data-key="' + m.key + '">' + esc(text) + '</div>';
+    const buttons = [];
+    const s = m.script;
+
+    if ((m.help === 'slow' || m.help === 'systemOff' || m.help === 'runtime') && m.canReEnable && !g.readOnly) buttons.push(button('gmReEnable', word('gmReEnable'), ' go'));
+
+    if (m.help === 'consent' && m.canConfirm && !g.readOnly && state.gameConfirm !== m.key) buttons.push(button('gmConfirmOpen', word('gmConfirm'), ' go'));
+
+    if (m.help === 'depOff' && m.depKey !== null) buttons.push('<div class="key-btn" data-act="gmDep" data-key="' + m.depKey + '">' + esc(word('gmGoTo')(m.depName)) + '</div>');
+
+    if ((m.help === 'depOff' || m.help === 'depMissing') && m.depItemId) buttons.push('<div class="key-btn" data-act="gmSteam" data-item="' + esc(m.depItemId) + '" data-dep="1">' + esc(word('gmDepSteam')(m.depName)) + ' &#x2197;</div>');
+
+    if (m.help === 'damagedLocal') buttons.push('<div class="key-btn" data-act="gmFolder">' + esc(word('gmFolder')) + '</div>');
+
+    return '<div class="gm-help"><b>' + esc(title) + '</b><div class="hl-b">' + esc(how) + '</div>' + gameReasons(m, s).map(r => '<div class="hl-b' + (r.bad ? ' gm-bad' : '') + '">' + esc(r.text) + '</div>').join('') +
+      (buttons.length ? '<div class="gm-acts">' + buttons.join('') + '</div>' : '') + '</div>';
+  }
+
+  function gameReasons(m, s) {
+    const reason = text => word('gmReason')(text);
+    const lines = [];
+
+    if (m.help === 'consent' && s) {
+      if (s.change) lines.push({ text: reason(changeWord(s.change)), bad: s.change === 'publisher' });
+
+      if (s.publisherChanged && s.change !== 'publisher') lines.push({ text: word('gmChanges').publisher, bad: true });
+    }
+
+    if ((m.help === 'slow' || m.help === 'systemOff') && s && s.systemReason) lines.push({ text: reason(s.systemReason), bad: false });
+
+    if (m.help === 'runtime' && s && s.runtimeReason) lines.push({ text: reason(s.runtimeReason), bad: false });
+
+    if (m.help === 'other' && m.reason) lines.push({ text: reason(m.reason), bad: false });
+
+    return lines;
+  }
+
+  function changeWord(change) {
+    return word('gmChanges')[change] || word('gmChanges').again;
+  }
+
+  // The question the game asks before a mod's scripts may run.
+  function scriptConfirm(m) {
+    if (state.gameConfirm !== m.key || !m.script) return '';
+
+    const s = m.script;
+    const publisher = m.workshop ? s.publisher || '-' : word('gmLines').local;
+    const fact = (label, value) => '<span>' + esc(word(label)) + '</span><span>' + esc(String(value)) + '</span>';
+
+    return '<div class="gm-confirm"><b>' + esc(word('gmConfirmTitle')) + '</b><div class="hl-b">' + esc(word('gmConfirmBody')) + '</div>' +
+      '<div class="gm-facts">' + fact('gmScriptFiles', s.files) + fact('gmScriptApi', s.api) + fact('gmPublisher', publisher) + (s.change ? fact('gmWhyConfirm', changeWord(s.change)) : '') + '</div>' +
+      '<div class="hl-b gm-bad">' + esc(word('gmConfirmRisk')) + '</div>' +
+      '<div class="gm-acts"><div class="key-btn go" data-act="gmConfirm" data-key="' + m.key + '">' + esc(word('gmConfirm')) + '</div><div class="key-btn" data-act="gmConfirmNo">' + esc(word('cancel')) + '</div></div></div>';
+  }
+
+  // The BepInEx mods found in Workshop items, which the Mod Manager copies into BepInEx/plugins.
+  function workshopSection() {
+    const w = workshop();
+    const items = workshopItems();
+    const status = word('wsStatus')[w.status] || '';
+    const error = w.error ? notice('warn', word('wsErrorTitle'), w.error) : '';
+    const rescan = w.status === 'done' || w.status === 'waiting' ? '<div class="key-btn" data-act="wsRescan">' + esc(word('wsRescan')) + '</div>' : '';
+    const list = items.length ? items.map(workshopCard).join('') : w.status === 'done' ? '<div class="hl-note">' + esc(word('wsNone')) + '</div>' : '';
+
+    return '<div class="gm-sec"><div class="gm-head"><div><div class="sec-t">' + esc(word('wsTitle')) + ' &middot; ' + items.length + '</div><div class="cf-intro">' + esc(word('wsIntro')) + '</div></div>' + rescan + '</div>' +
+      (status ? '<div class="hl-note">' + esc(status) + '</div>' : '') + error + list + '</div>';
+  }
+
+  function workshopCard(item) {
+    const tag = word('wsStates')[item.state === 'skipped' ? item.skip || 'skipped' : item.state] || item.state;
+    const level = item.skip === 'blocked' || item.skip === 'refused' ? 'err' : isWorkshopProblem(item) ? 'warn' : '';
+    const why = item.why && item.skip !== 'noPlugin' ? '<div class="hl-b">' + esc(word('gmReason')(item.why)) + '</div>' : '';
+    const files = item.files.length ? '<div class="hl-files">' + item.files.map(f => esc('BepInEx/plugins/' + f)).join('<br>') + '</div>' : '';
+    const powers = item.powers.length ? '<div class="hl-b">' + esc(word('wsPowers')(item.powers.map(p => word('powers')[p] || p))) + '</div>' : '';
+    const again = item.state === 'removed' || item.state === 'held' || item.skip === 'conflict' ? '<div class="key-btn" data-act="wsReinstall" data-item="' + esc(item.id) + '">' + esc(word(item.state === 'removed' ? 'wsInstallAgain' : 'tryAgain')) + '</div>' : '';
+
+    return '<div class="hl-item' + (level ? ' ' + level : '') + '"><div class="gm-name"><span class="mname">' + esc(item.name || word('gmFreshName')(item.id)) + '</span><span class="pip ' + (item.state === 'installed' ? 'chg' : level === 'err' ? 'errp' : level ? 'wrnp' : 'offp') + '">' + esc(tag) + '</span></div>' +
+      '<div class="hl-b">' + esc(word('wsExplain')[item.state === 'skipped' ? item.skip || 'skipped' : item.state] || '') + '</div>' + why + powers + files +
+      '<div class="gm-acts">' + again + '<div class="key-btn" data-act="gmSteam" data-item="' + esc(item.id) + '">' + esc(word('gmSteam')) + ' &#x2197;</div></div></div>';
+  }
+
+  // The buttons on the WORKSHOP tab.
+  function gameAct(name, act) {
+    const key = act.dataset.key;
+
+    switch (name) {
+      case 'gmFolder': send('gameFolder'); break;
+      case 'gmMove': send('gameMove', [key, act.dataset.move]); break;
+      case 'gmReEnable': send('gameReEnable', [key]); break;
+      case 'gmSteam': send('gameSteam', [act.dataset.item, act.dataset.dep ? '1' : '0']); break;
+      case 'wsRescan': send('workshopRescan'); break;
+      case 'wsReinstall': send('workshopReinstall', [act.dataset.item]); break;
+      case 'gmConfirm':
+        state.gameConfirm = null;
+        send('gameConfirm', [key]);
+        break;
+      case 'gmConfirmOpen':
+      case 'gmConfirmNo':
+        state.gameConfirm = name === 'gmConfirmOpen' ? Number(key) : null;
+        render();
+        break;
+      case 'gmRestart':
+      case 'gmRestartNo':
+        state.confirmRestart = name === 'gmRestart';
+        render();
+        break;
+      case 'gmRestartYes':
+        state.confirmRestart = false;
+        send(gameMods().canRestart ? 'restartGame' : 'quitGame');
+        render();
+        break;
+      case 'gmDep': jumpToGameMod(Number(key)); break;
+    }
+  }
+
+  // GO TO on a mod that needs another: show that one, and flash it so the eye finds it.
+  function jumpToGameMod(key) {
+    state.gameFilter = 'all';
+    state.gameJump = key;
+    render();
+
+    const row = pane.querySelector('[data-gm="' + key + '"]');
+
+    if (row) row.scrollIntoView({ block: 'center' });
+
+    setTimeout(() => { if (state.gameJump === key) state.gameJump = null; }, 1600);
   }
 
   function notice(kind, title, body) {
@@ -3721,6 +4200,15 @@
       return;
     }
 
+    const gmFilter = target.closest('[data-gmfilter]');
+
+    if (gmFilter) {
+      state.gameFilter = gmFilter.dataset.gmfilter;
+      render();
+
+      return;
+    }
+
     const page = target.closest('[data-page]');
 
     if (page) {
@@ -3865,6 +4353,7 @@
       state.confirmQuit = actName === 'quitGame';
       renderPend();
     } else if (actName === 'quitYes' && state.confirmQuit) send('quitGame');
+    else if (actName.indexOf('gm') === 0 || actName.indexOf('ws') === 0) gameAct(actName, act);
     else if (actName === 'reset' && row) resetRow(row);
     else if ((actName === 'worldKeep' || actName === 'worldGlobal') && row) send('world', settingParts(row).slice(0, 3).concat([actName === 'worldKeep' ? 'keep' : 'global']));
     else if (actName === 'bind' && row) bind(row, act);
@@ -3986,6 +4475,12 @@
     const target = e.target;
 
     if (target.closest('[data-own]')) return;
+
+    if (target.dataset.gmswitch) {
+      send('gameSwitch', [target.dataset.gmswitch, target.checked ? '1' : '0']);
+
+      return;
+    }
 
     const row = rowOf(target);
 
@@ -4271,6 +4766,9 @@
     state.confirmEmpty = false;
     state.confirmQuit = false;
     state.noteFor = '';
+    state.gameConfirm = null;
+    state.confirmRestart = false;
+    state.gameJump = null;
 
     if (!modByGuid(state.selected)) state.selected = view.mods.length ? (view.mods.find(m => m.loaded) || view.mods[0]).guid : null;
 
@@ -4324,6 +4822,12 @@
   }
 
   function openOn(filter) {
+    if (filter === 'workshop') {
+      state.page = 'workshop';
+
+      return;
+    }
+
     const first = filter === 'updates' ? mods().find(isUpdatable) : null;
 
     state.filter = filter;

@@ -1,10 +1,10 @@
 Name: Mod Manager
-Summary: An in-game Mods screen. See every installed mod, turn mods on or off, change settings, install updates and browse Nexus mods without leaving the game. It also shows which mods clash, finds the mod behind a crash, and warns about mods that may not fit your game version or are installed wrong. Works with every BepInEx mod. Needs Exiled's Toolkit.
+Summary: An in-game Mods screen. See every installed mod, turn mods on or off, change settings, install updates and browse Nexus mods without leaving the game. It runs your Steam Workshop mods too, and installs BepInEx mods from the Workshop. It also shows which mods clash, finds the mod behind a crash, and warns about mods installed wrong. Needs Exiled's Toolkit.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/1-save-safe.png[/img][/center]
 
-Mod Manager adds a Mods screen to Survival Log. It lists every BepInEx mod you have installed, shows whether each one loaded, and lets you change their settings, turn them on or off, uninstall them and install their updates, all without opening a .cfg file. Open it with the Mods button in the Esc menu or on the title screen, or set a key for it (OpenKey in the config, unbound by default).
+Mod Manager adds a Mods screen to Survival Log. It lists every BepInEx mod you have installed, shows whether each one loaded, and lets you change their settings, turn them on or off, uninstall them and install their updates, all without opening a .cfg file. It also runs the mods the game loads from the Steam Workshop, and installs the BepInEx mods you subscribe to there. Open it with the Mods button in the Esc menu or on the title screen, or set a key for it (OpenKey in the config, unbound by default).
 
 [size=5]Main features[/size]
 [list]
@@ -23,6 +23,8 @@ Mod Manager adds a Mods screen to Survival Log. It lists every BepInEx mod you h
 [*][b]Health check[/b]: a HEALTH page shows what is wrong with how your mods are installed: the same mod or DLL twice, a folder unpacked one level too deep, a BepInEx build these mods are not made for, a mod that needs a newer Exiled's Toolkit, and settings files left from mods you removed. It also checks the game's data and code for changes no mod reported, names the mods that most likely made them, and says when the last session did not close normally.[/*]
 [*][b]Find the problem mod[/b]: when the game crashes or something stops working, FIND THE PROBLEM MOD on the HEALTH page turns off about half of your mods each start, and you say whether the problem is still there. If the game crashes, that counts as still broken without you saying so. 20 mods take 5 or 6 starts. At the end it names the mod, keeps it off and turns the rest back on. SAFE START runs one start with your other mods off, to check whether a mod causes the problem at all.[/*]
 [*][b]Browse[/b]: a BROWSE page lists every mod for the game on Nexus, with search, filters and sorting. Mods whose authors set them up for the Mod Manager install with one click, along with the mods they need, and UNDO takes them out again. The rest are marked as manual downloads, with an ASK THE AUTHOR button that copies a short request for Mod Manager support and opens the mod's posts on Nexus for you to paste it.[/*]
+[*][b]Steam Workshop[/b]: a WORKSHOP page lists the mods the game loads itself, from the Workshop and the game's Mods folder. It is the same list as the game's Mods screen. Turn them on or off, move them in the load order, confirm their scripts, and see why one didn't load. RESTART GAME restarts the game through Steam so the changes apply.[/*]
+[*][b]BepInEx mods from the Workshop[/b]: subscribe to a BepInEx mod on the Steam Workshop and the Mod Manager copies it into BepInEx\plugins for the next start. When Steam updates it, the files are replaced, and when you unsubscribe, they come out again. A mod you already have from somewhere else is skipped. The WORKSHOP page shows each one's files and what it can do. Turn AutoInstall off in the config to stop this.[/*]
 [*][b]Profiles[/b]: save a setup (which mods are on and every setting you changed) and go back to it any time. COPY CODE gives a short code to share. Paste one, or a mod list, and the PROFILES page shows everything it would change before it changes anything. It installs what it can from BROWSE and links the rest on Nexus.[/*]
 [*][b]Dependencies[/b]: each mod's page lists what it needs (with the version it asks for), what it can use, what it does not work with, and which mods need or use it. A missing, off or wrong-version mod is marked red.[/*]
 [*][b]Update checks and installs[/b]: at each start it asks GitHub and the Survival Log Wiki which mods have a newer release and shows one message saying how many. INSTALL UPDATE downloads the new version and puts it in place for the next start, keeping the old files. Turn on WikiDownloads and mods on the wiki's list download from the wiki first, so they update even where GitHub is slow or blocked. INSTALL ALL UPDATES updates every mod at once and marks any update it held back. A mod's page shows the notes of every release since yours, and ROLL BACK puts the old version back if the new one gives you trouble. Each update is checked first: it must be the same mod, from the same GitHub repository as before or the exact file the wiki lists, with no program files. An update that newly starts programs, loads other code or uses the registry is refused, and one that can do something else the old version could not (like connect to the internet) asks you before it installs, unless it is the exact file the wiki lists.[/*]
@@ -35,7 +37,7 @@ Mod Manager adds a Mods screen to Survival Log. It lists every BepInEx mod you h
 [*][b]Game version warning[/b]: a mod not known to work on your game version gets a grey mark, which turns red if it logs errors. Mod authors can list newer game versions their mod works on without a new release. A mod that uses game code your game version no longer has gets an OUTDATED mark, and its page lists what is missing.[/*]
 [/list]
 
-The Mod Manager adds nothing to your save and does not edit game files. It only goes online for the checks at each start (GitHub, the Survival Log Wiki, and Nexus Mods once a day), for update downloads and for changelogs. It needs no account or key, and sends none of your files, settings or saves.
+The Mod Manager adds nothing to your save and does not edit game files. It copies the BepInEx mods from your Workshop items into BepInEx\plugins, and saves changes on the WORKSHOP page the way the game's Mods screen does. It only goes online for the checks at each start (GitHub, the Survival Log Wiki, and Nexus Mods once a day), for update downloads and for changelogs. It needs no account or key, and sends none of your files, settings or saves.
 
 [size=5]For mod authors[/size]
 Your mod shows up with no work at all. To give it a name in both languages, an icon, a banner, a category, links, item pickers, live settings, update installs and more, add a few lines of metadata to your .csproj. Your mod does not need a reference to the Mod Manager. The [url=https://github.com/AnExiledDev/SurvivalLog-ModManager#for-mod-authors]full guide is in the README[/url].
@@ -53,6 +55,9 @@ Works in English and Chinese.
 [*]A Nexus version is only shown when the mod's DLL is the one uploaded to Nexus. With many mods from Nexus, some show their version a day or two later.[/*]
 [*]An uninstalled mod keeps running until you quit the game.[/*]
 [*]SAFE START and FIND THE PROBLEM MOD count it as a crash when the game ends any way other than quitting normally, such as closing it from Task Manager or Steam.[/*]
+[*]A BepInEx mod from the Workshop loads from the next start. After you unsubscribe, it still loads at the next start, and its files come out during that start.[/*]
+[*]BepInEx mods from the Workshop install without the checks INSTALL UPDATE runs, since you chose them on the Workshop. The WORKSHOP page shows what each one can do.[/*]
+[*]The WORKSHOP page leaves out thumbnails, the texture budget, the script developer mode and each mod's windows and settings. Use the game's Mods screen for those.[/*]
 [/list]
 
 [size=5]Requirements[/size]
@@ -75,7 +80,7 @@ Works in English and Chinese.
 Delete [font=Courier New]ModManager.dll[/font] from the [font=Courier New]BepInEx\plugins[/font] folder. Settings you changed with it stay in the other mods' .cfg files.
 
 [size=5]Configuration[/size]
-The Mod Manager's own settings (the key that opens it, update checks, downloads from the wiki, the update message) can be changed on the Mods screen, or in [font=Courier New]BepInEx\config\com.dev.survivallog.modmanager.cfg[/font] while the game is closed (see [url=https://github.com/AnExiledDev/SurvivalLog-ModManager/blob/main/CONFIG.md]CONFIG.md[/url]). The cfg file explains each setting in English and Chinese.
+The Mod Manager's own settings (the key that opens it, update checks, downloads from the wiki, the update message, Workshop installs) can be changed on the Mods screen, or in [font=Courier New]BepInEx\config\com.dev.survivallog.modmanager.cfg[/font] while the game is closed (see [url=https://github.com/AnExiledDev/SurvivalLog-ModManager/blob/main/CONFIG.md]CONFIG.md[/url]). The cfg file explains each setting in English and Chinese.
 
 [size=5]Feedback[/size]
 Found a bug or have an idea? Come say hi in the [url=https://discord.gg/pDrQtqbZgb]unofficial modding Discord for Survival Log[/url], or leave a comment here. For bugs, please include [font=Courier New]BepInEx\LogOutput.log[/font] and [font=Courier New]BepInEx\mod-manager.log[/font].
@@ -88,7 +93,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-ModManage
 [line]
 [size=5]简体中文[/size]
 
-Mod Manager 为 Survival Log 加入一个模组界面。它列出你安装的每个 BepInEx 模组，显示每个模组是否已加载，并让你修改设置、开启或关闭模组、卸载模组、安装更新，全程不用打开 .cfg 文件。点击 Esc 菜单或标题画面中的「模组」按钮即可打开，也可以为它设置按键（配置中的 OpenKey，默认不绑定）。
+Mod Manager 为 Survival Log 加入一个模组界面。它列出你安装的每个 BepInEx 模组，显示每个模组是否已加载，并让你修改设置、开启或关闭模组、卸载模组、安装更新，全程不用打开 .cfg 文件。它还能管理游戏从 Steam 创意工坊加载的 Mod，并安装你在创意工坊订阅的 BepInEx 模组。点击 Esc 菜单或标题画面中的「模组」按钮即可打开，也可以为它设置按键（配置中的 OpenKey，默认不绑定）。
 
 [size=5]主要功能[/size]
 [list]
@@ -107,6 +112,8 @@ Mod Manager 为 Survival Log 加入一个模组界面。它列出你安装的每
 [*][b]安装检查[/b]：「健康」页会列出模组安装上的问题：同一个模组或 DLL 装了两次、解压时多套了一层文件夹、不是这些模组所用的 BepInEx 版本、需要更新版 Exiled's Toolkit 的模组，以及已删除模组留下的设置文件。它还会检查游戏的数据和代码里有没有模组没报告的改动，写出最可能做了这些改动的模组，并在上次游戏没有正常关闭时告诉你。[/*]
 [*][b]查找问题模组[/b]：游戏崩溃或某个功能失灵时，「健康」页上的「查找问题模组」每次启动会关闭大约一半的模组，由你告诉它问题是否还在。游戏崩溃时不用你说，也会算作还是有问题。20 个模组需要启动 5 到 6 次。最后它会写出是哪个模组，让它保持关闭，并重新开启其他模组。「安全启动」会让一次启动关闭你的其他模组，先确认问题是不是模组导致的。[/*]
 [*][b]浏览[/b]：「浏览」页列出 Nexus 上本游戏的所有模组，可搜索、筛选和排序。作者为模组管理器做好设置的模组一键即可安装，所需的模组也会一起装上，「撤销」可以再移除。其他模组标为需要手动下载，并有「请作者支持」按钮：它会复制一段请求模组管理器支持的简短留言，并打开该模组在 Nexus 上的帖子页面，由你粘贴发送。[/*]
+[*][b]Steam 创意工坊[/b]：「创意工坊」页列出由游戏加载的 Mod，包括创意工坊的条目和游戏 Mods 文件夹里的 Mod，和游戏的 Mod 界面是同一份列表。可以开启或关闭、调整加载顺序、确认启用脚本，还能看到某个 Mod 没有加载的原因。「重启游戏」会通过 Steam 重启游戏，让改动生效。[/*]
+[*][b]创意工坊里的 BepInEx 模组[/b]：在 Steam 创意工坊订阅 BepInEx 模组后，模组管理器会把它复制到 BepInEx\plugins，下次启动时加载。Steam 更新条目时会换上新文件，取消订阅后文件会被移走。如果你已经从别处装了同一个模组，就跳过创意工坊的副本。「创意工坊」页会显示每个模组的文件和它能做的事。不想自动安装的话，在配置中关闭 AutoInstall。[/*]
 [*][b]配置方案[/b]：保存一套配置（哪些模组开启，以及你改过的每项设置），随时换回去。「复制代码」会生成一段可分享的短代码；粘贴代码或模组列表后，「配置方案」页会先列出它将改变的所有内容，再进行更改，能从「浏览」安装的模组会自动安装，其余的给出 Nexus 链接。[/*]
 [*][b]依赖[/b]：每个模组页面会列出它需要的模组（及要求的版本）、可配合的模组、不兼容的模组，以及需要或使用它的模组。缺失、已关闭或版本不符的模组会标红。[/*]
 [*][b]检查并安装更新[/b]：每次启动时向 GitHub 和 Survival Log 维基查询哪些模组有新版本，并用一条消息告诉你有几个。「安装更新」会下载新版本，下次启动时生效，旧文件会保留。开启 WikiDownloads 后，维基列出的模组会先从维基下载，所以在 GitHub 很慢或打不开的地方也能更新。「安装全部更新」可一次更新所有模组，并标出它没有安装的更新。模组页面会显示你的版本之后每次发布的更新说明，如果新版本有问题，「退回」可以换回旧版本。每次更新都会先检查：必须是同一个模组、来自与之前相同的 GitHub 仓库或正是维基列出的文件、不含程序文件。新版本如果开始启动其他程序、加载其他代码或使用注册表，会被拒绝；如果能做到旧版本做不到的其他事（比如连接互联网），安装前会先询问你，除非它正是维基列出的文件。[/*]
@@ -119,7 +126,7 @@ Mod Manager 为 Survival Log 加入一个模组界面。它列出你安装的每
 [*][b]游戏版本提醒[/b]：尚未确认可在你的游戏版本上运行的模组会显示灰色标记；如果它记录了错误，标记会变红。模组作者无需发布新版本，即可列出模组可运行的新游戏版本。如果模组用到的游戏代码在你的游戏版本中已经不存在，它会标为「可能过时」，页面上会列出缺少的部分。[/*]
 [/list]
 
-Mod Manager 不会向存档添加任何内容，也不会修改游戏文件。它只在每次启动检查时（GitHub、Survival Log 维基，以及每天一次的 Nexus Mods）、下载更新和查看更新日志时联网。不需要账号或密钥，也不会发送你的任何文件、设置或存档。
+Mod Manager 不会向存档添加任何内容，也不会修改游戏文件。它会把创意工坊条目里的 BepInEx 模组复制到 BepInEx\plugins，并像游戏的 Mod 界面一样保存你在「创意工坊」页做的改动。它只在每次启动检查时（GitHub、Survival Log 维基，以及每天一次的 Nexus Mods）、下载更新和查看更新日志时联网。不需要账号或密钥，也不会发送你的任何文件、设置或存档。
 
 [size=5]致模组作者[/size]
 你的模组无需任何改动就会显示在列表中。如果想提供中英文名称、图标、横幅、分类、链接、物品选择器、实时生效的设置、一键安装更新等，只需在 .csproj 中加几行元数据，不需要引用 Mod Manager。[url=https://github.com/AnExiledDev/SurvivalLog-ModManager#for-mod-authors]完整说明见 README[/url]（英文）。
@@ -135,6 +142,9 @@ Mod Manager 不会向存档添加任何内容，也不会修改游戏文件。�
 [*]只有模组的 DLL 与上传到 Nexus 的相同时，才会显示 Nexus 版本。来自 Nexus 的模组很多时，有些会晚一两天才显示版本。[/*]
 [*]卸载的模组在你退出游戏之前会继续运行。[/*]
 [*]「安全启动」和「查找问题模组」会把从游戏内退出以外的任何关闭方式都算作崩溃，用任务管理器或 Steam 关闭也一样。[/*]
+[*]创意工坊里的 BepInEx 模组从下次启动开始加载。取消订阅后，下次启动时它仍会加载一次，它的文件会在那次启动中被移走。[/*]
+[*]创意工坊里的 BepInEx 模组安装时不做「安装更新」的那些检查，因为是你自己在创意工坊选的。「创意工坊」页会显示每个模组能做的事。[/*]
+[*]「创意工坊」页没有缩略图、贴图预算、脚本开发模式，也没有各个 Mod 自己的窗口和设置。这些请在游戏的 Mod 界面中使用。[/*]
 [/list]
 
 [size=5]前置要求[/size]
@@ -157,7 +167,7 @@ Mod Manager 不会向存档添加任何内容，也不会修改游戏文件。�
 从 [font=Courier New]BepInEx\plugins[/font] 文件夹中删除 [font=Courier New]ModManager.dll[/font]。用它修改过的设置会保留在其他模组的 .cfg 文件中。
 
 [size=5]配置[/size]
-Mod Manager 自己的设置（打开界面的按键、检查更新、从维基下载、更新消息）可以在模组界面中修改，也可以在游戏关闭时编辑 [font=Courier New]BepInEx\config\com.dev.survivallog.modmanager.cfg[/font]。配置文件中每项设置都有中文说明，完整说明见 [url=https://github.com/AnExiledDev/SurvivalLog-ModManager/blob/main/CONFIG.md]CONFIG.md[/url]（英文）。
+Mod Manager 自己的设置（打开界面的按键、检查更新、从维基下载、更新消息、创意工坊安装）可以在模组界面中修改，也可以在游戏关闭时编辑 [font=Courier New]BepInEx\config\com.dev.survivallog.modmanager.cfg[/font]。配置文件中每项设置都有中文说明，完整说明见 [url=https://github.com/AnExiledDev/SurvivalLog-ModManager/blob/main/CONFIG.md]CONFIG.md[/url]（英文）。
 
 [size=5]反馈[/size]
 发现 bug 或有好点子？欢迎来 [url=https://discord.gg/pDrQtqbZgb]Survival Log 非官方模组 Discord[/url] 打个招呼，或在这里留言。报告 bug 时，请附上 [font=Courier New]BepInEx\LogOutput.log[/font] 和 [font=Courier New]BepInEx\mod-manager.log[/font]。

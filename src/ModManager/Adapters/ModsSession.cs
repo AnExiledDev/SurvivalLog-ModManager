@@ -21,6 +21,9 @@ internal sealed class ModsSession
     private const string Holder = "modmanager";
     private const string UpdatesFilter = "updates";
 
+    /// <summary>Opens the screen on WORKSHOP, for the toast that says what checking the Workshop did.</summary>
+    private const string WorkshopTab = "workshop";
+
     /// <summary>More than any real chain of mods needing mods, so a loop in what mods declare cannot run forever.</summary>
     private const int MaxNeeded = 50;
 
@@ -49,6 +52,8 @@ internal sealed class ModsSession
     private readonly WebKeyboard _keyboard = new();
     private readonly KeyCapture _capture = new();
     private readonly GameItemTable _items;
+    private readonly GameModControls _gameMods;
+    private readonly WorkshopInstalls _workshop;
     private readonly Func<KeyCode> _openKey;
     private readonly Func<bool> _isOpenKeyDown;
 
@@ -94,7 +99,7 @@ internal sealed class ModsSession
     private BilingualText? _profileProblem;
     private BilingualText? _profileNote;
 
-    public ModsSession(WebPage page, PluginCatalog catalog, GameItemTable items, UpdateBook updates, UpdateChecks checks, NexusLookups nexus, GameFitChecks fits, UpdateInstaller installer, LogWatch watch, GameTables tables, CodeScan code, StartPlans starts, SavedFile profileFile, Func<KeyCode> openKey, Func<bool> isCheckingForUpdates, Func<bool> isUsingWikiCopies, Func<bool> isShowingUpdateToast, Action<string> log)
+    public ModsSession(WebPage page, PluginCatalog catalog, GameItemTable items, UpdateBook updates, UpdateChecks checks, NexusLookups nexus, GameFitChecks fits, UpdateInstaller installer, LogWatch watch, GameTables tables, CodeScan code, StartPlans starts, GameModControls gameMods, WorkshopInstalls workshop, SavedFile profileFile, Func<KeyCode> openKey, Func<bool> isCheckingForUpdates, Func<bool> isUsingWikiCopies, Func<bool> isShowingUpdateToast, Action<string> log)
     {
         _page = page;
         _catalog = catalog;
@@ -107,6 +112,8 @@ internal sealed class ModsSession
         _tables = tables;
         _code = code;
         _starts = starts;
+        _gameMods = gameMods;
+        _workshop = workshop;
         _mailbox = PageInbox.Listen(PageCommand.Prefix);
         _openKey = openKey;
         _isOpenKeyDown = () => Input.GetKeyDown(_openKey());
@@ -128,6 +135,8 @@ internal sealed class ModsSession
             _checks.LoadSaved(UpdateRepositories());
             _nexus.LoadSaved();
             _fits.Start(_catalog.Dlls());
+            _workshop.Start();
+            _catalog.WorkshopOf = _workshop.OfGuid;
 
             if (_isCheckingForUpdates()) CheckForUpdates(true);
         }
@@ -145,6 +154,10 @@ internal sealed class ModsSession
         var gameCode = _code.Continue(Claims.All);
         var hasCheckedGameCode = gameCode != null;
 
+        _workshop.Continue();
+
+        var hasLookedAtWorkshop = _workshop.TakeFinished();
+
         if (hasCheckedData) _reading = reading;
 
         // The mods' code checks name the mods that write each table, so a reading sorted before they finished is sorted again.
@@ -157,9 +170,11 @@ internal sealed class ModsSession
 
         if (hasInstalled) InstallFreshNeeds();
 
+        if (hasLookedAtWorkshop) TellWorkshopNews();
+
         if (_nexus.IsWaiting && _checks.IsIndexSettled && _isCheckingForUpdates()) AskNexus();
 
-        if ((hasChecked || hasInstalled || hasAskedNexus || hasCheckedCode || hasCheckedData || hasCheckedGameCode) && _isOpen) _page.Run(PageScript.Refresh(Shown()));
+        if ((hasChecked || hasInstalled || hasAskedNexus || hasCheckedCode || hasCheckedData || hasCheckedGameCode || hasLookedAtWorkshop) && _isOpen) _page.Run(PageScript.Refresh(Shown()));
         else RedrawForNewErrors(now);
 
         if (_capture.Target != null)
@@ -359,6 +374,35 @@ internal sealed class ModsSession
                 _profileNote = null;
                 RefreshOpen();
                 break;
+            case PageCommand.GameModSwitch gameSwitch:
+                ShowAfterGameChange(_gameMods.Switch(gameSwitch.Key, gameSwitch.IsOn));
+                break;
+            case PageCommand.GameModMove gameMove:
+                ShowAfterGameChange(_gameMods.Move(gameMove.Key, GameOrderMove(gameMove.Move)));
+                break;
+            case PageCommand.GameModConfirm confirm:
+                ShowAfterGameChange(_gameMods.Confirm(confirm.Key));
+                break;
+            case PageCommand.GameModReEnable reEnable:
+                ShowAfterGameChange(_gameMods.ReEnable(reEnable.Key));
+                break;
+            case PageCommand.GameModSteam steam:
+                ShowAfterGameChange(_gameMods.OpenSteam(steam.ItemId, steam.IsDependency));
+                break;
+            case PageCommand.OpenGameModsFolder:
+                ShowAfterGameChange(_gameMods.OpenModsFolder());
+                break;
+            case PageCommand.RestartGame:
+                ShowAfterGameChange(_gameMods.Restart());
+                break;
+            case PageCommand.WorkshopRescan:
+                _workshop.Rescan();
+                RefreshOpen();
+                break;
+            case PageCommand.WorkshopReinstall workshopReinstall:
+                _workshop.Reinstall(workshopReinstall.ItemId);
+                RefreshOpen();
+                break;
             case PageCommand.Unknown unknown:
                 _log("unknown message from the Mods page: " + unknown.Text);
                 break;
@@ -423,6 +467,37 @@ internal sealed class ModsSession
             Key = "modmanager-updates",
         });
     }
+
+    /// <summary>A toast when checking the Workshop put a mod in, updated one, took one out or could not install one.</summary>
+    private void TellWorkshopNews()
+    {
+        if (_workshop.TakeNews() is not { } text) return;
+
+        var isChinese = GameLanguage.IsChinese();
+
+        Toasts.Show(new ToastRequest("Mod Manager", isChinese ? "创意工坊模组" : "Workshop mods")
+        {
+            Body = isChinese ? text.Chinese : text.English,
+            OnClick = () => OpenScreen(WorkshopTab),
+            Key = "modmanager-workshop",
+        });
+    }
+
+    /// <summary>Redraws the page after a change to the game's mod list, with the reason when the game refused it.</summary>
+    private void ShowAfterGameChange(BilingualText? refusal) =>
+        _page.Run(PageScript.Replace(Shown(), refusal == null ? null : new ModNote(GameModsNote, true, refusal)));
+
+    /// <summary>The note of a game mod action belongs to no BepInEx mod, so it uses a name no plugin has.</summary>
+    private const string GameModsNote = "#game-mods";
+
+    private static GameCore.HotUpdate.ReduxUI.ModManagerView.OrderMove GameOrderMove(GameMove move) => move switch
+    {
+        GameMove.Up => GameCore.HotUpdate.ReduxUI.ModManagerView.OrderMove.Up,
+        GameMove.Down => GameCore.HotUpdate.ReduxUI.ModManagerView.OrderMove.Down,
+        GameMove.Top => GameCore.HotUpdate.ReduxUI.ModManagerView.OrderMove.Top,
+        GameMove.Bottom => GameCore.HotUpdate.ReduxUI.ModManagerView.OrderMove.Bottom,
+        _ => throw new ArgumentOutOfRangeException(nameof(move), move, null),
+    };
 
     private void SendPictures()
     {
@@ -910,6 +985,8 @@ internal sealed class ModsSession
             PlanFailed = _starts.Failed,
             PlanRefusal = _starts.WhyNot(mods),
             LastCrash = _starts.LastCrash,
+            Game = _gameMods.Read(),
+            Workshop = _workshop.View(),
         };
     }
 

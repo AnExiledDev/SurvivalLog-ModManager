@@ -155,6 +155,33 @@ public abstract record PageCommand
     /// <summary>Stop showing a profile.</summary>
     public sealed record ProfileClose : PageCommand;
 
+    /// <summary>Turn a mod in the game's mod list on or off. The key is its place in that list, from the view.</summary>
+    public sealed record GameModSwitch(int Key, bool IsOn) : PageCommand;
+
+    /// <summary>Move a mod in the game's load order.</summary>
+    public sealed record GameModMove(int Key, GameMove Move) : PageCommand;
+
+    /// <summary>The player read what a mod's scripts can do and lets them run.</summary>
+    public sealed record GameModConfirm(int Key) : PageCommand;
+
+    /// <summary>Let a mod's scripts run again after the game stopped them for an error.</summary>
+    public sealed record GameModReEnable(int Key) : PageCommand;
+
+    /// <summary>Open a Workshop item in Steam: its page when it is a mod another one needs, else its change notes.</summary>
+    public sealed record GameModSteam(ulong ItemId, bool IsDependency) : PageCommand;
+
+    /// <summary>Open the folder the game loads local mods from.</summary>
+    public sealed record OpenGameModsFolder : PageCommand;
+
+    /// <summary>Restart the game through Steam, or quit when it can't.</summary>
+    public sealed record RestartGame : PageCommand;
+
+    /// <summary>Read every Workshop item again for BepInEx mods.</summary>
+    public sealed record WorkshopRescan : PageCommand;
+
+    /// <summary>Put a Workshop item's BepInEx mod back in after the player took it out, or try one that was skipped.</summary>
+    public sealed record WorkshopReinstall(ulong ItemId) : PageCommand;
+
     public sealed record Unknown(string Text) : PageCommand;
 
     public static PageCommand Parse(string message)
@@ -219,6 +246,30 @@ public abstract record PageCommand
         ("profileUse", 1) => new ProfileUse(),
         ("profileKeep", 1) => new ProfileKeep(),
         ("profileClose", 1) => new ProfileClose(),
+        ("gameSwitch", 3) when KeyOf(parts[1]) is { } key && parts[2] is "0" or "1" => new GameModSwitch(key, parts[2] == "1"),
+        ("gameMove", 3) when KeyOf(parts[1]) is { } key && GameMoveOf(parts[2]) is { } move => new GameModMove(key, move),
+        ("gameConfirm", 2) when KeyOf(parts[1]) is { } key => new GameModConfirm(key),
+        ("gameReEnable", 2) when KeyOf(parts[1]) is { } key => new GameModReEnable(key),
+        ("gameSteam", 3) when ItemIdOf(parts[1]) is { } item && parts[2] is "0" or "1" => new GameModSteam(item, parts[2] == "1"),
+        ("gameFolder", 1) => new OpenGameModsFolder(),
+        ("restartGame", 1) => new RestartGame(),
+        ("workshopRescan", 1) => new WorkshopRescan(),
+        ("workshopReinstall", 2) when ItemIdOf(parts[1]) is { } item => new WorkshopReinstall(item),
+        _ => null,
+    };
+
+    private static int? KeyOf(string text) =>
+        int.TryParse(text, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var key) && key > 0 ? key : null;
+
+    private static ulong? ItemIdOf(string text) =>
+        ulong.TryParse(text, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var id) && id > 0 ? id : null;
+
+    private static GameMove? GameMoveOf(string text) => text switch
+    {
+        "up" => GameMove.Up,
+        "down" => GameMove.Down,
+        "top" => GameMove.Top,
+        "bottom" => GameMove.Bottom,
         _ => null,
     };
 
@@ -245,4 +296,13 @@ public abstract record PageCommand
 
         return null;
     }
+}
+
+/// <summary>Where a mod moves in the game's load order.</summary>
+public enum GameMove
+{
+    Up,
+    Down,
+    Top,
+    Bottom,
 }

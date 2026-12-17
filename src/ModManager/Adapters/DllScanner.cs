@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ModManager.Core;
@@ -35,6 +36,22 @@ internal static class DllScanner
         catch (Exception ex)
         {
             return new DllScan.Unreadable(ex.Message);
+        }
+    }
+
+    /// <summary>The BepInEx plugins a DLL declares, or none when it can't be read.</summary>
+    public static IReadOnlyList<PluginFile> Plugins(byte[] bytes)
+    {
+        try
+        {
+            using var stream = new MemoryStream(bytes, false);
+            using var assembly = AssemblyDefinition.ReadAssembly(stream, new ReaderParameters { ReadingMode = ReadingMode.Deferred, InMemory = true });
+
+            return PluginFileReader.Read(assembly);
+        }
+        catch (Exception)
+        {
+            return Array.Empty<PluginFile>();
         }
     }
 

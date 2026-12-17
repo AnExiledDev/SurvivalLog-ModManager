@@ -182,14 +182,14 @@ public static class ZipPlan
     /// Windows drops a trailing dot or space from a name (so "run.bat " is written as run.bat) and reads ':' as a hidden
     /// stream of a file, so a check on the name in the zip would not be a check on the file written.
     /// </summary>
-    private static bool HasBadName(string relative) =>
+    internal static bool HasBadName(string relative) =>
         relative.Split('/').Any(part => part.EndsWith(".", StringComparison.Ordinal) || part.EndsWith(" ", StringComparison.Ordinal) || part.IndexOfAny(BadNameCharacters) >= 0);
 
     private static readonly char[] BadNameCharacters = { ':', '*', '?', '"', '<', '>', '|' };
 
     private static string LastPart(string path) => path.Substring(path.LastIndexOf('/') + 1);
 
-    private static bool IsProgram(string relative) => ProgramExtensions.Contains(Path.GetExtension(relative).ToLowerInvariant());
+    internal static bool IsProgram(string relative) => ProgramExtensions.Contains(Path.GetExtension(relative).ToLowerInvariant());
 
     private static bool IsNamedAfter(string relative, string baseName) =>
         !relative.Contains('/') && string.Equals(Path.GetFileNameWithoutExtension(relative), baseName, StringComparison.OrdinalIgnoreCase) && SameNameExtensions.Contains(Path.GetExtension(relative).ToLowerInvariant());

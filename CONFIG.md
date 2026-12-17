@@ -23,3 +23,9 @@ While the Mods screen is open, the game's hotkeys are paused, and Esc closes the
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `UiScale` | `0` | How big Mod Manager's own windows, panels and messages are drawn, in percent, from 75 to 200. At `0` they follow the UI size set in Exiled's Toolkit (its `UiScale`). |
+
+## Workshop
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `AutoInstall` | `true` | Install the BepInEx mods you subscribe to on the Steam Workshop. Once the game has loaded its mods, and each time Steam downloads or updates an item, the Mod Manager copies the item's plugin files into `BepInEx\plugins`, and they load the next time you start the game. When you unsubscribe from an item, its files come out again. If you already have the same mod from somewhere else, the Workshop copy is skipped. Turning this off stops new copies, and the mods already copied stay installed. |
