@@ -223,6 +223,11 @@ internal sealed class TrashCan
     /// </summary>
     private void Move(IReadOnlyList<(string From, string To)> moves, Action cleanUp)
     {
+        lock (PluginFileGate.Lock) MoveLocked(moves, cleanUp);
+    }
+
+    private void MoveLocked(IReadOnlyList<(string From, string To)> moves, Action cleanUp)
+    {
         var done = new List<(string From, string To)>();
 
         try

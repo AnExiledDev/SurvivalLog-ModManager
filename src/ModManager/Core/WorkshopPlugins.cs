@@ -220,7 +220,11 @@ public enum WorkshopSkip
 }
 
 /// <summary>A file the Mod Manager copied from a Workshop item: its path below the plugins folder and its SHA-256.</summary>
-public sealed record WorkshopFile(string Target, string Sha256);
+/// <param name="WasThere">
+/// The player had already put this file there by hand when the item was installed. The Mod Manager keeps it updated,
+/// but never moves it out: unsubscribing leaves the player's copy where it was.
+/// </param>
+public sealed record WorkshopFile(string Target, string Sha256, bool WasThere = false);
 
 /// <summary>What the Mod Manager did with one Workshop item, kept between starts in workshop.json.</summary>
 /// <param name="Folder">Where Steam keeps the item, so an item gone from Steam's list can be told from a list that failed to load.</param>
@@ -291,6 +295,8 @@ public sealed record WorkshopBook(IReadOnlyDictionary<ulong, WorkshopRecord> Ite
                     json.WriteStartObject();
                     json.WriteString("target", file.Target);
                     json.WriteString("sha256", file.Sha256);
+
+                    if (file.WasThere) json.WriteBoolean("wasThere", true);
                     json.WriteEndObject();
                 }
 
@@ -337,7 +343,7 @@ public sealed record WorkshopBook(IReadOnlyDictionary<ulong, WorkshopRecord> Ite
         if (!Enum.TryParse<WorkshopItemState>(Json.StringOf(item, "state"), out var state) || !Enum.IsDefined(state)) return null;
 
         var skip = Enum.TryParse<WorkshopSkip>(Json.StringOf(item, "skip"), out var parsed) && Enum.IsDefined(parsed) ? parsed : WorkshopSkip.None;
-        var files = Json.ArrayOf(item, "files").Take(MaxFilesPerItem).Select(file => (Target: Json.StringOf(file, "target"), Sha256: Json.StringOf(file, "sha256"))).Where(file => file.Target != null && file.Sha256 != null && NexusApi.IsSha256(file.Sha256)).Select(file => new WorkshopFile(file.Target!, file.Sha256!)).ToList();
+        var files = Json.ArrayOf(item, "files").Take(MaxFilesPerItem).Select(file => (Target: Json.StringOf(file, "target"), Sha256: Json.StringOf(file, "sha256"), WasThere: file.TryGetProperty("wasThere", out var wasThere) && wasThere.ValueKind == JsonValueKind.True)).Where(file => file.Target != null && file.Sha256 != null && NexusApi.IsSha256(file.Sha256)).Select(file => new WorkshopFile(file.Target!, file.Sha256!, file.WasThere)).ToList();
 
         return new WorkshopRecord(itemId, Json.StringOf(item, "name") ?? "", Json.StringOf(item, "folder") ?? "", Json.StringOf(item, "stamp") ?? "", state, skip, files, Texts(item, "guids"), Texts(item, "powers"), Json.StringOf(item, "why"));
     }
@@ -444,7 +450,9 @@ public static class WorkshopSync
 
         var plannedTargets = planned.Select(file => file.Target).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var (target, wrote) in ours.Where(file => !plannedTargets.Contains(file.Key)))
+        var wasThere = WasThere(record);
+
+        foreach (var (target, wrote) in ours.Where(file => !plannedTargets.Contains(file.Key) && !wasThere.Contains(file.Key)))
         {
             var found = find(target);
 
@@ -494,7 +502,13 @@ public static class WorkshopSync
 
                 if (steps == null) return HeldOrSkipped(WorkshopSkip.Conflict, conflict ?? "", plugins.Name);
 
-                var files = plugins.Files.Select(file => new WorkshopFile(file.Target, file.Sha256)).ToList();
+                var ours = known is { State: not WorkshopItemState.Skipped } ? known.Files.Select(file => file.Target).ToHashSet(StringComparer.OrdinalIgnoreCase) : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var wasThere = WasThere(known);
+
+                // A file kept as it was and never written by the Mod Manager is the player's copy.
+                wasThere.UnionWith(steps.OfType<WorkshopStep.Keep>().Where(keep => !ours.Contains(keep.Target)).Select(keep => keep.Target));
+
+                var files = plugins.Files.Select(file => new WorkshopFile(file.Target, file.Sha256, wasThere.Contains(file.Target))).ToList();
 
                 return new(steps, new WorkshopRecord(seen.ItemId, plugins.Name, seen.Folder, seen.Stamp, WorkshopItemState.Installed, WorkshopSkip.None, files, plugins.Guids, plugins.Powers, null));
 
@@ -502,6 +516,10 @@ public static class WorkshopSync
                 throw new ArgumentOutOfRangeException(nameof(read), "unknown Workshop content");
         }
     }
+
+    /// <summary>True when every target is still where it was found, with the same bytes.</summary>
+    public static bool IsUnmoved(IReadOnlyDictionary<string, WorkshopFound> then, Func<string, WorkshopFound> now) =>
+        then.All(file => now(file.Key) == file.Value);
 
     /// <summary>The files of an item the player unsubscribed from, which come out with it.</summary>
     public static IReadOnlyList<WorkshopStep> Unsubscribed(WorkshopRecord record, Func<string, WorkshopFound> find) =>
@@ -512,6 +530,10 @@ public static class WorkshopSync
         record.Stamp != stamp || record.IsHeldBack || record.Skip is WorkshopSkip.Conflict or WorkshopSkip.Blocked;
 
     private static readonly IReadOnlyList<WorkshopStep> NoSteps = Array.Empty<WorkshopStep>();
+
+    /// <summary>The targets the player had in place before the item was installed; these never come out with it.</summary>
+    private static HashSet<string> WasThere(WorkshopRecord? record) =>
+        (record is { State: not WorkshopItemState.Skipped } ? record.Files : Array.Empty<WorkshopFile>()).Where(file => file.WasThere).Select(file => file.Target).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
     private static IReadOnlyList<WorkshopStep> Drops(WorkshopRecord record, Func<string, WorkshopFound> find) =>
         Steps(record, Array.Empty<(string, string)>(), find).Steps ?? NoSteps;

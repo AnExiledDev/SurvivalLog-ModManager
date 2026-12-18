@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.ReduxUI;
 using ModManager.Core;
@@ -19,6 +20,12 @@ internal sealed class GameModControls
 
     private readonly Action<string> _log;
 
+    // The last list read, kept until the game's file changes or a button here changes it. Reading it again each time
+    // the screen opens would also repeat the game's log line when the file is read-only.
+    private GameModsView? _view;
+    private string? _path;
+    private DateTime _stamp;
+
     public GameModControls(Action<string> log) => _log = log;
 
     /// <summary>The list as the game's Mods screen would show it now. Never throws.</summary>
@@ -26,10 +33,18 @@ internal sealed class GameModControls
     {
         try
         {
+            var stamp = StampOf(_path);
+
+            if (_view != null && stamp == _stamp) return _view;
+
             var saved = Saved();
             var json = ModManagerView.Build(0, saved.Desired.Cast<Il2CppCollections.IReadOnlyDictionary<string, bool>>(), saved.IsReadOnly, null!, new Il2CppCollections.List<ModSaveEntry>(), saved.Order?.Cast<Il2CppCollections.IReadOnlyList<string>>()!);
 
-            return GameModsView.FromJson(json);
+            _path ??= saved.Path;
+            _stamp = StampOf(_path);
+            _view = GameModsView.FromJson(json);
+
+            return _view;
         }
         catch (Exception ex)
         {
@@ -145,8 +160,22 @@ internal sealed class GameModControls
 
     private static BilingualText Unsaved(string? error) => string.IsNullOrEmpty(error) ? new("The game didn't save it.", "游戏没有保存。") : new("The game didn't save it: " + error, "游戏没有保存：" + error);
 
+    private static DateTime StampOf(string? path)
+    {
+        try
+        {
+            return path != null && File.Exists(path) ? File.GetLastWriteTimeUtc(path) : DateTime.MinValue;
+        }
+        catch (Exception)
+        {
+            return DateTime.MinValue;
+        }
+    }
+
     private BilingualText? Run(string what, Func<BilingualText?> action)
     {
+        _view = null;
+
         try
         {
             var refusal = action();
@@ -195,16 +224,16 @@ internal sealed class GameModControls
 
     private static bool CanSave() => HasSwitchableMod() && ModUserStateStore.Load().CanSave;
 
-    private static (Il2CppCollections.Dictionary<string, bool> Desired, Il2CppCollections.List<string>? Order, bool IsReadOnly) Saved()
+    private static (Il2CppCollections.Dictionary<string, bool> Desired, Il2CppCollections.List<string>? Order, bool IsReadOnly, string? Path) Saved()
     {
-        if (!HasSwitchableMod()) return (new Il2CppCollections.Dictionary<string, bool>(), null, false);
+        if (!HasSwitchableMod()) return (new Il2CppCollections.Dictionary<string, bool>(), null, false, null);
 
         var store = ModUserStateStore.Load();
         var order = new Il2CppCollections.List<string>();
 
         for (var i = 0; i < (store.order?.Count ?? 0); i++) order.Add(store.order![i]);
 
-        return (Desired(store), order, !store.CanSave);
+        return (Desired(store), order, !store.CanSave, store.path);
     }
 
     private static Il2CppCollections.Dictionary<string, bool> Desired(ModUserStateStore store)

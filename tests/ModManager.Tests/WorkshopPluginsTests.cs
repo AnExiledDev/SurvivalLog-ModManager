@@ -377,6 +377,52 @@ public sealed class WorkshopPluginsTests
         Assert.Equal(new WorkshopStep.Drop("Plan/Plan.dll", WorkshopSpot.Off), Assert.Single(WorkshopSync.Unsubscribed(record, disk)));
     }
 
+    [Fact]
+    public void A_copy_the_player_had_by_hand_stays_through_an_update_and_after_unsubscribing()
+    {
+        var disk = new Dictionary<string, WorkshopFound> { ["Plan/Plan.dll"] = new(WorkshopSpot.On, A) };
+
+        var first = WorkshopSync.Decide(Seen, null, WorkshopLook.Normal, Holds(PlanPlugin(A)), Disk(disk), NoOtherFiles);
+
+        Assert.IsType<WorkshopStep.Keep>(Assert.Single(first.Steps));
+        Assert.Empty(WorkshopSync.Unsubscribed(first.Record, Disk(disk)));
+
+        var saved = WorkshopBook.FromJson(WorkshopBook.Empty.With(first.Record).ToJson())!.Of(42)!;
+        var update = WorkshopSync.Decide(Seen with { Stamp = "newer stamp" }, saved, WorkshopLook.Normal, Holds(PlanPlugin(B)), Disk(disk), NoOtherFiles);
+
+        Assert.Equal(new WorkshopStep.Write("Plan/Plan.dll", WorkshopSpot.On, B), Assert.Single(update.Steps));
+
+        disk["Plan/Plan.dll"] = new(WorkshopSpot.On, B);
+
+        Assert.Empty(WorkshopSync.Unsubscribed(update.Record, Disk(disk)));
+    }
+
+    [Fact]
+    public void A_file_the_Mod_Manager_wrote_itself_still_comes_out_when_unsubscribing()
+    {
+        var first = WorkshopSync.Decide(Seen, null, WorkshopLook.Normal, Holds(PlanPlugin(A)), Disk(new()), NoOtherFiles);
+        var disk = Disk(new() { ["Plan/Plan.dll"] = new(WorkshopSpot.On, A) });
+
+        Assert.Equal(new WorkshopStep.Drop("Plan/Plan.dll", WorkshopSpot.On), Assert.Single(WorkshopSync.Unsubscribed(first.Record, disk)));
+    }
+
+    [Fact]
+    public void A_mod_turned_off_while_its_install_was_being_checked_holds_the_install_back()
+    {
+        var disk = new Dictionary<string, WorkshopFound> { ["Plan/Plan.dll"] = new(WorkshopSpot.On, A) };
+        var then = new Dictionary<string, WorkshopFound> { ["Plan/Plan.dll"] = Disk(disk)("Plan/Plan.dll") };
+
+        Assert.True(WorkshopSync.IsUnmoved(then, Disk(disk)));
+
+        disk["Plan/Plan.dll"] = new(WorkshopSpot.Off, A);
+
+        Assert.False(WorkshopSync.IsUnmoved(then, Disk(disk)));
+
+        disk.Remove("Plan/Plan.dll");
+
+        Assert.False(WorkshopSync.IsUnmoved(then, Disk(disk)));
+    }
+
     // ===== Marking the mods it installed =====
 
     private static ModEntry Offered() =>

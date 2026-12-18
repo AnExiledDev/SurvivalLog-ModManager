@@ -245,7 +245,7 @@ internal sealed class PluginCatalog
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(target) ?? ".");
-                File.Move(current, target);
+                lock (PluginFileGate.Lock) File.Move(current, target);
                 _moves[startPath] = target;
                 _log((isOn ? "turned on " : "turned off ") + guid + " from the next start: moved " + current + " to " + target);
             }

@@ -121,7 +121,10 @@ internal sealed class UpdateInstaller
         {
             try
             {
-                if (File.Exists(file)) File.Delete(file);
+                lock (PluginFileGate.Lock)
+                {
+                    if (File.Exists(file)) File.Delete(file);
+                }
             }
             catch (Exception ex)
             {
@@ -285,7 +288,7 @@ internal sealed class UpdateInstaller
 
                 try
                 {
-                    File.Move(temporary, file.Target);
+                    lock (PluginFileGate.Lock) File.Move(temporary, file.Target);
                 }
                 finally
                 {
@@ -346,7 +349,9 @@ internal sealed class UpdateInstaller
         var backup = _shelf.FolderOf(mod.Guid, version);
         var aside = _shelf.FolderOf(mod.Guid, diskVersion);
         var (steps, problem) = RollbackPlan.For(Path.GetDirectoryName(dllPath) ?? ".", Path.GetFileName(dllPath), backup, _shelf.FilesIn(backup), _shelf.InstalledFiles(mod.Guid, diskVersion), aside);
-        var result = steps == null ? new RollbackState.Failed(version, problem ?? "there is nothing to roll back") : FileSwap.Restore(DiskFiles.Instance, steps, version);
+        RollbackState result;
+
+        lock (PluginFileGate.Lock) result = steps == null ? new RollbackState.Failed(version, problem ?? "there is nothing to roll back") : FileSwap.Restore(DiskFiles.Instance, steps, version);
 
         // Undoing a rollback that fails leaves the rolled-back files in place, as the swap puts back what it moved, so the rollback still stands.
         _book.Record(mod.Guid, result is RollbackState.Failed && mod.Rollback is RollbackState.Done ? mod.Rollback : result);
@@ -489,7 +494,7 @@ internal sealed class UpdateInstaller
                 return new InstallState.NeedsApproval(download.Tag, approval.NewPowers);
         }
 
-        FileSwap.Replace(DiskFiles.Instance, files.Select(file => file.Target).ToList(), (target, temporary) => entryOf[target].ExtractToFile(temporary, true), modFolder, _shelf.FolderOf(mod.Guid, mod.Version));
+        lock (PluginFileGate.Lock) FileSwap.Replace(DiskFiles.Instance, files.Select(file => file.Target).ToList(), (target, temporary) => entryOf[target].ExtractToFile(temporary, true), modFolder, _shelf.FolderOf(mod.Guid, mod.Version));
 
         // Without the list a rollback still restores the replaced files; it only leaves files the update added.
         TryRun(() => _shelf.RecordInstalled(mod.Guid, download.Tag, files.Select(file => Path.GetRelativePath(modFolder, file.Target))));

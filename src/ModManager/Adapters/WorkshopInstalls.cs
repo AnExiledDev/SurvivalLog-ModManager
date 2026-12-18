@@ -46,9 +46,13 @@ internal sealed class WorkshopInstalls
     private bool _isDue;
     private bool _isRunning;
     private WorkshopLook _look = WorkshopLook.Normal;
-    private ulong _reinstall;
+    private readonly HashSet<ulong> _reinstalls = new();
     private WorkshopStatus _status = WorkshopStatus.Waiting;
     private string? _error;
+
+    private const string BookWhat = "list of Workshop installs";
+
+    private static string BookPath(string bepInEx) => Path.Combine(bepInEx, "mod-manager", "workshop.json");
 
     /// <param name="bepInEx">The BepInEx folder. Backups and workshop.json go in its mod-manager folder.</param>
     /// <param name="otherPlugins">Where each installed plugin's DLL is, by GUID. Main thread.</param>
@@ -57,7 +61,7 @@ internal sealed class WorkshopInstalls
         _folders = folders;
         _bepInEx = bepInEx;
         _backups = Path.Combine(bepInEx, "mod-manager", "workshop-old");
-        _file = new SavedFile(Path.Combine(bepInEx, "mod-manager", "workshop.json"), "list of Workshop installs", log);
+        _file = new SavedFile(BookPath(bepInEx), BookWhat, log);
         _isOn = isOn;
         _otherPlugins = otherPlugins;
         _log = log;
@@ -102,8 +106,7 @@ internal sealed class WorkshopInstalls
     /// <summary>The player asked for a removed or skipped item again.</summary>
     public void Reinstall(ulong itemId)
     {
-        _look = WorkshopLook.Reinstall;
-        _reinstall = itemId;
+        _reinstalls.Add(itemId);
         _isDue = true;
     }
 
@@ -181,12 +184,12 @@ internal sealed class WorkshopInstalls
     {
         var items = Subscribed();
         var look = _look;
-        var reinstall = _reinstall;
+        var reinstalls = _reinstalls.ToHashSet();
         var book = _book;
         var otherPlugins = _otherPlugins();
 
         _look = WorkshopLook.Normal;
-        _reinstall = 0;
+        _reinstalls.Clear();
         _isRunning = true;
         _status = WorkshopStatus.Looking;
         _error = null;
@@ -197,7 +200,10 @@ internal sealed class WorkshopInstalls
 
             try
             {
-                var result = new Look(this, book, otherPlugins, log).Run(items, look, reinstall);
+                var result = new Look(this, book, otherPlugins, log).Run(items, look, reinstalls);
+
+                // Saved here so the main thread never waits on the disk.
+                new SavedFile(BookPath(_bepInEx), BookWhat, log.Add).Save(result.Book.ToJson());
 
                 _finished.Enqueue(() => Finish(result, log, null));
             }
@@ -253,7 +259,6 @@ internal sealed class WorkshopInstalls
         }
 
         _book = result!.Book;
-        _file.Save(_book.ToJson());
         News = WorkshopToast.Text(result.Installed, result.Updated, result.Removed, result.Skipped) ?? News;
     }
 
@@ -284,11 +289,11 @@ internal sealed class WorkshopInstalls
 
         private PluginFolders Folders => _owner._folders;
 
-        public LookResult Run(IReadOnlyList<WorkshopSeenItem> items, WorkshopLook look, ulong reinstall)
+        public LookResult Run(IReadOnlyList<WorkshopSeenItem> items, WorkshopLook look, IReadOnlySet<ulong> reinstalls)
         {
             foreach (var item in items)
             {
-                var itemLook = look == WorkshopLook.Reinstall ? item.ItemId == reinstall ? WorkshopLook.Reinstall : WorkshopLook.Normal : look;
+                var itemLook = reinstalls.Contains(item.ItemId) ? WorkshopLook.Reinstall : look;
 
                 try
                 {
@@ -599,6 +604,22 @@ internal sealed class WorkshopInstalls
 
         /// <summary>Writes and moves out an item's files. The old copies go to its backup folder, which keeps only the last change.</summary>
         private void Apply(ulong itemId, IReadOnlyList<WorkshopStep> steps, IReadOnlyDictionary<string, byte[]> incoming)
+        {
+            lock (PluginFileGate.Lock)
+            {
+                // The player may have turned a mod on or off since its files were found. Look again under the lock,
+                // and leave the item for the next check if anything moved.
+                var then = steps.Select(step => step.Target).Distinct(StringComparer.OrdinalIgnoreCase).ToDictionary(target => target, Find, StringComparer.OrdinalIgnoreCase);
+
+                foreach (var target in then.Keys) _found.Remove(target);
+
+                if (!WorkshopSync.IsUnmoved(then, Find)) throw new IOException("its files moved while it was being checked; the next check tries again");
+
+                ApplyLocked(itemId, steps, incoming);
+            }
+        }
+
+        private void ApplyLocked(ulong itemId, IReadOnlyList<WorkshopStep> steps, IReadOnlyDictionary<string, byte[]> incoming)
         {
             var backup = Path.Combine(_owner._backups, itemId.ToString(CultureInfo.InvariantCulture));
             var writes = steps.OfType<WorkshopStep.Write>().Select(write => (Path: PathFor(write.Target, write.Spot), Bytes: incoming[write.Target])).ToList();
