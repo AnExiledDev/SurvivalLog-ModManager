@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using ExiledToolkit.Kit;
 
 namespace ModManager.Core;
 
@@ -141,74 +142,42 @@ public static class TrashNotes
     /// <param name="movedSettings">Whether the .cfg went to the trash too.</param>
     public static BilingualText Uninstalled(bool hasSettingsFile, bool movedSettings, IReadOnlyList<string> alsoStops)
     {
-        var english = "Uninstalled from the next start: its DLL is in the trash" + (movedSettings ? ", and so is its settings file." : hasSettingsFile ? ". Its settings file is kept." : ".") + " RESTORE puts it back.";
-        var chinese = "下次启动时卸载：它的 DLL 已移到回收站" + (movedSettings ? "，它的设置文件也是。" : hasSettingsFile ? "。它的设置文件会保留。" : "。") + "「恢复」可以把它放回去。";
+        var note = movedSettings ? Texts.UninstalledWithSettings : hasSettingsFile ? Texts.UninstalledKeptSettings : Texts.UninstalledNoSettings;
 
-        return WithAlsoStops(english, chinese, alsoStops);
+        return SwitchNotes.WithAlsoStops(note, alsoStops);
     }
 
     /// <summary>The DLL went to the trash, but the settings file could not move and could not be put back either.</summary>
-    public static BilingualText UninstallPartial(IReadOnlyList<string> alsoStops) => WithAlsoStops(
-        "Uninstalled from the next start: its DLL is in the trash, but its settings file could not be moved, so it stayed in the config folder. RESTORE puts the DLL back.",
-        "下次启动时卸载：它的 DLL 已移到回收站，但它的设置文件无法移动，所以留在了配置文件夹里。「恢复」可以把 DLL 放回去。",
-        alsoStops);
+    public static BilingualText UninstallPartial(IReadOnlyList<string> alsoStops) => SwitchNotes.WithAlsoStops(Texts.UninstallPartial, alsoStops);
 
-    private static BilingualText WithAlsoStops(string english, string chinese, IReadOnlyList<string> alsoStops)
-    {
-        if (alsoStops.Count == 0) return new BilingualText(english, chinese);
+    public static BilingualText CannotUninstall() => Texts.Both(Texts.CannotUninstall);
 
-        var names = string.Join(", ", alsoStops);
-
-        return new BilingualText(english + " These need it and will not start either: " + names + ".", chinese + "以下模组需要它，也不会启动：" + names + "。");
-    }
-
-    public static BilingualText CannotUninstall() =>
-        new("This mod cannot be uninstalled here.", "无法在这里卸载这个模组。");
-
-    public static BilingualText UninstallFailed(string reason) =>
-        new("Could not move its files to the trash, so nothing changed: " + reason, "无法把它的文件移到回收站，所以没有任何变化：" + reason);
+    public static BilingualText UninstallFailed(string reason) => Texts.Both(Texts.UninstallFailed, reason);
 
     /// <param name="isOn">Whether it went back to the plugins folder, rather than a folder for turned-off plugins.</param>
     /// <param name="isThisSession">Uninstalled since the game started, so the list has it already and nothing changes at the next start.</param>
     public static BilingualText Restored(string name, bool isOn, bool isThisSession) => (isOn, isThisSession) switch
     {
-        (true, true) => new BilingualText(name + " is back in the plugins folder, as if it had never been uninstalled.", name + " 已放回插件文件夹，就像从未卸载过一样。"),
-        (false, true) => new BilingualText(name + " is back, still turned off.", name + " 已放回，仍是关闭状态。"),
-        (true, false) => new BilingualText(name + " is back in the plugins folder. It starts at the next game start.", name + " 已放回插件文件夹，下次启动游戏时会运行。"),
-        _ => new BilingualText(name + " is back, still turned off. It shows in the list from the next game start.", name + " 已放回，仍是关闭状态。下次启动游戏后会出现在列表里。"),
+        (true, true) => Texts.Both(Texts.RestoredAsBefore, name),
+        (false, true) => Texts.Both(Texts.RestoredOff, name),
+        (true, false) => Texts.Both(Texts.RestoredForNextStart, name),
+        _ => Texts.Both(Texts.RestoredOffForNextStart, name),
     };
 
-    public static BilingualText Gone() =>
-        new("That mod is no longer in the trash.", "这个模组已经不在回收站里了。");
+    public static BilingualText Gone() => Texts.Both(Texts.NotInTrash);
 
-    public static BilingualText RestoreTaken(string path) =>
-        new("Nothing was restored: a file is already at " + path + ". Remove one of the two copies first.", "没有恢复任何文件：" + path + " 已有一个文件。请先删除其中一份。");
+    public static BilingualText RestoreTaken(string path) => Texts.Both(Texts.RestoreTaken, path);
 
-    public static BilingualText RestoreFailed(string reason) =>
-        new("Could not restore it, so nothing changed: " + reason, "无法恢复它，所以没有任何变化：" + reason);
+    public static BilingualText RestoreFailed(string reason) => Texts.Both(Texts.RestoreFailed, reason);
 
-    public static BilingualText RestorePartial(string reason) =>
-        new("Only some of its files came back, and the rest are still in the trash. Try RESTORE again once no program has them open: " + reason, "只有部分文件放回了，其余的还在回收站里。等没有程序打开它们时再点「恢复」：" + reason);
+    public static BilingualText RestorePartial(string reason) => Texts.Both(Texts.RestorePartial, reason);
 
     /// <param name="kept">Uninstalled this session, so still running and left in the trash.</param>
     /// <param name="failed">Could not be deleted.</param>
-    public static BilingualText Emptied(int deleted, int kept, IReadOnlyList<string> failed)
+    public static BilingualText Emptied(int deleted, int kept, IReadOnlyList<string> failed) => Texts.Both(isChinese => JoinTexts.Sentences(isChinese, new[]
     {
-        var english = new StringBuilder("Deleted " + deleted + (deleted == 1 ? " mod" : " mods") + " for good.");
-        var chinese = new StringBuilder("已永久删除 " + deleted + " 个模组。");
-
-        if (kept > 0)
-        {
-            english.Append(' ').Append(kept).Append(kept == 1 ? " mod uninstalled this session stays" : " mods uninstalled this session stay").Append(" until the next start, so you can still restore ").Append(kept == 1 ? "it." : "them.");
-            chinese.Append("这次卸载的 ").Append(kept).Append(" 个模组会留到下次启动，所以仍可以恢复。");
-        }
-
-        if (failed.Count > 0)
-        {
-            english.Append(" Could not delete: ").Append(string.Join(", ", failed)).Append('.');
-            chinese.Append("无法删除：").Append(string.Join(", ", failed)).Append('。');
-        }
-
-        return new BilingualText(english.ToString(), chinese.ToString());
-    }
+        Texts.EmptiedDeleted.Say(isChinese, deleted),
+        kept > 0 ? Texts.EmptiedKept.Say(isChinese, kept) : "",
+        failed.Count > 0 ? Texts.EmptiedFailed.Say(isChinese, JoinTexts.List(isChinese, failed)) : "",
+    }));
 }

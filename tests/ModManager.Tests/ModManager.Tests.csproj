@@ -16,6 +16,12 @@
     <Compile Include="..\..\src\ModManager\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
     <Compile Include="$(ToolkitSrc)\Core\ShareCodec.cs" Link="Toolkit\ShareCodec.cs" />
     <Compile Include="$(ToolkitSrc)\Core\ClaimBook.cs" Link="Toolkit\ClaimBook.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\JoinTexts.cs" Link="Toolkit\JoinTexts.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\Bilingual.cs" Link="Toolkit\Bilingual.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\PageWords.cs" Link="Toolkit\PageWords.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\JsText.cs" Link="Toolkit\JsText.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />
   </ItemGroup>
 
   <!-- The adapters that only read files and DLLs are tested against real ones; Mono.Cecil comes from the game's BepInEx. -->
@@ -28,6 +34,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\src\ModManager\page.js" LogicalName="ModManager.page.js" Link="page.js" />
     <EmbeddedResource Include="PageFake.js" LogicalName="ModManager.Tests.PageFake.js" />
+    <EmbeddedResource Include="$(ToolkitSrc)\text.js" LogicalName="ExiledToolkit.text.js" Link="Toolkit\text.js" />
   </ItemGroup>
 
   <ItemGroup>

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using ExiledToolkit.Kit;
 
 namespace ModManager.Core;
 
@@ -645,45 +646,25 @@ public static class WorkshopToast
     /// <summary>Null when nothing was put in or taken out.</summary>
     public static BilingualText? Text(IReadOnlyList<string> installed, IReadOnlyList<string> updated, IReadOnlyList<string> removed, IReadOnlyList<string> skipped)
     {
-        var english = new List<string>();
-        var chinese = new List<string>();
+        if (installed.Count + updated.Count + removed.Count + skipped.Count == 0) return null;
 
-        if (installed.Count > 0)
+        return Texts.Both(isChinese => JoinTexts.Sentences(isChinese, new[]
         {
-            english.Add("Installed " + Names(installed) + " from the Workshop.");
-            chinese.Add("已从创意工坊安装" + ChineseNames(installed) + "。");
-        }
-
-        if (updated.Count > 0)
-        {
-            english.Add("Updated " + Names(updated) + ".");
-            chinese.Add("已更新" + ChineseNames(updated) + "。");
-        }
-
-        if (installed.Count + updated.Count > 0)
-        {
-            english.Add("Restart the game to load the new files.");
-            chinese.Add("重启游戏后载入新文件。");
-        }
-
-        if (removed.Count > 0)
-        {
-            english.Add("Took out " + Names(removed) + ".");
-            chinese.Add("已移除" + ChineseNames(removed) + "。");
-        }
-
-        if (skipped.Count > 0)
-        {
-            english.Add("Could not install " + Names(skipped) + ". Click to see why.");
-            chinese.Add("无法安装" + ChineseNames(skipped) + "。点击查看原因。");
-        }
-
-        return english.Count == 0 ? null : new BilingualText(string.Join(" ", english), string.Join("", chinese));
+            Listed(isChinese, Texts.WorkshopInstalled, installed),
+            Listed(isChinese, Texts.WorkshopUpdated, updated),
+            installed.Count + updated.Count > 0 ? Texts.WorkshopRestart.Pick(isChinese) : "",
+            Listed(isChinese, Texts.WorkshopRemoved, removed),
+            Listed(isChinese, Texts.WorkshopSkipped, skipped),
+        }));
     }
 
-    private static string Names(IReadOnlyList<string> names) =>
-        names.Count <= 2 ? string.Join(" and ", names) : names[0] + ", " + names[1] + " and " + (names.Count - 2) + " more";
+    private static string Listed(bool isChinese, Phrase line, IReadOnlyList<string> names) => names.Count == 0 ? "" : line.Say(isChinese, Names(isChinese, names));
 
-    private static string ChineseNames(IReadOnlyList<string> names) =>
-        string.Join("、", names.Take(2).Select(name => "「" + name + "」")) + (names.Count > 2 ? "等 " + names.Count + " 个模组" : "");
+    /// <summary>Up to two names, then how many more.</summary>
+    private static string Names(bool isChinese, IReadOnlyList<string> names)
+    {
+        var shown = names.Take(2).Select(name => Texts.ModName.Say(isChinese, name)).ToList();
+
+        return names.Count <= 2 ? JoinTexts.ListWithAnd(isChinese, shown) : Texts.AndMore.Say(isChinese, names.Count - 2, shown[0], shown[1]);
+    }
 }

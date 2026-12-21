@@ -39,6 +39,7 @@ public class ScreenUiSizeTests
         {
             _engine.Execute(Resource("ModManager.Tests.PageFake.js"));
             if (before != null) _engine.Execute(before);
+            _engine.Execute(Resource("ExiledToolkit.text.js"));
             _engine.Execute(Resource("ModManager.page.js"));
         }
 

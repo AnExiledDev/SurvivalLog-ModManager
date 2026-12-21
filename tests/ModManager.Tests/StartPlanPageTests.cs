@@ -81,7 +81,7 @@ public class StartPlanPageTests
         var drawn = KnownFactsTests.Drawn(Page(view));
 
         Assert.Contains("The game didn&#39;t close normally during round 2, so that round counts as still broken.", drawn);
-        Assert.Contains("This round turns off the last mod that could be the problem, to check that the problem goes away without it.", drawn);
+        Assert.Contains("This round turns off 1 mod that could still be the problem, to check that the problem goes away without it.", drawn);
     }
 
     [Fact]
@@ -142,7 +142,7 @@ public class StartPlanPageTests
 
         Assert.Contains("The next start runs with 2 mods off. The start after that turns them back on.", set);
         Assert.Contains("Off: Radar, Farm Hub.", set);
-        Assert.Contains("This start runs with 1 mod off, and they are already back on for the next start.", now);
+        Assert.Contains("This start runs with 1 mod off, and it is already back on for the next start.", now);
     }
 
     [Fact]
@@ -298,6 +298,7 @@ public class StartPlanPageTests
 
         engine.Execute(Resource("ModManager.Tests.PageFake.js"));
         engine.Execute(ItemFieldPageTests.StandIns);
+        engine.Execute(Resource("ExiledToolkit.text.js"));
         engine.Execute(Resource("ModManager.page.js"));
         engine.Execute(PageScript.Open(view));
 

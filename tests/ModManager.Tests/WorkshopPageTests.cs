@@ -75,6 +75,7 @@ public sealed class WorkshopPageTests
         Assert.Contains("NEEDS YOUR CONFIRM", drawn);
         Assert.Contains("Has scripts, loads after you confirm", drawn);
         Assert.Contains("Needs Core Lib", drawn);
+        Assert.DoesNotContain("{0}", drawn);
         Assert.Contains("Workshop item 3857163999", drawn);
     }
 
@@ -184,6 +185,7 @@ public sealed class WorkshopPageTests
 
         Assert.Contains("等待你确认", drawn);
         Assert.Contains("需要「Core Lib」才能使用", drawn);
+        Assert.DoesNotContain("{0}", drawn);
     }
 
     [Fact]

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.22.2
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.
+- With a translation file for the mods (see Exiled's Toolkit), the Mods screen shows its words, setting descriptions, choice names and messages in your language. The EN and Chinese switch is hidden then, since the screen follows the game.
+- Counts read right when there is only 1: "1 endorsement", "1 download", "At most 1 entry.", "1 item already. Remove it first." and the FIND THE PROBLEM MOD lines for a single mod.
+- The item search box says "Chinese name" where it showed the word for Chinese in Chinese characters.
+- Download counts on BROWSE have a thousands comma, like 12,000.
+- In Chinese: lists of mods use the Chinese list comma, and the last two names are joined the Chinese way. The MODS tab title is in Chinese.
+- In Chinese: the WORKSHOP page uses the same words as the rest of the Mods screen for on, off, problems, not loaded, duplicate and settings. Its install message for more than two mods says how many more there are.
+
 ## 0.22.1
 
 - The WORKSHOP page's button is QUIT GAME. The game can no longer restart itself, so you start it again from Steam.

@@ -267,6 +267,7 @@ public sealed class BrowseTests
         engine.Execute(Resource("ModManager.Tests.PageFake.js"));
         engine.Execute(ItemFieldPageTests.StandIns);
         engine.Execute("function card(name, key) { var up = { '[data-bw]': { dataset: { bw: key } } }; up['[data-act]'] = el('DIV', [], { act: name }, up); return up['[data-act]']; }");
+        engine.Execute(Resource("ExiledToolkit.text.js"));
         engine.Execute(Resource("ModManager.page.js"));
         engine.Execute(PageScript.Open(view));
         engine.Execute("drawn.length = 0; fire('click', { target: el('DIV', [], {}, { '[data-page]': { dataset: { page: 'browse' } } }) })");

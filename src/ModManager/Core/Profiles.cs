@@ -134,10 +134,10 @@ public static class ShareCode
 
     public static class Problems
     {
-        public static readonly BilingualText Empty = new("Paste a profile code or a mod list first.", "请先粘贴配置方案代码或模组列表。");
-        public static readonly BilingualText NotACode = new("This is not a profile code or a list from COPY MOD LIST.", "这不是配置方案代码，也不是「复制模组列表」复制的列表。");
-        public static readonly BilingualText Broken = new("The code is cut off or changed. Copy it again from where it was shared.", "代码不完整或已被改动。请从分享处重新复制。");
-        public static readonly BilingualText TooBig = new("This is far bigger than any profile, so it was not read.", "内容远大于任何配置方案，因此没有读取。");
+        public static BilingualText Empty => Texts.Both(Texts.ProfileEmpty);
+        public static BilingualText NotACode => Texts.Both(Texts.ProfileNotACode);
+        public static BilingualText Broken => Texts.Both(Texts.ProfileBroken);
+        public static BilingualText TooBig => Texts.Both(Texts.ProfileFarTooBig);
     }
 
     /// <summary>Reads the list COPY MOD LIST makes, so a list pasted in a bug report or a chat works as a profile too.</summary>
@@ -237,59 +237,36 @@ public sealed record ProfilesView(IReadOnlyList<Profile> Saved, ProfileCheck? Ch
 
 public static class ProfileNotes
 {
-    public static readonly BilingualText Full = new("There are " + ProfileShelf.MaxProfiles + " profiles already. Delete one first.", "已有 " + ProfileShelf.MaxProfiles + " 个配置方案，请先删除一个。");
+    public static BilingualText Full => Texts.Both(Texts.ProfilesFull, ProfileShelf.MaxProfiles);
 
-    public static BilingualText Saved(string name, bool isNew) => new((isNew ? "Saved" : "Replaced") + " the profile \"" + name + "\".", (isNew ? "已保存" : "已替换") + "配置方案「" + name + "」。");
+    public static BilingualText Saved(string name, bool isNew) => Texts.Both(isNew ? Texts.ProfileSaved : Texts.ProfileReplaced, name);
 
-    public static BilingualText Deleted(string name) => new("Deleted the profile \"" + name + "\".", "已删除配置方案「" + name + "」。");
+    public static BilingualText Deleted(string name) => Texts.Both(Texts.ProfileDeleted, name);
 
     /// <summary>Shown on PROFILES while the saved profiles can't be read.</summary>
-    public static readonly BilingualText Unreadable = new("Could not read your saved profiles. Close any program that has profiles.txt open and try again.", "无法读取已保存的配置方案。请关闭打开了 profiles.txt 的程序后重试。");
+    public static BilingualText Unreadable => Texts.Both(Texts.ProfilesUnreadable);
 
     /// <summary>A save or delete refused because the saved profiles can't be read.</summary>
-    public static readonly BilingualText NotRead = new("Could not read the saved profiles, so nothing was changed. Close any program that has profiles.txt open and try again.", "无法读取已保存的配置方案，因此没有做任何更改。请关闭打开了 profiles.txt 的程序后重试。");
+    public static BilingualText NotRead => Texts.Both(Texts.ProfilesNotRead);
 
-    public static readonly BilingualText NotSaved = new("Could not save the profiles. The log says why.", "无法保存配置方案，原因见日志。");
+    public static BilingualText NotSaved => Texts.Both(Texts.ProfilesNotSaved);
 
-    public static readonly BilingualText TooBig = new("This setup is too big for a profile, so it was not saved.", "这套配置太大，无法存为配置方案，因此没有保存。");
+    public static BilingualText TooBig => Texts.Both(Texts.ProfileTooBig);
 
     /// <summary>What USE did, and what it could not.</summary>
-    public static BilingualText Used(string name, int switched, int installs, int settings, IReadOnlyList<string> failed)
+    public static BilingualText Used(string name, int switched, int installs, int settings, IReadOnlyList<string> failed) => Texts.Both(isChinese =>
     {
-        var en = new List<string>();
-        var zh = new List<string>();
+        var changes = new List<string>();
 
-        if (switched > 0)
-        {
-            en.Add(Count(switched, "mod", "mods") + " turned on or off from the next start");
-            zh.Add(switched + " 个模组从下次启动起开启或关闭");
-        }
+        if (switched > 0) changes.Add(Texts.UsedSwitched.Say(isChinese, switched));
+        if (installs > 0) changes.Add(Texts.UsedInstalling.Say(isChinese, installs));
+        if (settings > 0) changes.Add(Texts.UsedSettings.Say(isChinese, settings));
 
-        if (installs > 0)
-        {
-            en.Add(Count(installs, "mod", "mods") + " installing for the next start");
-            zh.Add(installs + " 个模组正在安装，下次启动生效");
-        }
+        var done = changes.Count == 0 ? Texts.UsedNothing.Pick(isChinese) : changes.Aggregate((all, next) => Texts.Clauses.Say(isChinese, all, next));
+        var couldNot = failed.Count == 0 ? "" : Texts.UsedFailed.Say(isChinese, JoinTexts.List(isChinese, failed));
 
-        if (settings > 0)
-        {
-            en.Add(Count(settings, "setting", "settings") + " changed now");
-            zh.Add(settings + " 项设置已更改");
-        }
-
-        var english = "Used \"" + name + "\": " + (en.Count == 0 ? "nothing needed changing" : string.Join(", ", en)) + ".";
-        var chinese = "已使用「" + name + "」：" + (zh.Count == 0 ? "无需更改" : string.Join("，", zh)) + "。";
-
-        if (failed.Count > 0)
-        {
-            english += " Could not change: " + string.Join(", ", failed) + ".";
-            chinese += "无法更改：" + string.Join("、", failed) + "。";
-        }
-
-        return new BilingualText(english, chinese);
-    }
-
-    private static string Count(int count, string one, string many) => count + " " + (count == 1 ? one : many);
+        return JoinTexts.Sentences(isChinese, new[] { Texts.ProfileUsed.Say(isChinese, name, done), couldNot });
+    });
 }
 
 public static class ProfilePlan

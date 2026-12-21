@@ -107,7 +107,7 @@ public static class RollbackNotes
 {
     /// <summary>A failed swap puts back what it moved, so the files the rollback placed are still there.</summary>
     public static BilingualText UndoFailed(string version, string reason) =>
-        new("Could not go back to " + version + ": " + reason + ". The rollback still stands.", "无法回到 " + version + "：" + reason + "。退回仍然有效。");
+        Texts.Both(Texts.RollbackUndoFailed, version, reason);
 }
 
 /// <summary>A file to move or copy, by full path.</summary>

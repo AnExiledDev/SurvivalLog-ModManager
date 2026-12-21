@@ -484,6 +484,8 @@ public sealed class WorkshopPluginsTests
     public void The_toast_shortens_a_long_list_and_stays_quiet_when_nothing_changed()
     {
         Assert.Equal("Could not install A, B and 2 more. Click to see why.", WorkshopToast.Text(Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>(), new[] { "A", "B", "C", "D" })!.English);
+        Assert.Contains("「A」、「B」和另外 2 个模组", WorkshopToast.Text(Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>(), new[] { "A", "B", "C", "D" })!.Chinese);
+        Assert.Contains("「A」和「B」", WorkshopToast.Text(Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>(), new[] { "A", "B" })!.Chinese);
         Assert.Null(WorkshopToast.Text(Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>()));
     }
 }

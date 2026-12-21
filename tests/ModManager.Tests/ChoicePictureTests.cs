@@ -88,6 +88,7 @@ public class ChoicePictureTests
 
         engine.Execute(Resource("ModManager.Tests.PageFake.js"));
         engine.Execute(StandIns);
+        engine.Execute(Resource("ExiledToolkit.text.js"));
         engine.Execute(Resource("ModManager.page.js"));
         engine.Execute(PageScript.Open(new ModsView(new[] { mod }, System.Array.Empty<string>(), false, "F10")));
 

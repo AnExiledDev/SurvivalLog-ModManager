@@ -9,733 +9,7 @@
   const STAGE_WIDTH = 1920;
   const STAGE_HEIGHT = 1080;
   const LANG_KEY = 'slmm-lang';
-
-  const WORDS = {
-    en: {
-      loaded: 'LOADED', settings: 'SETTINGS', toggle: 'toggle', close: 'close', search: 'SEARCH EVERY SETTING',
-      all: 'All', changed: 'Changed', groupLoaded: 'Loaded', groupNotLoaded: 'Not loaded', problems: 'Problems',
-      nothing: 'NOTHING', noModMatches: 'No mod matches.', tryAnother: 'Try another word.',
-      settingCount: n => n === 1 ? '1 setting' : n + ' settings', noSettings: 'no settings', notLoadedSub: 'not loaded',
-      match: n => n === 1 ? '1 MATCH' : n + ' MATCHES', settingsMatch: q => 'SETTINGS MATCH "' + q + '"',
-      statusLoaded: 'LOADED', statusNotLoaded: 'NOT LOADED', sinceStart: 'since the game started',
-      found: 'Settings found in its BepInEx config.', foundNone: 'This mod has no settings to show.',
-      openCfg: 'OPEN .CFG FOLDER', resetAll: 'RESET ALL TO DEFAULT', tabAll: 'All',
-      notLoadedTitle: 'Not loaded.', notLoadedBody: 'BepInEx found this mod but did not start it, so its settings cannot be shown. The BepInEx log says why.',
-      noSettingsTitle: 'NO SETTINGS', noSettingsBody: 'This mod has nothing to set.',
-      mayRestart: 'MAY NEED RESTART', resetTo: v => 'Reset to ' + v, pressKey: 'PRESS A KEY', none: 'None',
-      alsoUsed: list => 'Also used by ' + list + '.', readOnly: 'Read only',
-      gameKey: label => 'the game (' + label + ')',
-      worldSet: v => 'This world keeps its own value. Every other world uses ' + v + '.', worldGlobal: 'Changes here are for every world.',
-      useGlobal: 'USE GLOBAL', keepWorld: 'THIS WORLD ONLY',
-      footerNone: 'No changes this session. Everything saves the moment you change it.',
-      footerSome: n => '<b>' + n + '</b> ' + (n === 1 ? 'setting' : 'settings') + ' changed this session, and ' + (n === 1 ? 'it is' : 'all of them are') + ' saved.',
-      footerRestartHint: 'Some only apply after a restart, and those are marked.',
-      groupOff: 'Off', offSub: 'off', statusOff: 'OFF', statusRequired: 'REQUIRED', pipRestart: 'RESTART',
-      switchOnHint: 'turning it off takes effect at the next start', switchOffHint: 'turning it on takes effect at the next start',
-      offNext: 'off from the next start', onNext: 'on from the next start',
-      lockedSelf: 'this is the Mod Manager', lockedNeeded: 'the Mod Manager needs it', cannotMove: 'its DLL is outside the plugins folder', heldUntilRestart: 'its files change at the next start, so restart first',
-      by: 'by', neededBy: list => 'Needed by ' + list, linkNexus: 'NEXUS', linkGithub: 'GITHUB', linkWebsite: 'WEBSITE',
-      offTitle: 'Turned off.', offBody: 'Its DLL is in a folder BepInEx skips, so it did not start and its settings cannot be shown. Its settings file is kept.',
-      pendingOffTitle: 'Off from the next start.', pendingOffBody: 'It keeps running until you restart the game.',
-      pendingOnTitle: 'On from the next start.', pendingOnBody: 'Restart the game to start it.',
-      alsoStops: list => 'These need it and will not start either: ' + list + '.',
-      footerRestart: n => (n === 1 ? '1 mod turns' : n + ' mods turn') + ' on or off at the next start.',
-      updates: 'Updates', pipUpdate: 'UPDATE', getUpdate: 'GET UPDATE',
-      updateTitle: tag => 'Version ' + tag + ' is out.', updateBody: version => 'You have ' + version + '.',
-      updChecking: 'checking for updates', updCurrent: 'up to date', updNoReleases: 'no releases on GitHub yet',
-      updFailed: 'could not check for updates', updUnreadable: tag => 'latest release ' + tag,
-      whatsNew: "WHAT'S NEW", notesLoading: 'Loading the release notes.', notesEmpty: 'The releases since yours have no notes.',
-      notesBusy: 'GitHub is busy for now (it limits how often anyone without an account can ask). The release page has the notes.',
-      notesFailed: 'Could not load the release notes. The release page has them.',
-      footerUpdates: n => (n === 1 ? '1 mod has' : n + ' mods have') + ' an update.',
-      linkIssues: 'REPORT A PROBLEM', groupLibraries: 'Libraries', library: 'LIBRARY', needsRestart: 'NEEDS RESTART',
-      categories: { Gameplay: 'Gameplay', Balance: 'Balance', QualityOfLife: 'Quality of life', Interface: 'Interface', Visuals: 'Visuals', Audio: 'Audio', Cheats: 'Cheats', Tools: 'Tools' },
-      pipUntested: 'VERSION', untestedTitle: 'Not checked on this game version yet.',
-      untestedBody: (known, game) => 'It is known to work on ' + known + (game ? ', and this game is ' + game : '') + '. It may still work.',
-      untestedErrorsTitle: 'May need an update for this game version.',
-      untestedErrorsBody: (known, game) => 'It is known to work on ' + known + (game ? ', and this game is ' + game : '') + '. It logged errors this session.',
-      relNeeds: 'NEEDS', relWorksWith: 'WORKS WITH (OPTIONAL)', relNot: 'DOES NOT WORK WITH',
-      relNeededBy: 'NEEDED BY', relUsedBy: 'USED BY (OPTIONAL)', hasVersion: (have, range) => have + ', needs ' + range,
-      relStopsThem: 'Needs this mod, so it will not start while this one is off',
-      relStatus: { missing: 'not installed', on: 'on', off: 'off', wrongVersion: 'wrong version' },
-      tabSettings: 'Settings', tabConflicts: 'Conflicts', tabChangelog: 'Changelog', thisMod: 'This mod',
-      tabErrors: 'Errors', errors: 'Errors', pipError: 'ERROR', pipWarning: 'WARNING', level: { error: 'ERROR', warning: 'WARNING' },
-      errorsIntro: 'Warnings and errors this mod logged this session, newest first. COPY MOD LIST at the bottom puts them in a bug report, which helps the mod\'s author find the cause.',
-      seenTimes: n => n === 1 ? 'once' : n + ' times', loggedBy: source => 'logged by ' + source,
-      clashLine: method => 'It went through ' + method + ', which these mods also patch:',
-      otherErrors: 'BepInEx and game errors',
-      otherErrorsIntro: 'Warnings and errors this session that no mod could be matched to: from BepInEx, the game itself, or a mod that logged without its name. COPY MOD LIST at the bottom puts them in a bug report.',
-      changelogNote: 'The published changelog. It can be ahead of the version you have.',
-      changelogLoading: 'Loading the changelog.', changelogEmpty: 'The changelog is empty.',
-      changelogFailed: 'Could not load the changelog. The CHANGELOG link above opens it in your browser.',
-      conflictsIntro: 'Other mods that patch the same game code as this one. This shows where to look when mods misbehave together, but it does not mean there is a problem. If two mods act up while both are on, try turning one off.',
-      risk: { likely: 'LIKELY TO CLASH', may: 'MAY CLASH', harmless: 'PROBABLY HARMLESS' },
-      riskWhy: {
-        likely: 'Here one mod can cancel out what the other does. The line under each one says how.',
-        may: 'They usually work together, but one may change what the other expects. The line under each one says how.',
-        harmless: 'Neither mod can undo what the other does here. That rarely causes trouble.'
-      },
-      effect: { before: 'runs before it', after: 'runs after it', args: 'changes what it is given', result: 'changes what it returns', skip: 'can skip it', rewrite: 'changes the call to it' },
-      reason: {
-        bothResult: name => 'Both change what it returns. Only the last one to run counts, and that is ' + name + '.',
-        bothRewrite: 'Both change the call to it, so the second may not find what it looks for.',
-        skipRewrite: 'When one skips it, the other\'s change to the call never runs.',
-        bothArgs: 'Both change what it is given. The changes add up, one after the other.',
-        skip: 'When one skips it, the other may be counting on it having run.',
-        rewrite: 'One changes the call to it, and the other may count on the usual call.'
-      },
-      thisModInLine: 'this mod',
-      sharedCount: n => n === 1 ? '1 shared' : n + ' shared',
-      moreMethods: n => 'and ' + n + ' more',
-      claimsTitle: 'Change the same things',
-      claimsWhy: 'These change the same game data or code as this one. The line under each one says what happens.',
-      unreportedMod: 'Unknown mod',
-      claimWhat: { sameRow: 'same row', sameValue: 'same value', bothHook: 'both hook it', hookAndPatch: 'hook and Harmony patch', sameBytes: 'same code bytes', bytesUnderHook: 'code under a hook', bothAdd: 'both add to it', setAfterAdded: 'replaced', addedAfterSet: 'added later', writtenOver: 'written over' },
-      claim: {
-        sameRow: 'Both add a row with this id. Only one of the two can be in the game.',
-        sameValue: (mine, other, theirs, last) => 'This mod sets it to ' + mine + ' and ' + other + ' sets it to ' + theirs + '. The game has the value from ' + last + ', which wrote it last.',
-        sameValueSame: value => 'Both set it to ' + value + ', so it makes no difference.',
-        bothHook: 'Both hook this game method directly. A method takes only one hook like that, so one of them does not work.',
-        hookAndPatch: 'One hooks this game method directly and the other patches it with Harmony. That can crash the game or stop one of them from working.',
-        sameBytes: 'Both change the same bytes of this game method. Only the last change is there, so the other mod\'s change is lost.',
-        bytesUnderHook: 'One changes the start of this game method, right where the other\'s hook goes. One of them may not work, or the game may crash.',
-        writtenOver: (mine, now) => 'This mod set it to ' + mine + ', but the game now has ' + now + '. Another mod changed it, and that mod does not say what it changes.',
-        bothAdd: 'Both add their own entries to it. The game keeps both.',
-        setAfterAddedMine: other => 'This mod replaces it after ' + other + ' added its own entries to it. What ' + other + ' added may be gone.',
-        setAfterAddedTheirs: other => other + ' replaces it after this mod added its own entries to it. What this mod added may be gone.',
-        addedAfterSetMine: other => other + ' sets it and this mod adds its own entries after that. The game keeps both.',
-        addedAfterSetTheirs: other => 'This mod sets it and ' + other + ' adds its own entries after that. The game keeps both.'
-      },
-      needsProblem: list => 'It needs these, which are off, not installed or the wrong version, so it will not start: ' + list + '.',
-      clashProblem: list => 'It does not work with these, which are on, so it will not start: ' + list + '.',
-      turnOnNeeds: 'TURN ON WHAT IT NEEDS',
-      installUpdate: 'INSTALL UPDATE', tryAgain: 'TRY AGAIN', installing: 'Installing the update.',
-      installed: tag => 'Version ' + tag + ' is installed. Restart the game to use it.',
-      installFailed: reason => 'Could not install the update: ' + reason + '.',
-      installRefused: reason => 'The Mod Manager will not install this update: ' + reason + '. GET UPDATE still lets you install it by hand.',
-      installAll: n => 'INSTALL ALL UPDATES (' + n + ')',
-      pipAsk: 'ASK', pipRefused: 'REFUSED', pipHeld: 'HELD', pipBroken: 'BROKEN', pipNexus: 'NEXUS',
-      heldBroken: n => (n === 1 ? '1 update is' : n + ' updates are') + ' known not to work (marked HELD), so the Mod Manager will not install ' + (n === 1 ? 'it' : 'them') + '. Open ' + (n === 1 ? 'it' : 'one') + ' to see why.',
-      heldUpdate: tag => 'Version ' + tag + ' is known not to work, so the Mod Manager will not install it:',
-      brokenTitle: 'This version is known not to work.',
-      nexusTitle: version => 'Version ' + version + ' is on Nexus Mods.',
-      nexusBody: version => 'You have ' + version + '. The Mod Manager cannot install mods from Nexus Mods, so download it from its page there.',
-      nexusCurrent: 'up to date on Nexus',
-      pipOutdated: 'OUTDATED',
-      fitTitle: 'May not work with this game version.',
-      fitBody: (n, total) => 'This game version is missing ' + n + ' of the ' + total + ' parts of the game code the mod uses. Whatever the mod does with ' + (n === 1 ? 'that part' : 'them') + ' won\'t work until the mod is updated:',
-      knownConflicts: 'Known not to work together',
-      knownConflictsWhy: 'These mods are known to break each other. Keep only one of them on.',
-      heldAsking: n => (n === 1 ? '1 update is' : n + ' updates are') + ' marked ASK because ' + (n === 1 ? 'it' : 'they') + ' can do things the installed version cannot. Open ' + (n === 1 ? 'it' : 'one') + ' to see the details, and click INSTALL ANYWAY if you trust where it comes from.',
-      heldRefused: n => 'The Mod Manager will not install ' + (n === 1 ? '1 update' : n + ' updates') + ' (marked REFUSED). Open ' + (n === 1 ? 'it' : 'one') + ' to see why.',
-      needsApproval: (tag, powers) => 'Version ' + tag + ' can do things the installed version cannot: it can ' + andList(powers) + '. Mods can have good reasons for this. Install it only if you trust where it comes from.',
-      installAnyway: 'INSTALL ANYWAY',
-      powers: { network: 'connect to the internet', programs: 'start other programs', native: 'call Windows or other native code directly', loadsCode: 'load code that is not in its DLL', registry: 'read or change the Windows registry', opens: 'open links or files in other programs', newDll: 'add another DLL file', unreadable: 'include a DLL the Mod Manager cannot read' },
-      rollbackTitle: 'An earlier version is kept.', rollbackBody: version => 'The last update replaced ' + version + '. If this version gives you trouble, you can go back to it.',
-      rollbackButton: version => 'ROLL BACK TO ' + version,
-      rolledBack: version => 'Rolled back to ' + version + '. Restart the game to use it.',
-      rollbackFailed: reason => 'Could not roll back: ' + reason + '.',
-      advanced: 'Advanced', hotkeys: 'HOTKEYS', linkChangelog: 'CHANGELOG', remove: 'Remove',
-      addItem: 'ADD ITEM', setByHand: 'SET BY HAND', swapItem: 'Pick another item', nothing: 'Nothing', ofCount: n => 'of ' + n,
-      editText: 'Edit as text', blankText: '(blank)', noneText: '(nothing)', kinds: 'items', blankChooses: 'blank, the mod chooses',
-      modCanUse: 'The mod can use this list.', modCannotUse: 'The mod cannot use this list as it is.',
-      autoNote: 'Left blank, so the mod chooses this list.', byHandNote: 'Set by hand. Reset it to let the mod choose again.',
-      profit: (back, made) => 'Taking it down gives back more than it costs to make (' + back + ' against ' + made + '), so building it and taking it down again makes a profit.',
-      atBench: 'AT THE WORKBENCH', noMaterials: 'No materials yet', pieces: 'pieces', kgCarry: 'kg to carry', tradeValue: 'trade value',
-      givesBack: 'Taking it down gives back', autoMark: 'auto', byHandMark: 'by hand',
-      usedInRecipes: 'Used in recipes', everyItem: 'Every item', searchItems: n => 'Search ' + n + ' items by name, 中文 or id', used: 'used',
-      addEntry: 'ADD', titleAddEntry: 'ADD TO THE LIST', swapEntry: 'Pick another', everything: 'Everything', haveShelf: 'You have', searchEntries: n => 'Search ' + n + ' by name or 中文',
-      noEntryMatch: q => 'Nothing matches "' + q + '".', entriesFull: n => 'The list holds ' + n + ' already. Remove one first.',
-      nothingChosen: 'Nothing in the list yet.', chosen: n => n + ' in the list', added: 'ADDED', notListed: 'The mod does not list this one anymore.',
-      moveUp: 'Move up', moveDown: 'Move down',
-      entriesWaiting: 'The mod has not listed the choices for this yet. It lists them once a save is loaded.',
-      pickAdd: 'ADD', pickSet: 'SET COUNT', pickSwap: 'SWAP IN', pickOne: 'PICK', pickIn: 'IN THE LIST',
-      titleAdd: 'ADD AN ITEM', titleSwap: name => 'SWAP ' + name, titleOne: 'PICK AN ITEM',
-      clickToSee: 'Click an item to see it here.', dblClickAdds: 'Double-click adds it at once',
-      category: 'Category', weight: 'Weight', value: 'Value', recipes: 'Recipes',
-      usesIn: n => n ? 'a material in ' + n + ' of the game\'s recipes' : 'not used by any of the game\'s recipes',
-      listFull: n => n + ' items already. Remove one first.', noMatch: q => 'No item matches "' + q + '".',
-      showing: (n, of) => 'Showing ' + n + ' of ' + of + '. Scroll for more, or search.',
-      copyList: 'COPY MOD LIST', copied: 'COPIED', copyFailed: 'COULD NOT COPY', copyHint: 'Copies every mod with its version and state, the conflicts, game changes no mod reported and the errors this session, to paste into a bug report.',
-      uninstall: 'UNINSTALL', restore: 'RESTORE', cancel: 'CANCEL', pipUninstalled: 'UNINSTALLED', statusUninstalled: 'UNINSTALLED', uninstalledNext: 'gone from the next start',
-      uninstallTitle: name => 'Uninstall ' + name + '?',
-      uninstallBody: 'Its DLL moves to the trash now, and the game keeps running it until you quit. RESTORE on the TRASH page puts it back.',
-      prepOff: 'This mod can get your save ready to load without it: turn on its Uninstall Prep setting, save your game, then uninstall.',
-      prepOn: 'Uninstall Prep is on. Save your game before you quit, so the save loads without this mod.',
-      prepNotRunning: 'This mod can get saves ready to load without it, but only while it runs. To do that first, turn it on, restart the game and use its Uninstall Prep setting.',
-      prepTurnOn: 'TURN ON UNINSTALL PREP', removeSettings: 'Also remove its settings file',
-      uninstalledTitle: 'Uninstalled.', uninstalledBody: 'Its DLL is in the trash, so it will not start again. It keeps running until you quit the game. RESTORE puts it back.',
-      pageTrash: 'TRASH', trashTitle: 'Uninstalled mods',
-      trashIntro: 'Mods you uninstalled, with their settings file when you chose to remove it too. RESTORE puts a mod back where it was. EMPTY TRASH deletes them for good, except the ones uninstalled this session, which the game is still running.',
-      trashEmpty: 'The trash is empty.', emptyTrash: 'EMPTY TRASH', emptyYes: 'DELETE FOR GOOD',
-      emptyConfirm: n => 'Delete ' + n + (n === 1 ? ' mod' : ' mods') + ' for good? This cannot be undone.',
-      trashSettings: 'with its settings file', trashThisSession: 'this session',
-      pageHealth: 'HEALTH', healthTitle: 'Install check', healthNone: 'Nothing wrong was found.',
-      healthAllClear: 'Nothing wrong was found: the install check is clean and nothing logged an error no mod could be matched to.',
-      healthSum: { err: n => n + (n === 1 ? ' problem' : ' problems'), warn: n => n + (n === 1 ? ' warning' : ' warnings'), info: n => n + (n === 1 ? ' note' : ' notes') },
-      pageBrowse: 'BROWSE', browseTitle: 'Mods for Survival Log',
-      browseIntro: 'Every mod for the game on Nexus Mods. The ones set up for the Mod Manager install from here and get their updates in the Mods list. The rest you download from Nexus by hand.',
-      browseOff: 'BROWSE needs the update checks, which are off. Turn on "Check for updates" in the Mod Manager\'s settings to see the mods.',
-      browseAsking: 'Asking Nexus Mods and the wiki for the list of mods.',
-      browseNone: 'No mod matches.', browseFind: 'Search mods',
-      bwAll: 'ALL', bwInstallable: 'ONE-CLICK INSTALL', bwManual: 'MANUAL DOWNLOAD', bwInstalledF: 'INSTALLED',
-      bwSortEndorsed: 'MOST ENDORSED', bwSortDownloads: 'MOST DOWNLOADED', bwSortUpdated: 'RECENTLY UPDATED', bwSortName: 'NAME',
-      bwInstalled: 'INSTALLED', bwInstall: 'INSTALL', bwOpenNexus: 'OPEN ON NEXUS', bwAsk: 'ASK THE AUTHOR',
-      bwShameTitle: 'No Mod Manager support', bwShameMore: 'MORE', bwShameLess: 'LESS',
-      bwShameBody: 'Manual download. Its author has not set it up for the Mod Manager yet, so you download it from Nexus, unpack it yourself and install its updates by hand too. ASK THE AUTHOR copies a short request and opens the mod\'s posts on Nexus, where you can paste it.',
-      bwAsked: 'The request is copied. Paste it in the mod\'s posts on Nexus.', bwAskFailed: 'Could not copy the request. The mod\'s posts are open on Nexus.',
-      bwNoIndex: 'The wiki\'s list of mods set up for the Mod Manager could not be read, so nothing here can be installed and no mod is marked as a manual download. The Mod Manager asks for it again the next time it checks for updates.',
-      bwUnknown: 'SUPPORT NOT KNOWN',
-      bwWikiOnly: 'Only the Survival Log Wiki has a download of this mod. Turn on "Wiki downloads" in the Mod Manager\'s settings to install it here.',
-      bwInstalling: 'Installing.',
-      bwDone: tag => 'Installed ' + tag + '. It starts the next time you start the game.',
-      bwFailed: reason => 'Could not install it: ' + reason + '.',
-      bwRefused: reason => 'The Mod Manager will not install it: ' + reason + '.',
-      bwApproval: (tag, powers) => 'Version ' + tag + ' comes from its author\'s GitHub, and its code can ' + andList(powers) + '. Mods can have good reasons for this. Install it only if you trust where it comes from.',
-      bwNeeds: names => 'It also needs ' + andList(names) + ', which you download by hand.',
-      bwEndorsed: n => n + ' endorsements', bwDownloads: n => n + ' downloads',
-      pendNew: 'Installed, starts at the next game start',
-      pageProfiles: 'PROFILES', pfTitle: 'Profiles',
-      pfIntro: 'A profile is a setup you can go back to: which mods are on and which are off, and every setting you changed. Mods turn on and off from the next start; settings change at once. COPY CODE gives a short code to share, and anyone with the Mod Manager can paste it here to get the same setup, with the mods it needs installed from BROWSE.',
-      pfName: 'Name this setup', pfSave: 'SAVE THIS SETUP', pfNone: 'No profiles yet. Save your setup to make one.',
-      pfFacts: (mods, on, settings) => mods + (mods === 1 ? ' mod, ' : ' mods, ') + on + ' on, ' + settings + (settings === 1 ? ' changed setting' : ' changed settings'),
-      pfShow: 'SEE CHANGES', pfCopy: 'COPY CODE', pfDelete: 'DELETE', pfDeleteYes: 'DELETE PROFILE',
-      pfDeleteAsk: name => 'Delete the profile "' + name + '"?',
-      pfPasteTitle: 'Paste a code', pfPasteHint: 'A profile code someone shared, or a list from COPY MOD LIST.',
-      pfChanges: name => 'What "' + name + '" changes',
-      pfListOnly: 'This is a mod list, so it only turns mods on and off and leaves your settings alone.',
-      pfNothing: 'Your setup already matches it.',
-      pfOn: 'Turn on from the next start', pfOff: 'Turn off from the next start', pfInstall: 'Install from BROWSE',
-      pfMissing: 'Not installed: download by hand', pfSet: 'Settings that change now', pfWait: 'Settings set once the mod runs',
-      pfWaitRow: (name, n) => name + ': ' + n + (n === 1 ? ' setting' : ' settings') + '. Use the profile again after the next start.',
-      pfVersion: 'Another version installed', pfVersionRow: (name, have, wanted) => name + ': you have ' + have + ', the profile has ' + wanted + '.',
-      pfStays: 'Cannot be turned off here', pfBlank: '(blank)',
-      pfUse: 'USE THIS SETUP', pfKeep: 'SAVE AS PROFILE', pfClose: 'CLOSE',
-      healthIntro: 'Problems with how BepInEx and the mods are installed, found by looking at the game folder each time this screen opens.',
-      discord: 'JOIN THE MODDING DISCORD', discordTip: 'The unofficial modding Discord for Survival Log. Opens in your browser.',
-      safeStart: 'SAFE START', findProblem: 'FIND THE PROBLEM MOD', planStop: 'STOP', planOk: 'OK', planFine: 'NO PROBLEM', planBroken: 'STILL BROKEN',
-      toolsTitle: 'Find the mod behind a problem',
-      toolsIntro: 'If the game crashes or something stops working and you don\'t know which mod causes it, these turn mods off for you. Both need the game started again. Mods the Mod Manager can\'t turn off stay on, and STOP at the bottom of the screen puts everything back.',
-      safeTip: 'The next start runs with every mod off that can be turned off, and the start after that turns them back on. If the problem is gone in that start, a mod causes it.',
-      findTip: 'Each start turns about half of the mods off, and you say whether the problem still shows up. A crash counts as still broken without you saying so. 20 mods take 5 or 6 starts.',
-      toolsBusy: isSafe => (isSafe ? 'SAFE START is set up.' : 'FIND THE PROBLEM MOD is running.') + ' Its buttons are at the bottom of the screen.',
-      refuseNothing: 'No mod can be turned off right now, so there is nothing to test.',
-      refuseFiles: 'Some mod files can only be moved after the game restarts. Restart the game, then try again.',
-      crashTitle: 'Last session',
-      crashBody: 'The game didn\'t close normally last time. It may have crashed, or it was closed some other way, like from Task Manager.',
-      crashMods: names => 'The newest errors before it ended came from ' + names + '. If it happens again, try turning those off first, or use FIND THE PROBLEM MOD below.',
-      crashNoMods: 'No mod logged an error before it ended. If it keeps happening, FIND THE PROBLEM MOD below can find the mod that causes it.',
-      safeSet: n => 'The next start runs with ' + n + (n === 1 ? ' mod' : ' mods') + ' off. The start after that turns them back on.',
-      safeNow: n => 'This start runs with ' + n + (n === 1 ? ' mod' : ' mods') + ' off, and they are already back on for the next start. If the problem is gone now, a mod causes it, and FIND THE PROBLEM MOD on HEALTH can find which one.',
-      safeOff: names => 'Off: ' + names + '.',
-      planTitle: n => 'FIND THE PROBLEM MOD: ROUND ' + n,
-      planSetUp: n => 'Round ' + n + ' is set up for the next start. Quit the game and start it again.',
-      planPlay: 'Play until the problem would show up, then say how it went. If the game crashes, just start it again. The next round is already set up.',
-      planCrashed: n => 'The game didn\'t close normally during round ' + n + ', so that round counts as still broken.',
-      planSuspects: n => (n === 1 ? '1 mod' : n + ' mods') + ' could still be the problem.',
-      planTest: n => n === 1 ? 'This round turns off the last mod that could be the problem, to check that the problem goes away without it.' : 'This round turns off all ' + n + ' mods that could still be the problem, to check that the problem goes away without them.',
-      planOff: names => 'Off in this round: ' + names + '.',
-      planFailed: names => 'These mods\' files couldn\'t be moved, so they may not be on or off as planned: ' + names + '. The Mod Manager\'s log says why.',
-      foundOne: name => 'The problem comes from ' + name + '. It stays off from the next start.',
-      foundMany: names => 'The problem comes from one of these mods, which can only be turned off together: ' + names + '. They stay off from the next start.',
-      foundAlsoOff: (names, one) => 'These mods need ' + (one ? 'it' : 'them') + ', so they stay off too: ' + names + '.',
-      foundRest: 'Every other mod is back on from the next start. To use a mod again, turn it on in MODS.',
-      notFound: 'It couldn\'t find one mod that causes the problem. The problem may not show up every time, or it may come from a mod the Mod Manager can\'t turn off, or from the game itself. Every mod is back on from the next start.',
-      planStopped: 'Stopped. Every mod it turned off is back on from the next start.',
-      dataTitle: 'Game data check',
-      dataIntro: 'Each time this screen opens, the game\'s tables (items, recipes, buildings and the rest) are compared with a copy taken when the game loaded them. Changes no mod reported through Exiled\'s Toolkit are listed here. A change made while the game was still loading is in the copy, so it can\'t show.',
-      dataWaiting: 'The game hasn\'t loaded its tables yet. They are checked the next time this screen opens after it has.',
-      dataChecking: 'Checking the game\'s tables...',
-      dataLoadedFirst: 'The game loaded its tables before the Mod Manager started, so there is no clean copy to compare them with.',
-      dataUnreadable: 'The Mod Manager couldn\'t read the game\'s tables, so they aren\'t checked. A game update may have changed how they are stored. The Mod Manager\'s log says which table and why.',
-      dataSame: (tables, rows) => 'All ' + tables + ' tables (' + rows + ' rows) are just as the game loaded them.',
-      dataAllReported: (tables, rows, n) => 'All ' + tables + ' tables (' + rows + ' rows) checked. ' + (n === 1 ? 'The one change found was reported by the mod that made it.' : 'All ' + n + ' changes found were reported by the mods that made them.'),
-      dataReported: n => (n === 1 ? '1 other change was reported by the mod that made it.' : n + ' other changes were reported by the mods that made them.'),
-      dataCounts: { changed: n => n + (n === 1 ? ' value changed' : ' values changed'), added: n => n + (n === 1 ? ' row added' : ' rows added'), removed: n => n + (n === 1 ? ' row removed' : ' rows removed') },
-      dataWriters: names => 'Running mods whose code changes this table: ' + names + '.',
-      dataNoWriter: 'None of the running mods\' code changes this table in a way the Mod Manager can see. A mod may change it some other way, or the game may have changed it.',
-      dataRowAdded: row => 'Row ' + row + ' added',
-      dataRowRemoved: row => 'Row ' + row + ' removed',
-      dataWasNow: (row, field, was, now) => row + ' ' + field + ': was ' + was + ', now ' + now,
-      dataTextChanged: (row, field) => row + ' ' + field + ': changed',
-      dataMore: n => 'and ' + n + ' more',
-      dataAgain: 'CHECK AGAIN',
-      codeTitle: 'Game code check',
-      codeIntro: 'The first time this screen opens, and again after the mods\' patches change, the game\'s code is compared with GameAssembly.dll on disk. Harmony patches and changes mods reported through Exiled\'s Toolkit are left out. Any other change is listed here, by the game method it is in.',
-      codeChecking: 'Checking the game\'s code...',
-      codeUnreadable: 'The Mod Manager couldn\'t read the game\'s code or GameAssembly.dll, so the code isn\'t checked. The Mod Manager\'s log says why.',
-      codeFileChanged: 'GameAssembly.dll on disk is from a different game build than the one running. The game was probably updated while it was open. Restart the game to check its code.',
-      codeTooMany: 'Far more of the game\'s code differs from GameAssembly.dll than mods ever change, so the file on disk doesn\'t match the running game. Restart the game to check its code.',
-      codeSame: mb => 'All ' + mb + ' MB of the game\'s code matches GameAssembly.dll.',
-      codeAllReported: (mb, n) => mb + ' MB of the game\'s code checked. ' + (n === 1 ? 'The one changed method was patched with Harmony or reported by the mod that changed it.' : 'All ' + n + ' changed methods were patched with Harmony or reported by the mods that changed them.'),
-      codeReported: n => (n === 1 ? '1 other changed method was patched with Harmony or reported by the mod that changed it.' : n + ' other changed methods were patched with Harmony or reported by the mods that changed them.'),
-      codeChange: (bytes, offset, runs) => bytes + (bytes === 1 ? ' byte' : ' bytes') + ' changed' + (runs > 1 ? ' in ' + runs + ' places' : '') + (offset === 0 ? ' at its start.' : ', starting ' + offset + ' bytes into it.'),
-      codeChangers: names => 'Running mods whose code can change the game\'s code outside Harmony: ' + names + '.',
-      codeNoChanger: 'None of the running mods can change the game\'s code outside Harmony in a way the Mod Manager can see. Another program, or a mod that loads its code some other way, may have made these changes.',
-      codeUnnamed: rva => 'GameAssembly.dll+' + rva,
-      hBepInEx: v => 'BepInEx ' + v + ' is installed',
-      hBepInExBody: v => 'These mods are made and tested on BepInEx ' + v + ' for IL2CPP games. Another build can keep mods from starting or cause errors. If mods misbehave, install that build.',
-      hToolkit: name => name + ' needs a newer Exiled\'s Toolkit',
-      hToolkitBody: (range, installed) => 'It needs ' + range + ', and you have version ' + installed + ', so BepInEx will not start it. Update Exiled\'s Toolkit.',
-      hSameGuid: guid => 'One mod is in more than one DLL: ' + guid,
-      hSameGuidBody: 'BepInEx starts only one of them, and it may not be the newest. Keep one and delete the others:',
-      hSameDll: 'The same DLL is installed twice',
-      hSameDllBody: 'Only one copy is used, and it may be the older one. Keep one and delete the others:',
-      hNested: 'This folder should not be in plugins',
-      hNestedBody: 'This usually means a mod was unpacked one folder too deep. Its DLLs still start, but anything in it meant for BepInEx/config or BepInEx/patchers does nothing there. Move what is inside to the right folders:',
-      hUnused: 'Settings files without a mod',
-      hUnusedBody: 'No installed mod goes by these names, so they are most likely left from mods you removed. They do nothing and can be deleted from BepInEx/config:',
-      pendTitle: n => (n === 1 ? '1 change waits' : n + ' changes wait') + ' for the next start.',
-      pendShow: 'SHOW', pendHide: 'HIDE', undo: 'UNDO', quitGame: 'QUIT GAME',
-      pendOn: 'turns on', pendOff: 'turns off', pendUninstalled: 'uninstalled',
-      pendUpdate: tag => 'update to ' + tag + ' installed', pendRollback: version => 'rolled back to ' + version,
-      pendSetting: label => label + ' changed, applies after a restart', pendSettingMaybe: label => label + ' changed, may apply only after a restart',
-      quitTitle: 'Quit the game now?', quitBody: 'The game saves your run as it does when you close its window. Start it again to use the changes.', quitYes: 'QUIT NOW',
-      pageWorkshop: 'WORKSHOP', pipWorkshop: 'WORKSHOP', fromWorkshop: 'From the Workshop',
-      moveTop: 'Move to the top', moveBottom: 'Move to the bottom',
-      gmTitle: 'Game mods',
-      gmIntro: 'Mods the game loads itself: Workshop items you subscribe to and folders in the game\'s Mods folder. This is the same list as the game\'s Mods screen, and a change made here shows there too.',
-      gmFolder: 'OPEN THE MODS FOLDER', gmSteam: 'VIEW IN STEAM', gmAll: 'All', gmOn: 'On', gmOff: 'Off', gmProblems: 'Problems',
-      gmOrderHint: 'When two mods change the same number or rule, the one higher up wins. When two change the same character\'s looks, the lower one wins. If nothing clashes, leave the order as it is. A new order takes effect after a restart.',
-      gmNoneShown: 'No mods match.', gmEmpty: 'No mods yet. Put a mod in the Mods folder in the game\'s folder, or subscribe to one on the Workshop.',
-      gmFreshName: id => 'Workshop item ' + id, gmFreshLine: 'Just subscribed. Its name shows and it loads after you restart the game.',
-      gmErrorTitle: 'Couldn\'t read the game\'s mod list.', gmReason: text => 'Reason: ' + text,
-      gmSafeMode: 'The game started in safe mode, so it loaded no mods from the Workshop or the Mods folder.',
-      gmNotReady: 'The game loaded no mods this time. Restart the game to load them.',
-      gmReadOnly: 'The game can\'t save mod settings right now, so the switches are off.',
-      gmRestartText: (n, f) => {
-        const settings = n === 1 ? '1 setting' : n + ' settings';
-
-        if (n && f) return 'You changed ' + settings + ' and subscribed to ' + (f === 1 ? '1 new mod' : f + ' new mods') + '. They take effect after you restart the game.';
-
-        if (n) return 'You changed ' + settings + '. ' + (n === 1 ? 'It takes' : 'They take') + ' effect after you restart the game.';
-
-        if (f) return (f === 1 ? '1 mod you just subscribed to loads' : f + ' mods you just subscribed to load') + ' after you restart the game.';
-
-        return 'Changes to mods take effect after you restart the game.';
-      },
-      gmRestartBtn: 'RESTART GAME', gmRestartAsk: 'Restart the game now?', gmRestartYes: 'RESTART NOW',
-      gmRestartBody: 'The game closes and Steam opens it again. Your run is saved the same way as when you close the game window.',
-      gmNoRestartBody: 'The game closes and saves your run, the same as when you close its window. Start it again from Steam to use the changes.',
-      gmBadges: { wait: 'NEEDS YOUR CONFIRM', failed: 'NOT LOADED', blocked: 'BLOCKED', overridden: 'DUPLICATE', pending: 'AFTER RESTART', script: 'SCRIPTS' },
-      gmWorkshop: 'Workshop', gmLocal: 'Local mod', gmUpdated: day => 'Updated ' + day, gmTurnOn: 'Turn on', gmTurnOff: 'Turn off',
-      gmLines: {
-        confirmed: 'Confirmed, runs after a restart', reEnabled: 'Turned back on, takes effect after a restart',
-        slow: 'Its scripts ran too slowly, so the game turned this mod off', systemOff: 'Turned off the last time it ran',
-        stopped: 'The game paused all script mods', blocked: 'Blocked by the game, unsubscribe from it', dep: name => 'Needs ' + name,
-        cycle: 'Needs a mod that needs it back, not loaded', damaged: 'Files damaged, not loaded', newer: 'Needs a newer version of the game',
-        limits: 'Over the game\'s size limits for a mod, not loaded', enabledLimit: 'Too many mods turned on, this one didn\'t load', idShortage: 'Ran out of ids, not loaded',
-        publisherUnknown: 'Couldn\'t find the publisher, start the game online and confirm then', scriptNew: 'Has scripts, loads after you confirm',
-        scriptAgain: 'Its scripts changed, confirm again', overridden: 'Duplicate copy, not used', notLoaded: 'Not loaded',
-        runtime: 'Its scripts were stopped this session', simplified: 'Some looks were simplified', local: 'Local mod', noBlurb: 'The author wrote no summary'
-      },
-      gmHelps: {
-        confirmed: ['Confirmed', 'Its scripts start running after you restart the game.'],
-        reEnabled: ['Turned back on', 'Takes effect after you restart the game.'],
-        slow: ['Its scripts ran too slowly, so the game turned this mod off', 'Last time, this mod\'s scripts ran too slowly and held the game back, so the game turned the mod off. Turn it back on and restart the game to use it again. It may make the game stutter.'],
-        systemOff: ['Turned off the last time it ran', 'The game turned this mod\'s scripts off the last time it ran. The reason is below. Turn it back on and restart the game to use it again.'],
-        stopped: ['The game paused all script mods', 'The game paused every script mod, so this one won\'t load for now.'],
-        blocked: ['The game blocked this mod', 'It is known to cause problems, so it won\'t load. Unsubscribe from it on the Workshop.'],
-        depOff: [m => 'Needs ' + m.depName, m => 'This mod works together with ' + m.depName + ', but ' + m.depName + ' isn\'t loaded right now. Turn it on or fix its problem first, then restart the game.'],
-        depMissing: [m => 'Needs ' + m.depName, m => 'This mod works together with ' + m.depName + '. Subscribe to it first, then restart the game.'],
-        cycle: ['Needs a mod that needs it back, not loaded', 'This mod and a mod it needs each need the other, so the game can\'t tell which to load first. Contact the author.'],
-        damagedLocal: ['Files damaged, not loaded', 'Download this mod again and replace its files in the Mods folder. If that doesn\'t help, contact the author.'],
-        damagedWorkshop: ['Files damaged, not loaded', 'Unsubscribe from it on the Workshop, then subscribe again. If that doesn\'t help, contact the author.'],
-        newer: ['Needs a newer version of the game', 'Update the game to the latest version. If it\'s already the latest, this mod was made for a test build. Wait for the game update, or contact the author.'],
-        limits: ['This mod is too big, not loaded', 'Its file size or the amount of content in it is over the game\'s limit for one mod. Contact the author.'],
-        enabledLimit: ['Too many mods turned on', 'More mods are turned on than the game allows, and this one is past the limit, so it didn\'t load. Turn off some you don\'t use, or move this one up, then restart the game.'],
-        idShortage: ['Ran out of ids, not loaded', 'The game ran out of ids to give mod content, so this mod didn\'t load. Turn off some mods you don\'t use and restart the game.'],
-        consent: [m => m.line === 'publisherUnknown' ? 'Couldn\'t find the publisher' : m.script && m.script.change === 'new' ? 'You need to confirm before it loads' : 'Its scripts changed, confirm again', m => m.line === 'publisherUnknown' ? 'The game couldn\'t look up who published this mod. Start the game while you are online, then confirm it.' : 'Confirm, then restart the game for its scripts to run. Without a confirm, this mod won\'t load.'],
-        overridden: ['Duplicate copy', 'You have two copies of this mod installed. The game uses the other one, so this one is not used. To use this one, turn the other off or move it out.'],
-        other: ['Not loaded', 'This mod didn\'t load.'],
-        runtime: ['Its scripts were stopped this session', 'This session, this mod\'s scripts ran into a problem and the game stopped them. Turn them back on and restart the game to use them again. It may make the game stutter.']
-      },
-      gmChanges: {
-        new: 'First time turned on', again: 'The game lost the record that you confirmed it, so confirm it again', scripts: 'The scripts changed since you last confirmed',
-        publisher: 'The publisher is not the one you confirmed', source: 'It comes from a different place than when you confirmed',
-        dependencies: 'A mod it needs now comes from a different place', rules: 'The game\'s rules got stricter, and this mod no longer passes them',
-        takeover: 'A local copy took over from the Workshop item you confirmed'
-      },
-      gmReEnable: 'TURN BACK ON', gmConfirm: 'CONFIRM', gmGoTo: name => 'GO TO ' + name.toUpperCase(), gmDepSteam: name => 'VIEW ' + name.toUpperCase() + ' IN STEAM',
-      gmConfirmTitle: 'Turn on a mod with scripts',
-      gmConfirmBody: 'This mod has scripts that someone other than the game\'s makers wrote. They can only use what the game lets mods use. After you confirm, restart the game for them to run.',
-      gmConfirmRisk: 'Script mods run code their author wrote. The game limits what that code can do, but only turn on script mods from authors you trust.',
-      gmScriptFiles: 'Script files', gmScriptApi: 'API version', gmPublisher: 'Publisher (Steam)', gmWhyConfirm: 'Why you need to confirm it',
-      wsTitle: 'BepInEx mods from the Workshop',
-      wsIntro: 'Workshop items that hold BepInEx mods are copied into BepInEx/plugins, and they load the next time you start the game. Unsubscribe on the Workshop to take one out again.',
-      wsStatus: { waiting: 'Waiting for the game to finish loading its mods.', off: 'Turned off in the Mod Manager\'s settings, under Workshop.', safeMode: 'The game started in safe mode, so Workshop mods aren\'t checked this time.', noSteam: 'Steam isn\'t running, so the Workshop can\'t be checked.', looking: 'Checking your Workshop items.', done: '' },
-      wsErrorTitle: 'Something went wrong while checking the Workshop.', wsRescan: 'CHECK AGAIN', wsInstallAgain: 'INSTALL AGAIN',
-      wsNone: 'None of your Workshop items holds a BepInEx mod.',
-      wsStates: { installed: 'INSTALLED', held: 'NOT UPDATED', removed: 'REMOVED', noPlugin: 'NOT A PLUGIN', refused: 'REFUSED', conflict: 'DUPLICATE', blocked: 'BLOCKED', skipped: 'SKIPPED' },
-      wsExplain: {
-        installed: 'Copied into BepInEx/plugins. It loads when the game starts.',
-        held: 'The Workshop has a newer version, but it wasn\'t copied, so the one you have stays.',
-        removed: 'Its files were deleted from BepInEx/plugins, so it stays out until you install it again.',
-        noPlugin: 'Has DLLs, but none is a BepInEx plugin, so nothing was copied.',
-        refused: 'Its files couldn\'t be read or weren\'t safe to copy, so nothing was copied.',
-        conflict: 'You already have this mod from somewhere else, so it wasn\'t copied.',
-        blocked: 'The game blocked this Workshop item, so it wasn\'t copied.'
-      },
-      wsPowers: powers => 'Its code can ' + andList(powers) + '. Mods can have good reasons for this. Unsubscribe if you don\'t trust where it comes from.'
-    },
-    zh: {
-      loaded: '已加载', settings: '项设置', toggle: '切换', close: '关闭', search: '搜索所有设置',
-      all: '全部', changed: '已修改', groupLoaded: '已加载', groupNotLoaded: '未加载', problems: '问题',
-      nothing: '无结果', noModMatches: '没有匹配的模组。', tryAnother: '换个词试试。',
-      settingCount: n => n + ' 项设置', noSettings: '无设置', notLoadedSub: '未加载',
-      match: n => n + ' 项匹配', settingsMatch: q => '项设置匹配「' + q + '」',
-      statusLoaded: '已加载', statusNotLoaded: '未加载', sinceStart: '自游戏启动起',
-      found: '设置读取自它的 BepInEx 配置。', foundNone: '这个模组没有可显示的设置。',
-      openCfg: '打开 .CFG 文件夹', resetAll: '全部恢复默认', tabAll: '全部',
-      notLoadedTitle: '未加载。', notLoadedBody: 'BepInEx 找到了这个模组，但没有启动它，所以无法显示它的设置。原因见 BepInEx 日志。',
-      noSettingsTitle: '无设置', noSettingsBody: '这个模组没有可以设置的内容。',
-      mayRestart: '可能需要重启', resetTo: v => '恢复为 ' + v, pressKey: '请按一个键', none: '无',
-      alsoUsed: list => '也被 ' + list + ' 使用。', readOnly: '只读',
-      gameKey: label => '游戏（' + label + '）',
-      worldSet: v => '这个存档使用自己的值。其他存档使用 ' + v + '。', worldGlobal: '这里的改动对所有存档生效。',
-      useGlobal: '使用全局', keepWorld: '仅限这个存档',
-      footerNone: '本次没有修改。每项设置一改就会保存。',
-      footerSome: n => '本次修改了 <b>' + n + '</b> 项设置，已保存。',
-      footerRestartHint: '其中有些需要重启游戏才会生效，这些设置旁有标记。',
-      groupOff: '已关闭', offSub: '已关闭', statusOff: '已关闭', statusRequired: '必需', pipRestart: '重启',
-      switchOnHint: '关闭将在下次启动时生效', switchOffHint: '开启将在下次启动时生效',
-      offNext: '下次启动时关闭', onNext: '下次启动时开启',
-      lockedSelf: '这就是模组管理器', lockedNeeded: '模组管理器需要它', cannotMove: '它的 DLL 不在 plugins 文件夹中', heldUntilRestart: '它的文件将在下次启动时更换，请先重启游戏',
-      by: '作者', neededBy: list => '被以下模组需要：' + list, linkNexus: 'NEXUS', linkGithub: 'GITHUB', linkWebsite: '网站',
-      offTitle: '已关闭。', offBody: '它的 DLL 在 BepInEx 会跳过的文件夹中，所以没有启动，也无法显示设置。它的设置文件会保留。',
-      pendingOffTitle: '下次启动时关闭。', pendingOffBody: '在重启游戏之前它会继续运行。',
-      pendingOnTitle: '下次启动时开启。', pendingOnBody: '重启游戏后它就会启动。',
-      alsoStops: list => '以下模组需要它，也不会启动：' + list + '。',
-      footerRestart: n => n + ' 个模组将在下次启动时开启或关闭。',
-      updates: '可更新', pipUpdate: '更新', getUpdate: '获取更新',
-      updateTitle: tag => '新版本 ' + tag + ' 已发布。', updateBody: version => '你的版本是 ' + version + '。',
-      updChecking: '正在检查更新', updCurrent: '已是最新', updNoReleases: 'GitHub 上还没有发布版本',
-      updFailed: '无法检查更新', updUnreadable: tag => '最新发布 ' + tag,
-      whatsNew: '更新内容', notesLoading: '正在加载更新说明。', notesEmpty: '你的版本之后的发布都没有更新说明。',
-      notesBusy: 'GitHub 暂时繁忙（它限制了未登录时的查询次数）。发布页面上有更新说明。',
-      notesFailed: '无法加载更新说明。发布页面上有。',
-      footerUpdates: n => n + ' 个模组有更新。',
-      linkIssues: '反馈问题', groupLibraries: '前置库', library: '前置库', needsRestart: '需要重启',
-      categories: { Gameplay: '玩法', Balance: '平衡', QualityOfLife: '便利', Interface: '界面', Visuals: '画面', Audio: '音频', Cheats: '作弊', Tools: '工具' },
-      pipUntested: '版本', untestedTitle: '尚未在此游戏版本上验证。',
-      untestedBody: (known, game) => '已知可在 ' + known + ' 上运行' + (game ? '，当前游戏是 ' + game : '') + '。它可能仍可正常运行。',
-      untestedErrorsTitle: '可能需要为此游戏版本更新。',
-      untestedErrorsBody: (known, game) => '已知可在 ' + known + ' 上运行' + (game ? '，当前游戏是 ' + game : '') + '。本次运行中它记录了错误。',
-      relNeeds: '需要', relWorksWith: '可配合（可选）', relNot: '不兼容',
-      relNeededBy: '被这些模组需要', relUsedBy: '可被这些模组使用（可选）', hasVersion: (have, range) => have + '，需要 ' + range,
-      relStopsThem: '它需要本模组，本模组关闭时它不会启动',
-      relStatus: { missing: '未安装', on: '已开启', off: '已关闭', wrongVersion: '版本不符' },
-      tabSettings: '设置', tabConflicts: '冲突', tabChangelog: '更新日志', thisMod: '本模组',
-      tabErrors: '错误', errors: '错误', pipError: '错误', pipWarning: '警告', level: { error: '错误', warning: '警告' },
-      errorsIntro: '本模组在这次游戏中记录的警告和错误，最新的在前。底部的「复制模组列表」会把它们放进问题反馈，帮模组作者找到原因。',
-      seenTimes: n => n === 1 ? '1 次' : n + ' 次', loggedBy: source => '来源：' + source,
-      clashLine: method => '它经过了 ' + method + '，以下模组也修改了这段代码：',
-      otherErrors: 'BepInEx 和游戏的错误',
-      otherErrorsIntro: '这次游戏中无法对应到某个模组的警告和错误：来自 BepInEx、游戏本身，或没有写明名字的模组。底部的「复制模组列表」会把它们放进问题反馈。',
-      changelogNote: '这是已发布的更新日志，可能比你安装的版本更新。',
-      changelogLoading: '正在加载更新日志。', changelogEmpty: '更新日志是空的。',
-      changelogFailed: '无法加载更新日志。上方的「更新日志」链接可以在浏览器中打开它。',
-      conflictsIntro: '与本模组修改了相同游戏代码的其他模组。这只是模组一起出问题时的排查线索，不代表一定有问题。如果两个模组同时开启时出现异常，试着关闭其中一个。',
-      risk: { likely: '很可能冲突', may: '可能冲突', harmless: '大概无害' },
-      riskWhy: {
-        likely: '在这里一个模组可能抵消另一个模组的修改。每处下方写明了原因。',
-        may: '它们通常可以一起使用，但一方可能会改变另一方所预期的结果。每处下方写明了原因。',
-        harmless: '在这里两个模组都无法抵消对方的修改，很少引起问题。'
-      },
-      effect: { before: '在它之前运行', after: '在它之后运行', args: '修改它收到的参数', result: '修改它的返回值', skip: '可以跳过它', rewrite: '修改了对它的调用' },
-      reason: {
-        bothResult: name => '两者都修改它的返回值。只有最后运行的那个有效，也就是' + name + '。',
-        bothRewrite: '两者都修改了对它的调用，后一个可能找不到它要找的内容。',
-        skipRewrite: '一方跳过它时，另一方对调用的修改就不会运行。',
-        bothArgs: '两者都修改它收到的参数，修改会依次叠加。',
-        skip: '一方跳过它时，另一方可能依赖它已经运行过。',
-        rewrite: '一方修改了对它的调用，另一方可能依赖原本的调用。'
-      },
-      thisModInLine: '本模组',
-      sharedCount: n => '共用 ' + n + ' 处',
-      moreMethods: n => '另外 ' + n + ' 处',
-      claimsTitle: '修改了相同的内容',
-      claimsWhy: '这些模组与本模组修改了相同的游戏数据或代码。每处下方写明了会发生什么。',
-      unreportedMod: '未知模组',
-      claimWhat: { sameRow: '相同的行', sameValue: '相同的数值', bothHook: '都挂钩了它', hookAndPatch: '挂钩与 Harmony 补丁', sameBytes: '相同的代码字节', bytesUnderHook: '挂钩处的代码', bothAdd: '都往里添加', setAfterAdded: '被替换', addedAfterSet: '之后添加', writtenOver: '被改掉了' },
-      claim: {
-        sameRow: '两者都添加了这个编号的行，游戏中只能有其中一个。',
-        sameValue: (mine, other, theirs, last) => '本模组把它设为 ' + mine + '，' + other + ' 把它设为 ' + theirs + '。游戏用的是最后写入的' + last + '的值。',
-        sameValueSame: value => '两者都把它设为 ' + value + '，所以没有影响。',
-        bothHook: '两者都直接挂钩了这个游戏方法。一个方法只能有一个这样的挂钩，所以其中一个不起作用。',
-        hookAndPatch: '一方直接挂钩了这个游戏方法，另一方用 Harmony 给它打了补丁。这可能让游戏崩溃，或让其中一个不起作用。',
-        sameBytes: '两者都修改了这个游戏方法中相同的字节。只有最后的修改还在，另一个模组的修改丢失了。',
-        bytesUnderHook: '一方修改了这个游戏方法的开头，正是另一方挂钩的位置。其中一个可能不起作用，游戏也可能崩溃。',
-        writtenOver: (mine, now) => '本模组把它设为 ' + mine + '，但游戏里现在是 ' + now + '。另一个模组改了它，而那个模组不说明自己改了什么。',
-        bothAdd: '两者都往里添加了自己的内容，游戏会全部保留。',
-        setAfterAddedMine: other => '本模组在 ' + other + ' 往里添加自己的内容之后替换了它。' + other + ' 添加的内容可能已经没了。',
-        setAfterAddedTheirs: other => other + ' 在本模组往里添加自己的内容之后替换了它。本模组添加的内容可能已经没了。',
-        addedAfterSetMine: other => other + ' 设置了它，本模组之后又往里添加了自己的内容。游戏会全部保留。',
-        addedAfterSetTheirs: other => '本模组设置了它，' + other + ' 之后又往里添加了自己的内容。游戏会全部保留。'
-      },
-      needsProblem: list => '它需要的以下模组已关闭、未安装或版本不符，所以它不会启动：' + list + '。',
-      clashProblem: list => '它与以下已开启的模组不兼容，所以它不会启动：' + list + '。',
-      turnOnNeeds: '开启它需要的模组',
-      installUpdate: '安装更新', tryAgain: '重试', installing: '正在安装更新。',
-      installed: tag => '版本 ' + tag + ' 已安装。重启游戏后生效。',
-      installFailed: reason => '无法安装更新：' + reason + '。',
-      installRefused: reason => '模组管理器不会安装此更新：' + reason + '。仍可通过「获取更新」手动安装。',
-      installAll: n => '安装全部更新（' + n + '）',
-      pipAsk: '待确认', pipRefused: '已拒绝', pipHeld: '已暂缓', pipBroken: '已知故障', pipNexus: 'NEXUS',
-      heldBroken: n => n + ' 个更新已知无法正常工作（标为「已暂缓」），模组管理器不会安装。打开查看原因。',
-      heldUpdate: tag => '版本 ' + tag + ' 已知无法正常工作，模组管理器不会安装它：',
-      brokenTitle: '此版本已知无法正常工作。',
-      nexusTitle: version => 'Nexus Mods 上已有版本 ' + version + '。',
-      nexusBody: version => '你的版本是 ' + version + '。模组管理器无法从 Nexus Mods 安装模组，请到它在那里的页面下载。',
-      nexusCurrent: 'Nexus 上已是最新',
-      pipOutdated: '可能过时',
-      fitTitle: '可能不适用于此游戏版本。',
-      fitBody: (n, total) => '它用到的 ' + total + ' 处游戏代码中，有 ' + n + ' 处在此游戏版本中已不存在。在模组更新之前，用到它们的功能会失败：',
-      knownConflicts: '已知不能一起使用',
-      knownConflictsWhy: '这些模组已知会互相破坏。只保留其中一个开启。',
-      heldAsking: n => n + ' 个更新标为「待确认」，因为新版本能做到当前版本做不到的事。打开查看详情，信任它的来源时点「仍然安装」。',
-      heldRefused: n => '模组管理器不会安装 ' + n + ' 个更新（标为「已拒绝」）。打开查看原因。',
-      needsApproval: (tag, powers) => '版本 ' + tag + ' 能做到当前版本做不到的事：它可以' + powers.join('、') + '。模组这样做可能有正当理由。只有在信任它的来源时才安装。',
-      installAnyway: '仍然安装',
-      powers: { network: '连接互联网', programs: '启动其他程序', native: '直接调用 Windows 或其他原生代码', loadsCode: '加载不在其 DLL 中的代码', registry: '读取或修改 Windows 注册表', opens: '用其他程序打开链接或文件', newDll: '添加另一个 DLL 文件', unreadable: '包含一个模组管理器无法读取的 DLL' },
-      rollbackTitle: '保留了一个旧版本。', rollbackBody: version => '上次更新替换了 ' + version + '。如果这个版本有问题，可以退回到它。',
-      rollbackButton: version => '退回到 ' + version,
-      rolledBack: version => '已退回到 ' + version + '。重启游戏后生效。',
-      rollbackFailed: reason => '无法退回：' + reason + '。',
-      advanced: '高级', hotkeys: '快捷键', linkChangelog: '更新日志', remove: '移除',
-      addItem: '添加物品', setByHand: '手动设置', swapItem: '换一个物品', nothing: '无', ofCount: n => '共 ' + n,
-      editText: '以文本编辑', blankText: '（留空）', noneText: '（无）', kinds: '种', blankChooses: '留空，由模组决定',
-      modCanUse: '模组可以使用这份清单。', modCannotUse: '模组无法按现在的样子使用这份清单。',
-      autoNote: '留空，由模组决定这份清单。', byHandNote: '已手动设置。重置后由模组重新决定。',
-      profit: (back, made) => '拆除返还的价值高于制作成本（' + back + ' 对 ' + made + '），所以造了再拆可以赚钱。',
-      atBench: '工作台', noMaterials: '还没有材料', pieces: '件数', kgCarry: '公斤', tradeValue: '交易价值',
-      givesBack: '拆除后返还', autoMark: '自动', byHandMark: '手动',
-      usedInRecipes: '常用材料', everyItem: '全部物品', searchItems: n => '按名称、英文或 id 搜索 ' + n + ' 种物品', used: '已用',
-      addEntry: '添加', titleAddEntry: '加入清单', swapEntry: '换一个', everything: '全部', haveShelf: '你有的', searchEntries: n => '按名称或英文搜索 ' + n + ' 项',
-      noEntryMatch: q => '没有与「' + q + '」匹配的项。', entriesFull: n => '清单里已有 ' + n + ' 项。请先移除一项。',
-      nothingChosen: '清单里还没有内容。', chosen: n => '清单里有 ' + n + ' 项', added: '已添加', notListed: '模组现在没有列出这一项。',
-      moveUp: '上移', moveDown: '下移',
-      entriesWaiting: '模组还没有列出可选的内容。载入存档后就会列出。',
-      pickAdd: '添加', pickSet: '设置数量', pickSwap: '替换', pickOne: '选择', pickIn: '已在清单中',
-      titleAdd: '添加物品', titleSwap: name => '替换 ' + name, titleOne: '选择物品',
-      clickToSee: '点击物品可在这里查看。', dblClickAdds: '双击直接添加',
-      category: '类别', weight: '重量', value: '价值', recipes: '配方',
-      usesIn: n => n ? '游戏中 ' + n + ' 个配方的材料' : '游戏配方都不用它',
-      listFull: n => '已经有 ' + n + ' 种物品，请先移除一种。', noMatch: q => '没有物品符合「' + q + '」。',
-      showing: (n, of) => '已显示 ' + n + ' / ' + of + '，继续滚动或搜索。',
-      copyList: '复制模组列表', copied: '已复制', copyFailed: '无法复制', copyHint: '复制所有模组及其版本和状态，以及冲突、没有模组报告的游戏改动和这次游戏的错误，可粘贴到问题反馈中。',
-      uninstall: '卸载', restore: '恢复', cancel: '取消', pipUninstalled: '已卸载', statusUninstalled: '已卸载', uninstalledNext: '下次启动时移除',
-      uninstallTitle: name => '卸载 ' + name + '？',
-      uninstallBody: '它的 DLL 现在会移到回收站，在你退出游戏之前游戏会继续运行它。在「回收站」页面点「恢复」可以把它放回去。',
-      prepOff: '这个模组可以让你的存档在没有它时也能读取：先开启它的「Uninstall Prep」设置，保存游戏，然后再卸载。',
-      prepOn: '「Uninstall Prep」已开启。退出前请保存游戏，这样存档在没有这个模组时也能读取。',
-      prepNotRunning: '这个模组可以让存档在没有它时也能读取，但只能在它运行时做到。如果要先这样做，请开启它，重启游戏，然后使用它的「Uninstall Prep」设置。',
-      prepTurnOn: '开启 UNINSTALL PREP', removeSettings: '同时移除它的设置文件',
-      uninstalledTitle: '已卸载。', uninstalledBody: '它的 DLL 在回收站中，所以不会再启动。在你退出游戏之前它会继续运行。「恢复」可以把它放回去。',
-      pageTrash: '回收站', trashTitle: '已卸载的模组',
-      trashIntro: '你卸载的模组，以及你选择一起移除的设置文件。「恢复」会把模组放回原处。「清空回收站」会永久删除它们，但这次卸载的除外，因为游戏仍在运行它们。',
-      trashEmpty: '回收站是空的。', emptyTrash: '清空回收站', emptyYes: '永久删除',
-      emptyConfirm: n => '永久删除 ' + n + ' 个模组？此操作无法撤销。',
-      trashSettings: '含设置文件', trashThisSession: '这次卸载',
-      pageHealth: '健康', healthTitle: '安装检查', healthNone: '没有发现问题。',
-      healthAllClear: '没有发现问题：安装检查正常，也没有无法对应到模组的错误。',
-      healthSum: { err: n => n + ' 个问题', warn: n => n + ' 个警告', info: n => n + ' 条提示' },
-      pageBrowse: '浏览', browseTitle: 'Survival Log 的模组',
-      browseIntro: 'Nexus Mods 上本游戏的所有模组。支持模组管理器的模组可以在这里安装，并在模组列表中获得更新。其他的需要从 Nexus 手动下载。',
-      browseOff: '浏览需要开启更新检查，而它现在是关闭的。在模组管理器的设置中开启「Check for updates」即可查看模组。',
-      browseAsking: '正在向 Nexus Mods 和维基获取模组列表。',
-      browseNone: '没有匹配的模组。', browseFind: '搜索模组',
-      bwAll: '全部', bwInstallable: '一键安装', bwManual: '手动下载', bwInstalledF: '已安装',
-      bwSortEndorsed: '最多点赞', bwSortDownloads: '最多下载', bwSortUpdated: '最近更新', bwSortName: '名称',
-      bwInstalled: '已安装', bwInstall: '安装', bwOpenNexus: '在 NEXUS 打开', bwAsk: '请作者支持',
-      bwShameTitle: '不支持模组管理器', bwShameMore: '展开', bwShameLess: '收起',
-      bwShameBody: '需要手动下载。作者还没有为模组管理器做好设置，所以你得从 Nexus 下载并手动解压，更新也要手动安装。「请作者支持」会复制一段简短的请求，并打开该模组在 Nexus 上的帖子页面，你可以把请求粘贴到那里。',
-      bwAsked: '请求已复制。请粘贴到该模组在 Nexus 上的帖子里。', bwAskFailed: '无法复制请求。该模组在 Nexus 上的帖子页面已打开。',
-      bwNoIndex: '无法读取维基上支持模组管理器的模组列表，所以这里暂时无法安装，也不会把任何模组标为手动下载。模组管理器下次检查更新时会再次获取。',
-      bwUnknown: '是否支持未知',
-      bwWikiOnly: '只有 Survival Log 维基提供这个模组的下载。在模组管理器的设置中开启「Wiki downloads」，即可在这里安装。',
-      bwInstalling: '正在安装。',
-      bwDone: tag => '已安装 ' + tag + '。下次启动游戏时生效。',
-      bwFailed: reason => '无法安装：' + reason + '。',
-      bwRefused: reason => '模组管理器不会安装它：' + reason + '。',
-      bwApproval: (tag, powers) => '版本 ' + tag + ' 来自作者的 GitHub，它的代码可以' + powers.join('、') + '。模组这样做可能有正当理由。只有在信任它的来源时才安装。',
-      bwNeeds: names => '它还需要' + names.join('、') + '，需要手动下载。',
-      bwEndorsed: n => n + ' 个点赞', bwDownloads: n => n + ' 次下载',
-      pendNew: '已安装，下次启动时生效',
-      pageProfiles: '配置方案', pfTitle: '配置方案',
-      pfIntro: '配置方案是一套可以随时换回去的配置：哪些模组开启、哪些关闭，以及你改过的每项设置。模组的开关从下次启动起生效，设置立即生效。「复制代码」会生成一段可分享的短代码，任何使用模组管理器的人都可以把它粘贴到这里，得到同样的配置，所需的模组从「浏览」安装。',
-      pfName: '为当前配置命名', pfSave: '保存当前配置', pfNone: '还没有配置方案。保存当前配置即可创建一个。',
-      pfFacts: (mods, on, settings) => mods + ' 个模组，' + on + ' 个开启，' + settings + ' 项已改设置',
-      pfShow: '查看变化', pfCopy: '复制代码', pfDelete: '删除', pfDeleteYes: '删除配置方案',
-      pfDeleteAsk: name => '删除配置方案「' + name + '」？',
-      pfPasteTitle: '粘贴代码', pfPasteHint: '别人分享的配置方案代码，或「复制模组列表」复制的列表。',
-      pfChanges: name => '「' + name + '」会改变的内容',
-      pfListOnly: '这是模组列表，只会开关模组，不会改动你的设置。',
-      pfNothing: '你的配置已经与它一致。',
-      pfOn: '下次启动起开启', pfOff: '下次启动起关闭', pfInstall: '从「浏览」安装',
-      pfMissing: '未安装：需要手动下载', pfSet: '立即更改的设置', pfWait: '模组运行后才能设置',
-      pfWaitRow: (name, n) => name + '：' + n + ' 项设置。下次启动后请再使用一次此配置方案。',
-      pfVersion: '安装的版本不同', pfVersionRow: (name, have, wanted) => name + '：你的是 ' + have + '，配置方案中是 ' + wanted + '。',
-      pfStays: '无法在这里关闭', pfBlank: '（空）',
-      pfUse: '使用此配置', pfKeep: '保存为配置方案', pfClose: '关闭',
-      healthIntro: '每次打开这个界面时都会查看游戏文件夹，列出 BepInEx 和模组在安装上的问题。',
-      discord: '加入模组 Discord', discordTip: 'Survival Log 非官方模组 Discord，会在浏览器中打开。',
-      safeStart: '安全启动', findProblem: '查找问题模组', planStop: '停止', planOk: '确定', planFine: '没有问题', planBroken: '还是有问题',
-      toolsTitle: '找出导致问题的模组',
-      toolsIntro: '如果游戏崩溃或某个功能失灵，又不知道是哪个模组导致的，这两个按钮可以帮你关闭模组。两者都需要重新启动游戏。模组管理器无法关闭的模组会保持开启，按界面底部的「停止」可以把一切恢复原样。',
-      safeTip: '下次启动时关闭所有能关闭的模组，再下一次启动时重新开启它们。如果那次启动时问题消失了，就说明是某个模组导致的。',
-      findTip: '每次启动关闭大约一半的模组，由你告诉它问题是否还在。游戏崩溃时不用你说，也会算作还是有问题。20 个模组需要启动 5 到 6 次。',
-      toolsBusy: isSafe => (isSafe ? '「安全启动」已准备好。' : '「查找问题模组」正在进行。') + '它的按钮在界面底部。',
-      refuseNothing: '现在没有可以关闭的模组，所以没有可测试的。',
-      refuseFiles: '有些模组文件要等游戏重启后才能移动。请先重启游戏，然后再试。',
-      crashTitle: '上次运行',
-      crashBody: '上次游戏没有正常关闭。可能是崩溃了，也可能是用其他方式关闭的，比如任务管理器。',
-      crashMods: names => '结束前最新的错误来自 ' + names + '。如果再次发生，可以先试着关闭这些模组，或者使用下面的「查找问题模组」。',
-      crashNoMods: '结束前没有模组记录错误。如果经常这样，下面的「查找问题模组」可以找出导致问题的模组。',
-      safeSet: n => '下次启动时会关闭 ' + n + ' 个模组，再下一次启动时会重新开启它们。',
-      safeNow: n => '这次启动关闭了 ' + n + ' 个模组，它们在下次启动时已经会重新开启。如果现在问题消失了，就说明是某个模组导致的，「健康」里的「查找问题模组」可以找出是哪一个。',
-      safeOff: names => '关闭的模组：' + names + '。',
-      planTitle: n => '查找问题模组：第 ' + n + ' 轮',
-      planSetUp: n => '第 ' + n + ' 轮已为下次启动准备好。请退出游戏，然后重新启动。',
-      planPlay: '请玩到问题本该出现的时候，然后告诉它结果。如果游戏崩溃，直接重新启动即可，下一轮已经准备好了。',
-      planCrashed: n => '第 ' + n + ' 轮时游戏没有正常关闭，所以那一轮算作还是有问题。',
-      planSuspects: n => '还有 ' + n + ' 个模组可能是问题所在。',
-      planTest: n => n === 1 ? '这一轮会关闭最后一个可能有问题的模组，看看没有它问题是否消失。' : '这一轮会关闭全部 ' + n + ' 个可能有问题的模组，看看没有它们问题是否消失。',
-      planOff: names => '这一轮关闭的模组：' + names + '。',
-      planFailed: names => '这些模组的文件无法移动，所以它们可能没有按计划开启或关闭：' + names + '。模组管理器的日志写明了原因。',
-      foundOne: name => '问题出在 ' + name + '。从下次启动起它会保持关闭。',
-      foundMany: names => '问题出在这几个只能一起关闭的模组之一：' + names + '。从下次启动起它们会保持关闭。',
-      foundAlsoOff: (names, one) => '这些模组需要' + (one ? '它' : '它们') + '，所以也会保持关闭：' + names + '。',
-      foundRest: '其他模组从下次启动起都会重新开启。想再用某个模组，在「MODS」里开启它即可。',
-      notFound: '没能找到导致问题的某一个模组。问题可能不是每次都会出现，也可能来自模组管理器无法关闭的模组，或者游戏本身。从下次启动起所有模组都会重新开启。',
-      planStopped: '已停止。它关闭的模组从下次启动起都会重新开启。',
-      dataTitle: '游戏数据检查',
-      dataIntro: '每次打开这个界面时，都会把游戏的数据表（物品、配方、建筑等）和游戏载入它们时保存的副本对比。这里列出没有模组通过 Exiled\'s Toolkit 报告的改动。游戏还在载入时做的改动已经在副本里，所以不会显示。',
-      dataWaiting: '游戏还没有载入数据表。载入后再打开这个界面时就会检查。',
-      dataChecking: '正在检查游戏的数据表...',
-      dataLoadedFirst: '游戏在模组管理器启动之前就载入了数据表，所以没有干净的副本可以对比。',
-      dataUnreadable: '模组管理器无法读取游戏的数据表，所以没有检查。可能是游戏更新改变了它们的存放方式。模组管理器的日志写明了是哪个表以及原因。',
-      dataSame: (tables, rows) => '全部 ' + tables + ' 个数据表（' + rows + ' 行）都和游戏载入时一样。',
-      dataAllReported: (tables, rows, n) => '已检查全部 ' + tables + ' 个数据表（' + rows + ' 行）。找到的 ' + n + ' 处改动都由做出改动的模组报告了。',
-      dataReported: n => '另有 ' + n + ' 处改动由做出改动的模组报告了。',
-      dataCounts: { changed: n => n + ' 个值被改动', added: n => '新增 ' + n + ' 行', removed: n => '删除 ' + n + ' 行' },
-      dataWriters: names => '代码会改动这个数据表的运行中模组：' + names + '。',
-      dataNoWriter: '运行中的模组里，没有哪个的代码以模组管理器能看到的方式改动这个数据表。可能是某个模组用别的方式改动了它，也可能是游戏自己改动的。',
-      dataRowAdded: row => '新增第 ' + row + ' 行',
-      dataRowRemoved: row => '删除第 ' + row + ' 行',
-      dataWasNow: (row, field, was, now) => row + ' ' + field + '：原为 ' + was + '，现为 ' + now,
-      dataTextChanged: (row, field) => row + ' ' + field + '：已改动',
-      dataMore: n => '还有 ' + n + ' 处',
-      dataAgain: '重新检查',
-      codeTitle: '游戏代码检查',
-      codeIntro: '第一次打开这个界面时，以及模组的补丁有变化之后，会把游戏的代码和磁盘上的 GameAssembly.dll 对比。Harmony 补丁和模组通过 Exiled\'s Toolkit 报告的改动不算在内。其他改动按所在的游戏方法列在这里。',
-      codeChecking: '正在检查游戏的代码...',
-      codeUnreadable: '模组管理器无法读取游戏的代码或 GameAssembly.dll，所以没有检查代码。模组管理器的日志写明了原因。',
-      codeFileChanged: '磁盘上的 GameAssembly.dll 和正在运行的游戏不是同一个版本，可能是游戏开着时更新了。重启游戏后才能检查代码。',
-      codeTooMany: '游戏代码和 GameAssembly.dll 的差别远多于模组会做的改动，所以磁盘上的文件和正在运行的游戏对不上。重启游戏后才能检查代码。',
-      codeSame: mb => '全部 ' + mb + ' MB 游戏代码都和 GameAssembly.dll 中的一样。',
-      codeAllReported: (mb, n) => '已检查 ' + mb + ' MB 游戏代码。找到的 ' + n + ' 个被改动的方法都是 Harmony 补丁，或由做出改动的模组报告了。',
-      codeReported: n => '另有 ' + n + ' 个被改动的方法是 Harmony 补丁，或由做出改动的模组报告了。',
-      codeChange: (bytes, offset, runs) => '改动了 ' + bytes + ' 个字节' + (runs > 1 ? '，分 ' + runs + ' 处' : '') + (offset === 0 ? '，在方法开头。' : '，从方法开头往后第 ' + offset + ' 个字节开始。'),
-      codeChangers: names => '能在 Harmony 之外改动游戏代码的运行中模组：' + names + '。',
-      codeNoChanger: '运行中的模组里，没有哪个能以模组管理器看得到的方式在 Harmony 之外改动游戏代码。可能是别的程序，或用其他方式载入代码的模组做了这些改动。',
-      codeUnnamed: rva => 'GameAssembly.dll+' + rva,
-      hBepInEx: v => '安装的是 BepInEx ' + v,
-      hBepInExBody: v => '这些模组是在适用于 IL2CPP 游戏的 BepInEx ' + v + ' 上制作和测试的。其他版本可能让模组无法启动或出错。如果模组出现问题，请安装这个版本。',
-      hToolkit: name => name + ' 需要更新版本的 Exiled\'s Toolkit',
-      hToolkitBody: (range, installed) => '它需要 ' + range + '，而你的版本是 ' + installed + '，所以 BepInEx 不会启动它。请更新 Exiled\'s Toolkit。',
-      hSameGuid: guid => '同一个模组出现在多个 DLL 中：' + guid,
-      hSameGuidBody: 'BepInEx 只会启动其中一个，而且可能不是最新的。保留一个，删除其他的：',
-      hSameDll: '同一个 DLL 安装了两次',
-      hSameDllBody: '只会用到其中一份，而且可能是旧的那份。保留一个，删除其他的：',
-      hNested: '这个文件夹不应该在 plugins 里面',
-      hNestedBody: '这通常说明模组解压时多了一层文件夹。里面的 DLL 仍会启动，但本该放进 BepInEx/config 或 BepInEx/patchers 的文件放在这里不起作用。请把里面的内容移到正确的文件夹：',
-      hUnused: '没有对应模组的设置文件',
-      hUnusedBody: '没有已安装的模组用到这些名字，所以它们很可能是已移除的模组留下的。它们不起作用，可以从 BepInEx/config 删除：',
-      pendTitle: n => n + ' 项改动将在下次启动时生效。',
-      pendShow: '展开', pendHide: '收起', undo: '撤销', quitGame: '退出游戏',
-      pendOn: '将开启', pendOff: '将关闭', pendUninstalled: '已卸载',
-      pendUpdate: tag => '已安装更新 ' + tag, pendRollback: version => '已退回到 ' + version,
-      pendSetting: label => '「' + label + '」已修改，重启后生效', pendSettingMaybe: label => '「' + label + '」已修改，可能需要重启才生效',
-      quitTitle: '现在退出游戏？', quitBody: '游戏会像关闭窗口时一样保存你的进度。重新启动游戏即可使用这些改动。', quitYes: '立即退出',
-      pageWorkshop: '创意工坊', pipWorkshop: '创意工坊', fromWorkshop: '来自创意工坊',
-      moveTop: '移到最前', moveBottom: '移到最后',
-      gmTitle: '游戏 Mod',
-      gmIntro: '由游戏加载的 Mod：你在创意工坊订阅的条目，以及游戏 Mods 文件夹里的文件夹。这和游戏的 Mod 界面是同一份列表，在这里的改动那边也会看到。',
-      gmFolder: '打开 Mods 文件夹', gmSteam: '在 Steam 中查看', gmAll: '全部', gmOn: '已启用', gmOff: '已禁用', gmProblems: '有问题',
-      gmOrderHint: '多个 Mod 改同一个数值或规则时，以排在前面的为准；换同一个角色外观时，以排在后面的为准。没有冲突就不用调，调整后重启游戏生效。',
-      gmNoneShown: '没有符合条件的 Mod。', gmEmpty: '还没有 Mod。把 Mod 放进游戏目录的 Mods 文件夹，或在创意工坊订阅。',
-      gmFreshName: id => '创意工坊条目 ' + id, gmFreshLine: '刚订阅，重启游戏后会显示名称并加载。',
-      gmErrorTitle: '读不到游戏的 Mod 列表。', gmReason: text => '原因：' + text,
-      gmSafeMode: '当前为安全模式，社区内容未加载。',
-      gmNotReady: '本次启动没有加载 Mod，重启游戏后生效。',
-      gmReadOnly: '现在无法保存 Mod 设置，开关已停用。',
-      gmRestartText: (n, f) => n && f ? '你改了 ' + n + ' 处设置，有 ' + f + ' 个刚订阅的 Mod，重启游戏后生效。' : n ? '你改了 ' + n + ' 处设置，重启游戏后生效。' : f ? '有 ' + f + ' 个刚订阅的 Mod，重启游戏后生效。' : 'Mod 的改动在重启游戏后生效。',
-      gmRestartBtn: '重启游戏', gmRestartAsk: '现在重启游戏？', gmRestartYes: '立即重启',
-      gmRestartBody: '游戏将退出，并通过 Steam 自动重新打开。你的进度会像关闭游戏窗口时一样保存。',
-      gmNoRestartBody: '游戏会像关闭窗口时一样保存你的进度并退出。请从 Steam 重新打开游戏，改动才会生效。',
-      gmBadges: { wait: '等待你确认', failed: '没有加载', blocked: '已屏蔽', overridden: '重复的副本', pending: '重启后生效', script: '含脚本' },
-      gmWorkshop: '创意工坊', gmLocal: '本地 Mod', gmUpdated: day => '更新于 ' + day, gmTurnOn: '开启', gmTurnOff: '关闭',
-      gmLines: {
-        confirmed: '已确认，重启游戏后运行', reEnabled: '已重新启用，重启游戏后生效',
-        slow: '脚本运行太慢，游戏已关掉这个 Mod', systemOff: '上次运行时被停用',
-        stopped: '游戏暂停了全部脚本 Mod', blocked: '已被游戏屏蔽，建议取消订阅', dep: name => '需要「' + name + '」才能使用',
-        cycle: '和其它 Mod 互相依赖，没有加载', damaged: '文件损坏，没有加载', newer: '需要更新版本的游戏',
-        limits: '超出单个 Mod 的大小限制，没有加载', enabledLimit: '启用的 Mod 太多，这个没有加载', idShortage: '编号不够分，没有加载',
-        publisherUnknown: '查不到发布者，联网启动后再确认', scriptNew: '含脚本，确认后才会加载',
-        scriptAgain: '脚本有变化，需要你再次确认', overridden: '重复的副本，没有使用', notLoaded: '没有加载',
-        runtime: '脚本这一局被停用了', simplified: '部分外观被简化了', local: '本地 Mod', noBlurb: '作者没有写简介'
-      },
-      gmHelps: {
-        confirmed: ['已确认', '重启游戏后脚本开始运行。'],
-        reEnabled: ['已重新启用', '重启游戏后生效。'],
-        slow: ['脚本运行太慢，游戏已关掉这个 Mod', '这个 Mod 的脚本上次运行太慢、拖累了游戏，游戏已把这个 Mod 关掉。重新启用后重启游戏生效；重新启用可能导致卡顿。'],
-        systemOff: ['上次运行时被停用', '这个 Mod 的脚本上次运行时被停用，原因见下。重新启用后重启游戏生效。'],
-        stopped: ['游戏暂停了全部脚本 Mod', '游戏暂停了全部脚本 Mod，这个 Mod 暂时不会加载。'],
-        blocked: ['这个 Mod 已被游戏屏蔽', '它已知会导致问题，不会加载。建议在创意工坊取消订阅。'],
-        depOff: [m => '需要「' + m.depName + '」才能使用', m => '这个 Mod 要和「' + m.depName + '」一起用，但「' + m.depName + '」现在没有加载。请先启用它或解决它的问题，然后重启游戏。'],
-        depMissing: [m => '需要「' + m.depName + '」才能使用', m => '这个 Mod 要和「' + m.depName + '」一起用。请先订阅它，然后重启游戏。'],
-        cycle: ['和其它 Mod 互相依赖，没有加载', '这个 Mod 和它依赖的 Mod 互相依赖，游戏无法决定先加载谁。请联系作者。'],
-        damagedLocal: ['文件损坏，没有加载', '请重新下载这个 Mod，替换 Mods 文件夹里的文件；仍不行请联系作者。'],
-        damagedWorkshop: ['文件损坏，没有加载', '请在创意工坊取消订阅后重新订阅；仍不行请联系作者。'],
-        newer: ['需要更新版本的游戏', '请把游戏更新到最新版本。如果已经是最新版本，说明这个 Mod 是给测试版做的，请等游戏更新，或联系作者。'],
-        limits: ['这个 Mod 太大了，没有加载', '它的文件大小或内容数量超出了游戏对单个 Mod 的限制。请联系作者。'],
-        enabledLimit: ['启用的 Mod 太多了', '同时启用的 Mod 超过了上限，排在后面的这个没有加载。关掉一些不用的 Mod，或把它往前排，然后重启游戏。'],
-        idShortage: ['编号不够分，没有加载', '游戏能分配给 Mod 内容的编号用完了，这个 Mod 没有加载。关掉一些不用的 Mod 后重启游戏。'],
-        consent: [m => m.line === 'publisherUnknown' ? '查不到发布者' : m.script && m.script.change === 'new' ? '启用前需要你确认' : '脚本有变化，需要你再次确认', m => m.line === 'publisherUnknown' ? '游戏查不到这个 Mod 的发布者。请联网启动游戏，然后再确认。' : '确认后重启游戏，脚本才会运行；不确认的话这个 Mod 不会加载。'],
-        overridden: ['重复的副本', '你同时装了这个 Mod 的两份，游戏正在使用另一份，这一份没有使用。想用这一份，请把另一份关掉或移走。'],
-        other: ['没有加载', '这个 Mod 没能加载。'],
-        runtime: ['脚本这一局被停用了', '这一局里这个 Mod 的脚本运行出了问题，游戏已停用它的脚本。重新启用后重启游戏生效；重新启用可能导致卡顿。']
-      },
-      gmChanges: {
-        new: '第一次启用', again: '确认记录已丢失，需要重新确认', scripts: '脚本自上次确认后有改动',
-        publisher: '发布者与上次确认时不同', source: '来源与上次确认时不同',
-        dependencies: '依赖的 Mod 换了来源', rules: '游戏规则收紧后，这个 Mod 没通过检查',
-        takeover: '本地副本接管了上次确认的创意工坊条目'
-      },
-      gmReEnable: '重新启用', gmConfirm: '确认启用', gmGoTo: name => '查看「' + name + '」', gmDepSteam: name => '在 Steam 中查看「' + name + '」',
-      gmConfirmTitle: '启用含脚本的 Mod',
-      gmConfirmBody: '这个 Mod 含第三方编写的脚本，只能调用游戏提供的接口。确认后重启游戏生效。',
-      gmConfirmRisk: '脚本 Mod 会运行作者写的程序。游戏限制了它能做的事，但建议只启用你信任的作者的脚本 Mod。',
-      gmScriptFiles: '脚本文件', gmScriptApi: '接口版本', gmPublisher: '发布者 (Steam)', gmWhyConfirm: '需要确认的原因',
-      wsTitle: '创意工坊里的 BepInEx 模组',
-      wsIntro: '含有 BepInEx 模组的创意工坊条目会被复制到 BepInEx/plugins，下次启动游戏时加载。想去掉的话，在创意工坊取消订阅即可。',
-      wsStatus: { waiting: '正在等游戏加载完它的 Mod。', off: '已在模组管理器的设置里关闭（Workshop 分组）。', safeMode: '游戏以安全模式启动，这次不检查创意工坊模组。', noSteam: 'Steam 没有运行，无法检查创意工坊。', looking: '正在检查你的创意工坊条目。', done: '' },
-      wsErrorTitle: '检查创意工坊时出错了。', wsRescan: '重新检查', wsInstallAgain: '重新安装',
-      wsNone: '你的创意工坊条目里没有 BepInEx 模组。',
-      wsStates: { installed: '已安装', held: '未更新', removed: '已移除', noPlugin: '不是插件', refused: '已拒绝', conflict: '重复', blocked: '已屏蔽', skipped: '已跳过' },
-      wsExplain: {
-        installed: '已复制到 BepInEx/plugins，游戏启动时加载。',
-        held: '创意工坊上有更新的版本，但没有复制过来，所以保留你现有的版本。',
-        removed: '它的文件已从 BepInEx/plugins 删除，在你重新安装之前不会放回去。',
-        noPlugin: '含有 DLL，但都不是 BepInEx 插件，所以没有复制。',
-        refused: '它的文件被拒绝了，所以没有复制。',
-        conflict: '你已经从别处装了这个模组，所以没有复制。',
-        blocked: '游戏屏蔽了这个创意工坊条目，所以没有复制。'
-      },
-      wsPowers: powers => '它的代码可以' + powers.join('、') + '。模组这样做可能有正当理由。如果不信任它的来源，请取消订阅。'
-    }
-  };
+  const CHINESE_NAME = '中文'; // text-rules: the language switch names each language in that language.
 
   const state = {
     view: null,
@@ -830,7 +104,15 @@
   // ===== Small helpers =====
 
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const word = key => WORDS[state.lang][key];
+  // The page's words come from Core/PageTexts.cs in English and Chinese, by name. A missing line shows its name.
+  const pageWords = () => (window.__modmanagerWords || {})[state.lang] || {};
+  const word = key => pageWords()[key];
+  const wordLine = (key, ...args) => window.ExiledText.tr(pageWords(), key, ...args);
+  const wordCount = (key, n, ...args) => window.ExiledText.countNamed(pageWords(), key, n, ...args);
+  // A line with HTML put into its slots: the line itself is escaped, the parts are already HTML.
+  const wordHtml = (line, ...parts) => esc(line).replace(/\{(\d+)\}/g, (slot, i) => (i < parts.length ? parts[i] : slot));
+  const listJoin = items => items.join(word('listComma'));
+  const sentences = (...parts) => parts.filter(Boolean).reduce((all, next) => (all ? wordLine('twoSentences', all, next) : next), '');
   const isChanged = s => s.current !== s.default;
   const isChangedThisSession = s => s.current !== s.atStart;
   const hasUpdate = m => m.update.kind === 'available';
@@ -1542,11 +824,11 @@
 <div class="stage"><div class="win">
   <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
   <div class="hd">
-    <div class="hd-tabs"><div class="hd-title hd-browse" data-page="browse"><span data-word="pageBrowse"></span></div><div class="hd-title on" data-page="mods">MODS</div><div class="hd-title hd-workshop" data-page="workshop"><span data-word="pageWorkshop"></span><i data-count="workshop"></i></div><div class="hd-title hd-profiles" data-page="profiles"><span data-word="pageProfiles"></span></div><div class="hd-title hd-health" data-page="health"><span data-word="pageHealth"></span><i data-count="health"></i></div><div class="hd-title hd-trash" data-page="trash"><span data-word="pageTrash"></span><i data-count="trash"></i></div></div>
+    <div class="hd-tabs"><div class="hd-title hd-browse" data-page="browse"><span data-word="pageBrowse"></span></div><div class="hd-title on" data-page="mods"><span data-word="pageMods"></span></div><div class="hd-title hd-workshop" data-page="workshop"><span data-word="pageWorkshop"></span><i data-count="workshop"></i></div><div class="hd-title hd-profiles" data-page="profiles"><span data-word="pageProfiles"></span></div><div class="hd-title hd-health" data-page="health"><span data-word="pageHealth"></span><i data-count="health"></i></div><div class="hd-title hd-trash" data-page="trash"><span data-word="pageTrash"></span><i data-count="trash"></i></div></div>
     <div class="hd-deco"><span>// MOD MANAGER</span><span><b data-count="loaded">0</b> <span data-word="loaded"></span></span><span><b data-count="settings">0</b> <span data-word="settings"></span></span></div>
     <div class="hd-sp"></div>
     <div class="hd-discord" data-act="discord"><span data-word="discord"></span></div>
-    <div class="seg"><span data-lang="en">EN</span><span data-lang="zh">中文</span></div>
+    <div class="seg"><span data-lang="en">EN</span><span data-lang="zh">${CHINESE_NAME}</span></div>
     <div class="hint-k"><span data-part="openKey"><span class="kbd" data-count="openKey"></span> <span data-word="toggle"></span></span><span class="kbd">ESC</span> <span data-word="close"></span></div>
     <div class="close-btn" data-act="close">&#x2715;</div>
   </div>
@@ -1749,6 +1031,8 @@
 
     root.querySelectorAll('[data-word]').forEach(el => { el.textContent = word(el.dataset.word); });
     $('.hd-discord').title = word('discordTip');
+    // With a translation pack the words for both languages are the pack's, so the EN/Chinese switch has nothing to do.
+    $('.seg').style.display = state.view && state.view.translated ? 'none' : '';
     fitHeader();
     root.querySelectorAll('[data-lang]').forEach(el => el.classList.toggle('on', el.dataset.lang === state.lang));
     root.querySelectorAll('[data-filter]').forEach(el => el.classList.toggle('on', el.dataset.filter === state.filter));
@@ -1825,9 +1109,9 @@
     const asking = mods().filter(m => hasUpdate(m) && m.install.kind === 'needsApproval').length;
     const refused = mods().filter(m => hasUpdate(m) && m.install.kind === 'refused').length;
     const broken = mods().filter(isHeld).length;
-    const held = (count, key) => count ? '<div class="upd-line bad held-line">' + esc(word(key)(count)) + '</div>' : '';
+    const held = (count, key) => count ? '<div class="upd-line bad held-line">' + esc(wordCount(key, count)) + '</div>' : '';
 
-    return (installable ? '<div class="key-btn all-btn" data-act="installAll">' + esc(word('installAll')(installable)) + '</div>' : '') +
+    return (installable ? '<div class="key-btn all-btn" data-act="installAll">' + esc(wordLine('installAll', installable)) + '</div>' : '') +
       held(asking, 'heldAsking') + held(refused, 'heldRefused') + held(broken, 'heldBroken');
   }
 
@@ -1851,7 +1135,7 @@
     const deletable = items.filter(t => !t.thisSession).length;
     const shownNote = note ? notice(note.warn ? 'warn' : 'ok', '', state.lang === 'zh' ? note.zh : note.en) : '';
     const confirm = state.confirmEmpty && deletable
-      ? '<div class="notice warn"><span class="ico">!</span><div><b>' + esc(word('emptyConfirm')(deletable)) + '</b><div class="acts"><div class="key-btn danger" data-act="emptyYes">' + esc(word('emptyYes')) + '</div><div class="key-btn" data-act="emptyNo">' + esc(word('cancel')) + '</div></div></div></div>'
+      ? '<div class="notice warn"><span class="ico">!</span><div><b>' + esc(wordCount('emptyConfirm', deletable)) + '</b><div class="acts"><div class="key-btn danger" data-act="emptyYes">' + esc(word('emptyYes')) + '</div><div class="key-btn" data-act="emptyNo">' + esc(word('cancel')) + '</div></div></div></div>'
       : '';
     const button = deletable && !state.confirmEmpty ? '<div class="tr-acts"><div class="key-btn danger" data-act="emptyTrash">' + esc(word('emptyTrash')) + '</div></div>' : '';
     const rows = items.length ? items.map(trashRow).join('') : '<div class="empty"><div class="big">' + esc(word('trashEmpty')) + '</div></div>';
@@ -1911,7 +1195,7 @@
 
   function browseCard(b) {
     const button = (act, text, cls) => '<div class="key-btn' + (cls ? ' ' + cls : '') + '" data-act="' + act + '">' + esc(text) + '</div>';
-    const facts = [b.author ? word('by') + ' ' + b.author : '', b.version ? 'v' + b.version : '', b.nexus ? word('bwEndorsed')(b.endorsements) : '', b.nexus ? word('bwDownloads')(b.downloads) : ''].filter(Boolean).join(' \u00b7 ');
+    const facts = [b.author ? wordLine('byAuthor', b.author) : '', b.version ? 'v' + b.version : '', b.nexus ? wordCount('bwEndorsed', b.endorsements) : '', b.nexus ? wordCount('bwDownloads', b.downloads) : ''].filter(Boolean).join(' \u00b7 ');
     const thumb = b.thumbnail ? '<div class="bw-th" style="background-image:url(&quot;' + esc(b.thumbnail) + '&quot;)"></div>' : '<div class="bw-th none"></div>';
     const nexus = b.nexus ? button('bwNexus', word('bwOpenNexus') + ' \u2197') : '';
     let status = '';
@@ -1932,13 +1216,13 @@
 
       switch (install.kind) {
         case 'installing': status = '<div class="upd-line">' + esc(word('bwInstalling')) + '</div>'; break;
-        case 'installed': status = '<div class="upd-line ok">' + esc(word('bwDone')(tagText(install.tag))) + '</div>'; break;
-        case 'failed': status = '<div class="upd-line bad">' + esc(word('bwFailed')(install.reason)) + '</div>'; break;
-        case 'refused': status = '<div class="upd-line bad">' + esc(word('bwRefused')(install.reason)) + '</div>'; break;
-        case 'needsApproval': status = '<div class="upd-line bad">' + esc(word('bwApproval')(tagText(install.tag), install.powers.map(power => word('powers')[power] || power))) + '</div>'; break;
+        case 'installed': status = '<div class="upd-line ok">' + esc(wordLine('bwDone', tagText(install.tag))) + '</div>'; break;
+        case 'failed': status = '<div class="upd-line bad">' + esc(wordLine('bwFailed', install.reason)) + '</div>'; break;
+        case 'refused': status = '<div class="upd-line bad">' + esc(wordLine('bwRefused', install.reason)) + '</div>'; break;
+        case 'needsApproval': status = '<div class="upd-line bad">' + esc(wordLine('bwApproval', tagText(install.tag), andList(install.powers.map(power => word('powers.' + power) || power)))) + '</div>'; break;
       }
 
-      if (b.needs.length) status += '<div class="upd-line bad">' + esc(word('bwNeeds')(b.needs.map(n => n.name))) + '</div>' + (b.needs.some(n => n.nexus) ? '<div class="bw-needs">' + b.needs.filter(n => n.nexus).map(n => '<div class="key-btn" data-act="bwNeedNexus" data-nexus="' + n.nexus + '">' + esc(n.name) + ' \u2197</div>').join('') + '</div>' : '');
+      if (b.needs.length) status += '<div class="upd-line bad">' + esc(wordLine('bwNeeds', andList(b.needs.map(n => n.name)))) + '</div>' + (b.needs.some(n => n.nexus) ? '<div class="bw-needs">' + b.needs.filter(n => n.nexus).map(n => '<div class="key-btn" data-act="bwNeedNexus" data-nexus="' + n.nexus + '">' + esc(n.name) + ' \u2197</div>').join('') + '</div>' : '');
 
       acts = install.kind === 'none' ? button('bwInstall', word('bwInstall'), 'go')
         : install.kind === 'failed' ? button('bwInstall', word('tryAgain'))
@@ -1983,10 +1267,10 @@
     const copied = state.pfCopied && state.pfCopied.name === pf.name && state.pfCopied.ok !== null ? state.pfCopied.ok : null;
     const copy = '<div class="key-btn' + (copied === true ? ' ok' : copied === false ? ' bad' : '') + '" data-act="pfCopy" data-pf="' + esc(pf.name) + '">' + esc(word(copied === null ? 'pfCopy' : copied ? 'copied' : 'copyFailed')) + '</div>';
     const confirm = state.pfDelete === pf.name
-      ? '<div class="notice warn"><span class="ico">!</span><div><b>' + esc(word('pfDeleteAsk')(pf.name)) + '</b><div class="acts">' + button('pfDeleteYes', word('pfDeleteYes'), 'danger') + button('pfDeleteNo', word('cancel')) + '</div></div></div>'
+      ? '<div class="notice warn"><span class="ico">!</span><div><b>' + esc(wordLine('pfDeleteAsk', pf.name)) + '</b><div class="acts">' + button('pfDeleteYes', word('pfDeleteYes'), 'danger') + button('pfDeleteNo', word('cancel')) + '</div></div></div>'
       : '';
 
-    return '<div class="tr-item pf-item" data-profile="' + esc(pf.name) + '"><div><div class="mname">' + esc(pf.name) + '</div><div class="msub">' + esc(word('pfFacts')(pf.mods, pf.on, pf.settings)) + '</div></div>' +
+    return '<div class="tr-item pf-item" data-profile="' + esc(pf.name) + '"><div><div class="mname">' + esc(pf.name) + '</div><div class="msub">' + esc(wordLine('pfFacts', wordCount('pfMods', pf.mods), wordCount('pfOnCount', pf.on), wordCount('pfSettings', pf.settings))) + '</div></div>' +
       '<div class="pf-acts">' + button('pfShow', word('pfShow')) + copy + button('pfDelete', word('pfDelete'), 'danger') + '</div></div>' + confirm;
   }
 
@@ -1994,27 +1278,27 @@
   function profileCheck(check) {
     if (!check) return '';
 
-    const value = v => v === '' ? word('pfBlank') : v;
+    const value = v => v === '' ? word('blankText') : v;
     const of = kind => check.steps.filter(step => step.kind === kind);
     const group = (title, items, row) => items.length ? '<div class="hl-item info pf-group"><div class="mname">' + esc(title) + ' &middot; ' + items.length + '</div><div class="hl-b">' + items.map(row).join('') + '</div></div>' : '';
     const line = text => '<div class="pf-line">' + esc(text) + '</div>';
     const installLine = step => {
       const install = step.install || { kind: 'none' };
-      const status = install.kind === 'installing' ? word('bwInstalling') : install.kind === 'installed' ? word('bwDone')(tagText(install.tag)) : install.kind === 'failed' ? word('bwFailed')(install.reason) : install.kind === 'refused' ? word('bwRefused')(install.reason) : install.kind === 'needsApproval' ? word('bwApproval')(tagText(install.tag), install.powers.map(power => word('powers')[power] || power)) : '';
+      const status = install.kind === 'installing' ? word('bwInstalling') : install.kind === 'installed' ? wordLine('bwDone', tagText(install.tag)) : install.kind === 'failed' ? wordLine('bwFailed', install.reason) : install.kind === 'refused' ? wordLine('bwRefused', install.reason) : install.kind === 'needsApproval' ? wordLine('bwApproval', tagText(install.tag), install.powers.map(power => word('powers.' + power) || power)) : '';
 
       return '<div class="pf-line">' + esc(step.name) + (status ? ' <span class="pf-st">' + esc(status) + '</span>' : '') + (install.kind === 'needsApproval' ? ' <span class="key-btn" data-act="pfApprove" data-guid="' + esc(step.guid) + '">' + esc(word('installAnyway')) + '</span>' : '') + '</div>';
     };
     const missingLine = step => '<div class="pf-line">' + esc(step.name) + (step.nexus ? ' <span class="key-btn" data-act="bwNeedNexus" data-nexus="' + step.nexus + '">' + esc(word('bwOpenNexus')) + '</span>' : '') + '</div>';
-    const setLine = step => '<div class="pf-line">' + esc(step.name + ': ' + step.label) + ' <span class="pf-val">' + esc(value(step.from)) + '</span> &rarr; <span class="pf-val to">' + esc(value(step.to)) + '</span></div>';
+    const setLine = step => '<div class="pf-line">' + esc(wordLine('labeled', step.name, step.label)) + ' <span class="pf-val">' + esc(value(step.from)) + '</span> &rarr; <span class="pf-val to">' + esc(value(step.to)) + '</span></div>';
     const acts = '<div class="tr-acts">' + (check.steps.some(step => step.kind === 'on' || step.kind === 'off' || step.kind === 'set' || step.kind === 'install' && (step.install.kind === 'none' || step.install.kind === 'failed')) ? '<div class="key-btn go" data-act="pfUse">' + esc(word('pfUse')) + '</div>' : '') +
       (check.pasted ? '<div class="key-btn" data-act="pfKeep">' + esc(word('pfKeep')) + '</div>' : '') + '<div class="key-btn" data-act="pfClose">' + esc(word('pfClose')) + '</div></div>';
     const body = check.steps.length
       ? group(word('pfOn'), of('on'), step => line(step.name)) + group(word('pfOff'), of('off'), step => line(step.name)) + group(word('pfInstall'), of('install'), installLine) +
-        group(word('pfMissing'), of('missing'), missingLine) + group(word('pfSet'), of('set'), setLine) + group(word('pfWait'), of('wait'), step => line(word('pfWaitRow')(step.name, step.count))) +
-        group(word('pfVersion'), of('version'), step => line(word('pfVersionRow')(step.name, step.installed, step.wanted))) + group(word('pfStays'), of('stays'), step => line(step.name))
+        group(word('pfMissing'), of('missing'), missingLine) + group(word('pfSet'), of('set'), setLine) + group(word('pfWait'), of('wait'), step => line(wordCount('pfWaitRow', step.count, step.name))) +
+        group(word('pfVersion'), of('version'), step => line(wordLine('pfVersionRow', step.name, step.installed, step.wanted))) + group(word('pfStays'), of('stays'), step => line(step.name))
       : '<div class="cf-intro">' + esc(word('pfNothing')) + '</div>';
 
-    return '<div class="pf-check"><div class="sec-t pf-sub">' + esc(word('pfChanges')(check.name)) + '</div>' + (check.withSettings ? '' : '<div class="cf-intro">' + esc(word('pfListOnly')) + '</div>') + body + acts + '</div>';
+    return '<div class="pf-check"><div class="sec-t pf-sub">' + esc(wordLine('pfChanges', check.name)) + '</div>' + (check.withSettings ? '' : '<div class="cf-intro">' + esc(word('pfListOnly')) + '</div>') + body + acts + '</div>';
   }
 
   function health() {
@@ -2056,7 +1340,7 @@
   function namesOf(guids) {
     const names = new Map(mods().map(m => [m.guid, nameOf(m)]));
 
-    return guids.map(guid => names.get(guid) || guid).join(', ');
+    return listJoin(guids.map(guid => names.get(guid) || guid));
   }
 
   // How many game methods the last finished check found changes in that nothing accounts for.
@@ -2088,7 +1372,7 @@
     tally.info += codeCount;
     tally.warn += crashed;
 
-    const summary = '<div class="hl-sum">' + ['err', 'warn', 'info'].filter(level => tally[level]).map(level => '<span class="hl-pip ' + level + '">' + esc(word('healthSum')[level](tally[level])) + '</span>').join('') + '</div>';
+    const summary = '<div class="hl-sum">' + ['err', 'warn', 'info'].filter(level => tally[level]).map(level => '<span class="hl-pip ' + level + '">' + esc(wordCount('healthSum.' + level, tally[level])) + '</span>').join('') + '</div>';
     const install = '<div class="hl-sec"><div class="sec-t">' + esc(word('healthTitle')) + ' &middot; ' + found.length + '</div><div class="cf-intro">' + esc(word('healthIntro')) + '</div>' +
       (found.length ? found.map(healthItem).join('') : '<div class="hl-clear">' + esc(word('healthNone')) + '</div>') + '</div>';
     const logged = others.length ? '<div class="hl-sec"><div class="sec-t">' + esc(word('otherErrors')) + ' &middot; ' + others.length + '</div><div class="cf-intro">' + esc(word('otherErrorsIntro')) + '</div>' + others.map(errorBlock).join('') + '</div>' : '';
@@ -2106,8 +1390,8 @@
 
     if (check.state === 'checking') body = note(word('dataChecking'));
     else if (check.state === 'noCopy') body = note(word(check.reason === 'loadedFirst' ? 'dataLoadedFirst' : 'dataUnreadable'));
-    else if (check.state === 'done' && changed.length) body = changed.map(dataItem).join('') + (check.reported ? note(word('dataReported')(check.reported)) : '');
-    else if (check.state === 'done') body = '<div class="hl-clear">' + esc(check.reported ? word('dataAllReported')(check.tables, check.rows, check.reported) : word('dataSame')(check.tables, check.rows)) + '</div>';
+    else if (check.state === 'done' && changed.length) body = changed.map(dataItem).join('') + (check.reported ? note(wordCount('dataReported', check.reported)) : '');
+    else if (check.state === 'done') body = '<div class="hl-clear">' + esc(check.reported ? wordCount('dataAllReported', check.reported, window.ExiledText.number(check.tables), window.ExiledText.number(check.rows)) : wordLine('dataSame', check.tables, check.rows)) + '</div>';
     else body = note(word('dataWaiting'));
 
     return '<div class="hl-sec" data-health-section="data"><div class="sec-t">' + esc(word('dataTitle')) + (changed.length ? ' &middot; ' + changed.length : '') + '</div><div class="cf-intro">' + esc(word('dataIntro')) + '</div>' + body + '</div>';
@@ -2123,8 +1407,8 @@
     let body;
 
     if (check.state === 'noScan') body = note(word(reasons[check.reason] || 'codeUnreadable'));
-    else if (check.state === 'done' && count) body = note(codeChangers(check.changers)) + check.unreported.map(codeItem).join('') + (count > check.unreported.length ? note(word('dataMore')(count - check.unreported.length)) : '') + (check.reported ? note(word('codeReported')(check.reported)) : '');
-    else if (check.state === 'done') body = '<div class="hl-clear">' + esc(check.reported ? word('codeAllReported')(check.megabytes, check.reported) : word('codeSame')(check.megabytes)) + '</div>';
+    else if (check.state === 'done' && count) body = note(codeChangers(check.changers)) + check.unreported.map(codeItem).join('') + (count > check.unreported.length ? note(wordLine('andMore', count - check.unreported.length)) : '') + (check.reported ? note(wordCount('codeReported', check.reported)) : '');
+    else if (check.state === 'done') body = '<div class="hl-clear">' + esc(check.reported ? wordCount('codeAllReported', check.reported, check.megabytes) : wordLine('codeSame', check.megabytes)) + '</div>';
     else body = note(word('codeChecking'));
 
     return '<div class="hl-sec" data-health-section="code"><div class="sec-t">' + esc(word('codeTitle')) + (count ? ' &middot; ' + count : '') + '</div><div class="cf-intro">' + esc(word('codeIntro')) + '</div>' + body + '</div>';
@@ -2133,12 +1417,21 @@
   function codeChangers(guids) {
     const names = new Map(mods().map(m => [m.guid, nameOf(m)]));
 
-    return guids.length ? word('codeChangers')(guids.map(guid => names.get(guid) || guid).join(', ')) : word('codeNoChanger');
+    return guids.length ? wordLine('codeChangers', listJoin(guids.map(guid => names.get(guid) || guid))) : word('codeNoChanger');
   }
 
   function codeItem(code) {
-    return '<div class="hl-item info" data-code-method="' + esc(code.function) + '"><div class="mname">' + esc(code.method || word('codeUnnamed')(code.function)) + '</div>' +
-      '<div class="hl-b">' + esc(word('codeChange')(code.bytes, code.offset, code.runs)) + '</div></div>';
+    return '<div class="hl-item info" data-code-method="' + esc(code.function) + '"><div class="mname">' + esc(code.method || 'GameAssembly.dll+' + code.function) + '</div>' +
+      '<div class="hl-b">' + esc(codeChangeText(code)) + '</div></div>';
+  }
+
+  // How many bytes of a method changed, in how many places, and how far into it.
+  function codeChangeText(code) {
+    const places = code.runs > 1;
+
+    if (code.offset === 0) return wordCount(places ? 'codeChangeStartPlaces' : 'codeChangeStart', code.bytes, code.runs);
+
+    return wordCount(places ? 'codeChangeIntoPlaces' : 'codeChangeInto', code.bytes, wordCount('codeOffset', code.offset), code.runs);
   }
 
   // How the last session ended, when it didn't close normally, with the mods behind its newest errors.
@@ -2148,7 +1441,7 @@
     if (!crash) return '';
 
     return '<div class="hl-sec" data-health-section="crash"><div class="sec-t">' + esc(word('crashTitle')) + '</div><div class="hl-item warn"><div class="mname">' + esc(word('crashBody')) + '</div>' +
-      '<div class="hl-b">' + esc(crash.length ? word('crashMods')(namesOf(crash)) : word('crashNoMods')) + '</div></div></div>';
+      '<div class="hl-b">' + esc(crash.length ? wordLine('crashMods', namesOf(crash)) : word('crashNoMods')) + '</div></div></div>';
   }
 
   // SAFE START and FIND THE PROBLEM MOD, or why neither can start now, or where the one set up is.
@@ -2158,7 +1451,7 @@
     const tool = (act, tip) => '<div class="hl-tool"><div class="key-btn" data-act="' + act + '">' + esc(word(act)) + '</div><span>' + esc(word(tip)) + '</span></div>';
     let body;
 
-    if (plan.kind === 'safeSet' || plan.kind === 'round') body = note(word('toolsBusy')(plan.kind === 'safeSet'));
+    if (plan.kind === 'safeSet' || plan.kind === 'round') body = note(word(plan.kind === 'safeSet' ? 'toolsBusySafe' : 'toolsBusyFind'));
     else if (plan.refusal) body = note(word(plan.refusal === 'files' ? 'refuseFiles' : 'refuseNothing'));
     else body = tool('safeStart', 'safeTip') + tool('findProblem', 'findTip');
 
@@ -2172,21 +1465,21 @@
 
   function dataItem(table) {
     const names = new Map(mods().map(m => [m.guid, nameOf(m)]));
-    const counts = ['changed', 'added', 'removed'].filter(kind => table[kind]).map(kind => word('dataCounts')[kind](table[kind])).join(', ');
-    const writers = table.writers.length ? word('dataWriters')(table.writers.map(guid => names.get(guid) || guid).join(', ')) : word('dataNoWriter');
+    const counts = ['changed', 'added', 'removed'].filter(kind => table[kind]).map(kind => wordCount('dataCounts.' + kind, table[kind]));
+    const writers = table.writers.length ? wordLine('dataWriters', listJoin(table.writers.map(guid => names.get(guid) || guid))) : word('dataNoWriter');
     const total = table.added + table.removed + table.changed;
-    const more = total > table.shown.length ? '<div>' + esc(word('dataMore')(total - table.shown.length)) + '</div>' : '';
+    const more = total > table.shown.length ? '<div>' + esc(wordLine('andMore', total - table.shown.length)) + '</div>' : '';
 
-    return '<div class="hl-item ' + dataLevel(table) + '" data-data-table="' + esc(table.table) + '"><div class="mname">' + esc(table.table + ': ' + counts) + '</div>' +
+    return '<div class="hl-item ' + dataLevel(table) + '" data-data-table="' + esc(table.table) + '"><div class="mname">' + esc(wordLine('labeled', table.table, listJoin(counts))) + '</div>' +
       '<div class="hl-b">' + esc(writers) + '</div><div class="hl-files">' + table.shown.map(change => '<div>' + esc(dataLine(change)) + '</div>').join('') + more + '</div></div>';
   }
 
   function dataLine(change) {
-    if (change.kind === 'added') return word('dataRowAdded')(change.row);
+    if (change.kind === 'added') return wordLine('dataRowAdded', change.row);
 
-    if (change.kind === 'removed') return word('dataRowRemoved')(change.row);
+    if (change.kind === 'removed') return wordLine('dataRowRemoved', change.row);
 
-    return change.was === null || change.now === null ? word('dataTextChanged')(change.row, change.field) : word('dataWasNow')(change.row, change.field, change.was, change.now);
+    return change.was === null || change.now === null ? wordLine('dataTextChanged', change.row, change.field) : wordLine('dataWasNow', change.row, change.field, change.was, change.now);
   }
 
   function healthItem(f) {
@@ -2195,9 +1488,9 @@
       (body ? '<div class="hl-b">' + esc(body) + '</div>' : '') + (more || '') + '</div>';
 
     switch (f.kind) {
-      case 'bepinex': return item(word('hBepInEx')(f.found), word('hBepInExBody')(f.tested));
-      case 'toolkit': return item(word('hToolkit')(f.mod), word('hToolkitBody')(f.range, f.installed));
-      case 'sameGuid': return item(word('hSameGuid')(f.guid), word('hSameGuidBody'), files(f.files));
+      case 'bepinex': return item(wordLine('hBepInEx', f.found), wordLine('hBepInExBody', f.tested));
+      case 'toolkit': return item(wordLine('hToolkit', f.mod), wordLine('hToolkitBody', f.range, f.installed));
+      case 'sameGuid': return item(wordLine('hSameGuid', f.guid), word('hSameGuidBody'), files(f.files));
       case 'sameDll': return item(word('hSameDll'), word('hSameDllBody'), files(f.files));
       case 'nested': return item(word('hNested'), word('hNestedBody'), files([f.folder]));
       case 'unusedCfg': return item(word('hUnused'), word('hUnusedBody'), files(f.files));
@@ -2223,11 +1516,11 @@
     else if (prep) prepLine = '<div>' + esc(word('prepOff')) + '</div><div class="acts"><div class="key-btn" data-act="prepOn">' + esc(word('prepTurnOn')) + '</div></div>';
     else if (m.uninstallPrep) prepLine = '<div>' + esc(word('prepNotRunning')) + '</div>';
 
-    const stops = m.switch.stops.length ? '<div>' + esc(word('alsoStops')(m.switch.stops.join(', '))) + '</div>' : '';
+    const stops = m.switch.stops.length ? '<div>' + esc(wordLine('alsoStops', listJoin(m.switch.stops))) + '</div>' : '';
     const hasSettingsFile = !m.loaded || m.settings.length > 0;
     const settingsBox = hasSettingsFile ? '<label class="un-cfg"><input type="checkbox" data-uncfg="1"' + (state.removeSettings ? ' checked' : '') + '><span>' + esc(word('removeSettings')) + '</span></label>' : '';
 
-    return '<div class="notice warn"><span class="ico">!</span><div><b>' + esc(word('uninstallTitle')(nameOf(m))) + '</b> ' + esc(word('uninstallBody')) + prepLine + stops + settingsBox +
+    return '<div class="notice warn"><span class="ico">!</span><div><b>' + esc(wordLine('uninstallTitle', nameOf(m))) + '</b> ' + esc(word('uninstallBody')) + prepLine + stops + settingsBox +
       '<div class="acts"><div class="key-btn danger" data-act="uninstallYes">' + esc(word('uninstall')) + '</div><div class="key-btn" data-act="uninstallNo">' + esc(word('cancel')) + '</div></div></div></div>';
   }
 
@@ -2260,7 +1553,7 @@
 
   function modRow(m, delay) {
     const changed = m.settings.filter(isChanged).length;
-    const sub = m.loaded ? esc(m.version) + ' &middot; ' + esc(m.settings.length ? word('settingCount')(m.settings.length) : word('noSettings')) : esc(word(m.state === 'off' ? 'offSub' : 'notLoadedSub'));
+    const sub = m.loaded ? esc(m.version) + ' &middot; ' + esc(m.settings.length ? wordCount('settingCount', m.settings.length) : word('noSettings')) : esc(word(m.state === 'off' ? 'offSub' : 'notLoadedSub'));
     const isSelected = m.guid === state.selected && !state.query;
     const pips = (changed ? '<span class="pip chg">' + changed + '</span>' : '') +
       (m.state === 'off' && m.switch.kind !== 'uninstalled' ? '<span class="pip offp">' + esc(word('statusOff')) + '</span>' : '') +
@@ -2392,7 +1685,7 @@
       case 'uninstalled':
         return box(word('statusUninstalled'), word('uninstalledNext'), true, '<div class="key-btn" data-act="restore" data-trash="' + esc(sw.trash) + '">' + esc(word('restore')) + '</div>', '');
       case 'locked':
-        return box(word('statusRequired'), word(sw.self ? 'lockedSelf' : 'lockedNeeded'), false, toggle(true, true), sw.neededBy.length ? word('neededBy')(sw.neededBy.join(', ')) : '');
+        return box(word('statusRequired'), word(sw.self ? 'lockedSelf' : 'lockedNeeded'), false, toggle(true, true), sw.neededBy.length ? wordLine('neededBy', listJoin(sw.neededBy)) : '');
       default:
         return box(stateWord(m), word('cannotMove'), !m.loaded, '', '');
     }
@@ -2400,8 +1693,8 @@
 
   function meta(m) {
     const file = m.file ? '<span class="id"><b>' + esc(m.file) + '</b></span>' : '';
-    const author = m.author ? '<span class="id">' + esc(word('by')) + ' <b>' + esc(m.author) + '</b></span>' : '';
-    const category = m.category && word('categories')[m.category] ? '<span class="id"><b>' + esc(word('categories')[m.category]) + '</b></span>' : '';
+    const author = m.author ? '<span class="id">' + wordHtml(word('byAuthor'), '<b>' + esc(m.author) + '</b>') + '</span>' : '';
+    const category = m.category && word('categories.' + m.category) ? '<span class="id"><b>' + esc(word('categories.' + m.category)) + '</b></span>' : '';
     const library = m.library ? '<span class="id"><b>' + esc(word('library')) + '</b></span>' : '';
     const workshopTag = m.workshop ? '<span class="id"><b>' + esc(word('fromWorkshop')) + '</b></span>' : '';
 
@@ -2419,7 +1712,7 @@
       case 'current': return status('upd-ok', word('updCurrent'), update.tag);
       case 'noReleases': return status('', word('updNoReleases'), '');
       case 'failed': return status('upd-bad', word('updFailed'), update.reason);
-      case 'unreadable': return status('', word('updUnreadable')(update.tag), '');
+      case 'unreadable': return status('', wordLine('updUnreadable', update.tag), '');
       default: return '';
     }
   }
@@ -2428,10 +1721,10 @@
   function updateNotice(m) {
     if (!hasUpdate(m)) return '';
 
-    const line = isHeld(m) ? '<div class="upd-line bad">' + esc(word('heldUpdate')(tagText(m.update.tag))) + ' ' + esc(textOf(m.known.updateHeld)) + '</div>' : installLine(m.install);
+    const line = isHeld(m) ? '<div class="upd-line bad">' + esc(sentences(wordLine('heldUpdate', tagText(m.update.tag)), textOf(m.known.updateHeld))) + '</div>' : installLine(m.install);
     const button = m.rollback.kind === 'done' || isHeld(m) ? '' : installButton(m.install);
 
-    return '<div class="notice upd"><span class="ico">&#x2191;</span><div class="upd-main"><b>' + esc(word('updateTitle')(tagText(m.update.tag))) + '</b> ' + esc(word('updateBody')(m.version)) +
+    return '<div class="notice upd"><span class="ico">&#x2191;</span><div class="upd-main"><b>' + esc(wordLine('updateTitle', tagText(m.update.tag))) + '</b> ' + esc(wordLine('updateBody', m.version)) +
       releaseNotes(m.update.notes) + line + '<div class="upd-act">' + button + '<div class="key-btn" data-act="update">' + esc(word('getUpdate')) + ' &#x2197;</div></div></div></div>';
   }
 
@@ -2445,9 +1738,9 @@
 
     const shown = 8;
     const names = m.fit.missing.slice(0, shown).map(esc).join('<br>') +
-      (m.fit.missingCount > shown ? '<br>' + esc(word('moreMethods')(m.fit.missingCount - shown)) : '');
+      (m.fit.missingCount > shown ? '<br>' + esc(wordLine('andMore', m.fit.missingCount - shown)) : '');
 
-    return '<div class="notice warn"><span class="ico">!</span><div><b>' + esc(word('fitTitle')) + '</b> ' + esc(word('fitBody')(m.fit.missingCount, m.fit.checked)) + '<div class="fit-names">' + names + '</div></div></div>';
+    return '<div class="notice warn"><span class="ico">!</span><div><b>' + esc(word('fitTitle')) + '</b> ' + esc(wordCount('fitBody', m.fit.missingCount, m.fit.checked)) + '<div class="fit-names">' + names + '</div></div></div>';
   }
 
   // The installed version is on the wiki's list of broken builds.
@@ -2461,22 +1754,22 @@
   function nexusNotice(m) {
     if (!hasNexusUpdate(m)) return '';
 
-    return '<div class="notice upd"><span class="ico">&#x2191;</span><div class="upd-main"><b>' + esc(word('nexusTitle')(m.known.nexus.version)) + '</b> ' + esc(word('nexusBody')(m.version)) +
+    return '<div class="notice upd"><span class="ico">&#x2191;</span><div class="upd-main"><b>' + esc(wordLine('nexusTitle', m.known.nexus.version)) + '</b> ' + esc(wordLine('nexusBody', m.version)) +
       '<div class="upd-act"><div class="key-btn" data-act="nexus">' + esc(word('linkNexus')) + ' &#x2197;</div></div></div></div>';
   }
 
-  // "a, b and c": the English list of what an update newly does.
+  // "a, b and c" in English, "a、b和c" in Chinese.
   function andList(items) {
-    return items.length < 2 ? items.join('') : items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
+    return items.length < 2 ? items.join('') : wordLine('listAnd', listJoin(items.slice(0, -1)), items[items.length - 1]);
   }
 
   function installLine(install) {
     switch (install.kind) {
       case 'installing': return '<div class="upd-line">' + esc(word('installing')) + '</div>';
-      case 'installed': return '<div class="upd-line ok">' + esc(word('installed')(tagText(install.tag))) + '</div>';
-      case 'failed': return '<div class="upd-line bad">' + esc(word('installFailed')(install.reason)) + '</div>';
-      case 'refused': return '<div class="upd-line bad">' + esc(word('installRefused')(install.reason)) + '</div>';
-      case 'needsApproval': return '<div class="upd-line bad">' + esc(word('needsApproval')(tagText(install.tag), install.powers.map(power => word('powers')[power] || power))) + '</div>';
+      case 'installed': return '<div class="upd-line ok">' + esc(wordLine('installed', tagText(install.tag))) + '</div>';
+      case 'failed': return '<div class="upd-line bad">' + esc(wordLine('installFailed', install.reason)) + '</div>';
+      case 'refused': return '<div class="upd-line bad">' + esc(wordLine('installRefused', install.reason)) + '</div>';
+      case 'needsApproval': return '<div class="upd-line bad">' + esc(wordLine('needsApproval', tagText(install.tag), andList(install.powers.map(power => word('powers.' + power) || power)))) + '</div>';
       default: return '';
     }
   }
@@ -2495,9 +1788,9 @@
     const button = text => '<div class="acts"><div class="key-btn" data-act="rollback">' + esc(text) + '</div></div>';
 
     switch (m.rollback.kind) {
-      case 'available': return '<div class="notice"><span class="ico">&#x21BA;</span><div><b>' + esc(word('rollbackTitle')) + '</b> ' + esc(word('rollbackBody')(m.rollback.version)) + button(word('rollbackButton')(m.rollback.version)) + '</div></div>';
-      case 'done': return '<div class="notice ok"><span class="ico">&#x21BA;</span><div>' + esc(word('rolledBack')(m.rollback.version)) + '</div></div>';
-      case 'failed': return '<div class="notice warn"><span class="ico">!</span><div>' + esc(word('rollbackFailed')(m.rollback.reason)) + button(word('tryAgain')) + '</div></div>';
+      case 'available': return '<div class="notice"><span class="ico">&#x21BA;</span><div><b>' + esc(word('rollbackTitle')) + '</b> ' + esc(wordLine('rollbackBody', m.rollback.version)) + button(wordLine('rollbackButton', m.rollback.version)) + '</div></div>';
+      case 'done': return '<div class="notice ok"><span class="ico">&#x21BA;</span><div>' + esc(wordLine('rolledBack', m.rollback.version)) + '</div></div>';
+      case 'failed': return '<div class="notice warn"><span class="ico">!</span><div>' + esc(wordLine('rollbackFailed', m.rollback.reason)) + button(word('tryAgain')) + '</div></div>';
       default: return '';
     }
   }
@@ -2508,9 +1801,9 @@
 
     const known = m.builtFor.concat(m.listedFor).filter((v, i, all) => all.indexOf(v) === i).join(' / ');
 
-    if (hasLoggedErrors(m)) return '<div class="notice warn"><span class="ico">!</span><div><b>' + esc(word('untestedErrorsTitle')) + '</b> ' + esc(word('untestedErrorsBody')(known, state.view.game)) + '</div></div>';
+    if (hasLoggedErrors(m)) return '<div class="notice warn"><span class="ico">!</span><div><b>' + esc(word('untestedErrorsTitle')) + '</b> ' + esc(wordLine(state.view.game ? 'untestedErrorsBodyGame' : 'untestedErrorsBody', known, state.view.game)) + '</div></div>';
 
-    return '<div class="notice"><span class="ico">?</span><div><b>' + esc(word('untestedTitle')) + '</b> ' + esc(word('untestedBody')(known, state.view.game)) + '</div></div>';
+    return '<div class="notice"><span class="ico">?</span><div><b>' + esc(word('untestedTitle')) + '</b> ' + esc(wordLine(state.view.game ? 'untestedBodyGame' : 'untestedBody', known, state.view.game)) + '</div></div>';
   }
 
   // What the mod declares it needs, works with, or clashes with, and the mods that need or use it in turn, each with whether it will be there at the next start.
@@ -2540,27 +1833,27 @@
   // The other mod's name, the version range it must be in (with the installed version when outside it), and its state.
   function relationChip(r, isBad, title) {
     const other = modByGuid(r.guid);
-    const range = !r.range ? '' : '<u>' + esc(r.status === 'wrongVersion' && other ? word('hasVersion')(other.version, r.range) : r.range) + '</u>';
+    const range = !r.range ? '' : '<u>' + esc(r.status === 'wrongVersion' && other ? wordLine('hasVersion', other.version, r.range) : r.range) + '</u>';
 
-    return '<span class="rel' + (isBad ? ' bad' : '') + '"' + (title ? ' title="' + esc(title) + '"' : '') + (r.status === 'missing' ? '' : ' data-mod="' + esc(r.guid) + '"') + '>' + esc(relationName(r)) + range + '<i>' + esc(word('relStatus')[r.status]) + '</i></span>';
+    return '<span class="rel' + (isBad ? ' bad' : '') + '"' + (title ? ' title="' + esc(title) + '"' : '') + (r.status === 'missing' ? '' : ' data-mod="' + esc(r.guid) + '"') + '>' + esc(relationName(r)) + range + '<i>' + esc(word('relStatus.' + r.status)) + '</i></span>';
   }
 
   // The Conflicts tab: other mods whose Harmony patches change the same game methods, grouped by how likely they are to clash.
   function conflictsBody(m) {
     const risks = ['likely', 'may', 'harmless'];
     const shown = 8;
-    const effects = list => list.map(e => word('effect')[e]).join(', ');
+    const effects = list => listJoin(list.map(e => word('effect.' + e)));
     const lastWordName = x => x.lastWord === m.guid ? word('thisModInLine') : otherName({ guid: x.lastWord });
-    const reasonText = x => x.reason === 'bothResult' ? word('reason').bothResult(lastWordName(x)) : word('reason')[x.reason];
+    const reasonText = x => x.reason === 'bothResult' ? wordLine('reason.bothResult', lastWordName(x)) : word('reason.' + x.reason);
     const reasonLine = x => x.reason ? '<span class="cf-r">' + esc(reasonText(x)) + '</span>' : '';
     const methodRow = (o, x) => '<div class="cf-m"><span class="rd ' + x.risk + '"></span><span class="cf-name">' + esc(x.name) + '</span><span class="cf-eff"><b>' + esc(word('thisMod')) + '</b> ' + esc(effects(x.mine)) + ' &middot; <b>' + esc(otherName(o)) + '</b> ' + esc(effects(x.theirs)) + '</span>' + reasonLine(x) + '</div>';
-    const modBlock = o => '<div class="cf-mod ' + o.risk + '"><div class="cf-head"><span class="rel" data-mod="' + esc(o.guid) + '">' + esc(otherName(o)) + '</span><span class="cf-count">' + esc(word('sharedCount')(o.methods.length)) + '</span></div>' +
+    const modBlock = o => '<div class="cf-mod ' + o.risk + '"><div class="cf-head"><span class="rel" data-mod="' + esc(o.guid) + '">' + esc(otherName(o)) + '</span><span class="cf-count">' + esc(wordCount('sharedCount', o.methods.length)) + '</span></div>' +
       o.methods.slice(0, shown).map(x => methodRow(o, x)).join('') +
-      (o.methods.length > shown ? '<div class="cf-more">' + esc(word('moreMethods')(o.methods.length - shown)) + '</div>' : '') + '</div>';
+      (o.methods.length > shown ? '<div class="cf-more">' + esc(wordLine('andMore', o.methods.length - shown)) + '</div>' : '') + '</div>';
     const pill = risk => {
       const count = m.patchOverlaps.filter(o => o.risk === risk).length;
 
-      return count ? '<span class="cf-pill"><span class="rd ' + risk + '"></span>' + count + ' ' + esc(word('risk')[risk]) + '</span>' : '';
+      return count ? '<span class="cf-pill"><span class="rd ' + risk + '"></span>' + esc(wordLine('riskPill.' + risk, count)) + '</span>' : '';
     };
     const knownBlock = c => '<div class="cf-mod likely"><div class="cf-head"><span class="rel" data-mod="' + esc(c.guid) + '">' + esc(otherName(c)) + '</span></div><div class="cf-why">' + esc(textOf(c)) + '</div></div>';
     const known = m.known.conflicts.length ? '<div class="sec"><div class="sec-t">' + esc(word('knownConflicts')) + '</div><div class="cf-why">' + esc(word('knownConflictsWhy')) + '</div>' + m.known.conflicts.map(knownBlock).join('') + '</div>' : '';
@@ -2572,7 +1865,7 @@
     for (const risk of risks) {
       const members = m.patchOverlaps.filter(o => o.risk === risk);
 
-      if (members.length) html += '<div class="sec"><div class="sec-t">' + esc(word('risk')[risk]) + '</div><div class="cf-why">' + esc(word('riskWhy')[risk]) + '</div>' + members.map(modBlock).join('') + '</div>';
+      if (members.length) html += '<div class="sec"><div class="sec-t">' + esc(word('risk.' + risk)) + '</div><div class="cf-why">' + esc(word('riskWhy.' + risk)) + '</div>' + members.map(modBlock).join('') + '</div>';
     }
 
     return html + '</div>';
@@ -2586,19 +1879,19 @@
     const shown = 8;
     const who = guid => guid === m.guid ? word('thisModInLine') : otherName({ guid });
     const said = (o, c) => {
-      if (c.kind === 'sameValue') return c.lastWord ? word('claim').sameValue(c.mine, who(o.guid), c.theirs, who(c.lastWord)) : word('claim').sameValueSame(c.mine);
+      if (c.kind === 'sameValue') return c.lastWord ? wordLine('claim.sameValue', c.mine, who(o.guid), c.theirs, who(c.lastWord)) : wordLine('claim.sameValueSame', c.mine);
 
-      if (c.kind === 'writtenOver') return word('claim').writtenOver(c.mine, c.theirs);
+      if (c.kind === 'writtenOver') return wordLine('claim.writtenOver', c.mine, c.theirs);
 
-      if (c.kind === 'setAfterAdded' || c.kind === 'addedAfterSet') return word('claim')[c.kind + (c.lastWord === m.guid ? 'Mine' : 'Theirs')](who(o.guid));
+      if (c.kind === 'setAfterAdded' || c.kind === 'addedAfterSet') return wordLine('claim.' + c.kind + (c.lastWord === m.guid ? 'Mine' : 'Theirs'), who(o.guid));
 
-      return word('claim')[c.kind];
+      return word('claim.' + c.kind);
     };
-    const row = (o, c) => '<div class="cf-m"><span class="rd ' + c.risk + '"></span><span class="cf-name">' + esc(c.where) + '</span><span class="cf-eff">' + esc(word('claimWhat')[c.kind]) + '</span><span class="cf-r">' + esc(said(o, c)) + '</span></div>';
+    const row = (o, c) => '<div class="cf-m"><span class="rd ' + c.risk + '"></span><span class="cf-name">' + esc(c.where) + '</span><span class="cf-eff">' + esc(word('claimWhat.' + c.kind)) + '</span><span class="cf-r">' + esc(said(o, c)) + '</span></div>';
     const head = o => o.guid ? '<span class="rel" data-mod="' + esc(o.guid) + '">' + esc(otherName(o)) + '</span>' : '<span class="rel">' + esc(word('unreportedMod')) + '</span>';
-    const block = o => '<div class="cf-mod ' + o.risk + '"><div class="cf-head">' + head(o) + '<span class="cf-count">' + esc(word('sharedCount')(o.clashes.length)) + '</span></div>' +
+    const block = o => '<div class="cf-mod ' + o.risk + '"><div class="cf-head">' + head(o) + '<span class="cf-count">' + esc(wordCount('sharedCount', o.clashes.length)) + '</span></div>' +
       o.clashes.slice(0, shown).map(c => row(o, c)).join('') +
-      (o.clashes.length > shown ? '<div class="cf-more">' + esc(word('moreMethods')(o.clashes.length - shown)) + '</div>' : '') + '</div>';
+      (o.clashes.length > shown ? '<div class="cf-more">' + esc(wordLine('andMore', o.clashes.length - shown)) + '</div>' : '') + '</div>';
 
     return '<div class="sec"><div class="sec-t">' + esc(word('claimsTitle')) + '</div><div class="cf-why">' + esc(word('claimsWhy')) + '</div>' + m.claimClashes.map(block).join('') + '</div>';
   }
@@ -2609,9 +1902,9 @@
   }
 
   function errorBlock(e) {
-    const clash = c => '<div class="er-clash">' + esc(word('clashLine')(c.method)) + c.guids.map(g => '<span class="rel" data-mod="' + esc(g) + '">' + esc(otherName({ guid: g })) + '</span>').join('') + '</div>';
+    const clash = c => '<div class="er-clash">' + esc(wordLine('clashLine', c.method)) + c.guids.map(g => '<span class="rel" data-mod="' + esc(g) + '">' + esc(otherName({ guid: g })) + '</span>').join('') + '</div>';
 
-    return '<div class="er ' + e.level + '"><div class="er-head"><span class="er-lv">' + esc(word('level')[e.level]) + '</span><span class="cf-count">' + esc(word('seenTimes')(e.count)) + ' &middot; ' + esc(word('loggedBy')(e.source)) + '</span></div>' +
+    return '<div class="er ' + e.level + '"><div class="er-head"><span class="er-lv">' + esc(word('level.' + e.level)) + '</span><span class="cf-count">' + esc(wordCount('seenTimes', e.count)) + ' &middot; ' + esc(wordLine('loggedBy', e.source)) + '</span></div>' +
       '<div class="er-msg">' + esc(e.message) + '</div>' + e.clashes.map(clash).join('') +
       (e.stack.length ? '<div class="er-stack">' + esc(e.stack.join('\n')) + '</div>' : '') + '</div>';
   }
@@ -2664,7 +1957,7 @@
 
     const chip = h => {
       const others = keyUsers(h.keys, m, h);
-      const title = others.length ? ' title="' + esc(word('alsoUsed')(others.join(', '))) + '"' : '';
+      const title = others.length ? ' title="' + esc(wordLine('alsoUsed', listJoin(others))) + '"' : '';
 
       return '<span class="rel' + (others.length ? ' bad' : '') + '"' + title + '><span class="hk">' + esc(h.keys) + '</span>' + esc(state.lang === 'zh' ? h.zh : h.en) + '</span>';
     };
@@ -2682,9 +1975,9 @@
     const problems = relationProblems(m);
     const lines = [];
 
-    if (problems.needs.length) lines.push(esc(word('needsProblem')(problems.needs.map(relationName).join(', '))));
+    if (problems.needs.length) lines.push(esc(wordLine('needsProblem', listJoin(problems.needs.map(relationName)))));
 
-    if (problems.clashes.length) lines.push(esc(word('clashProblem')(problems.clashes.map(relationName).join(', '))));
+    if (problems.clashes.length) lines.push(esc(wordLine('clashProblem', listJoin(problems.clashes.map(relationName)))));
 
     if (!lines.length) return '';
 
@@ -2731,9 +2024,9 @@
 
     if (m.switch.next) return notice('', word('pendingOnTitle'), word('pendingOnBody'));
 
-    const stops = m.switch.stops.length ? ' ' + word('alsoStops')(m.switch.stops.join(', ')) : '';
+    const stops = m.switch.stops.length ? wordLine('alsoStops', listJoin(m.switch.stops)) : '';
 
-    return notice('', word('pendingOffTitle'), word('pendingOffBody') + stops);
+    return notice('', word('pendingOffTitle'), sentences(word('pendingOffBody'), stops));
   }
 
   // ===== WORKSHOP: the game's mod list, and the BepInEx mods copied from the Workshop =====
@@ -2781,7 +2074,7 @@
     const shown = g.mods.filter(m => inGameFilter(m, state.gameFilter));
     const hint = g.mods.some(m => m.movable) ? '<div class="cf-intro gm-hint">' + esc(word('gmOrderHint')) + '</div>' : '';
     const rows = shown.length ? shown.map(gameModRow).join('') : '<div class="hl-note">' + esc(word(g.mods.length ? 'gmNoneShown' : 'gmEmpty')) + '</div>';
-    const fresh = g.pendingItems.map(id => '<div class="gm-item"><div class="gm-row"><div class="gm-main"><div class="mname">' + esc(word('gmFreshName')(id)) + '</div><div class="gm-line">' + esc(word('gmFreshLine')) + '</div></div>' +
+    const fresh = g.pendingItems.map(id => '<div class="gm-item"><div class="gm-row"><div class="gm-main"><div class="mname">' + esc(wordLine('gmFreshName', id)) + '</div><div class="gm-line">' + esc(word('gmFreshLine')) + '</div></div>' +
       '<div class="key-btn" data-act="gmSteam" data-item="' + esc(id) + '">' + esc(word('gmSteam')) + ' &#x2197;</div></div></div>').join('');
 
     return '<div class="errs-page workshop-page"><div class="gm-sec"><div class="gm-head"><div><div class="sec-t">' + esc(word('gmTitle')) + ' &middot; ' + g.mods.length + '</div><div class="cf-intro">' + esc(word('gmIntro')) + '</div></div>' +
@@ -2793,7 +2086,7 @@
   function gameNotices(g) {
     const note = state.modNote && state.modNote.guid === '#game-mods' ? notice(state.modNote.warn ? 'warn' : 'ok', '', state.lang === 'zh' ? state.modNote.zh : state.modNote.en) : '';
 
-    if (g.error) return note + notice('warn', word('gmErrorTitle'), word('gmReason')(g.error));
+    if (g.error) return note + notice('warn', word('gmErrorTitle'), wordLine('gmReason', g.error));
 
     const safeMode = g.safeMode ? notice('warn', '', word('gmSafeMode')) : '';
     const notReady = !g.ready && !g.safeMode ? notice('', '', word('gmNotReady')) : '';
@@ -2810,13 +2103,23 @@
     const ask = state.confirmRestart ? '<div class="gm-confirm"><b>' + esc(word(g.canRestart ? 'gmRestartAsk' : 'quitTitle')) + '</b><div class="hl-b">' + esc(word(g.canRestart ? 'gmRestartBody' : 'gmNoRestartBody')) + '</div>' +
       '<div class="gm-acts"><div class="key-btn go" data-act="gmRestartYes">' + esc(word(g.canRestart ? 'gmRestartYes' : 'quitYes')) + '</div><div class="key-btn" data-act="gmRestartNo">' + esc(word('cancel')) + '</div></div></div>' : '';
 
-    return '<div class="notice upd gm-restart"><span class="ico">&#x21BB;</span><div><div>' + esc(word('gmRestartText')(g.changes, g.fresh)) + '</div><div class="acts">' + button + '</div>' + ask + '</div></div>';
+    return '<div class="notice upd gm-restart"><span class="ico">&#x21BB;</span><div><div>' + esc(gmRestartText(g.changes, g.fresh)) + '</div><div class="acts">' + button + '</div>' + ask + '</div></div>';
+  }
+
+  function gmRestartText(changes, fresh) {
+    if (changes && fresh) return wordLine('gmRestartBoth', wordCount('gmSettings', changes), wordCount('gmNewMods', fresh));
+
+    if (changes) return wordCount('gmRestartSettings', changes);
+
+    if (fresh) return wordCount('gmRestartNew', fresh);
+
+    return word('gmRestartNone');
   }
 
   function gameModRow(m) {
     const g = gameMods();
-    const pips = m.badges.map(badge => '<span class="pip ' + (GAME_BADGE_PIPS[badge] || 'untp') + '">' + esc(word('gmBadges')[badge] || badge) + '</span>').join('');
-    const facts = [m.author ? word('by') + ' ' + m.author : '', m.version ? 'v' + m.version : '', word(m.workshop ? 'gmWorkshop' : 'gmLocal'), m.updated ? word('gmUpdated')(m.updated) : ''].filter(Boolean).join(' \u00b7 ');
+    const pips = m.badges.map(badge => '<span class="pip ' + (GAME_BADGE_PIPS[badge] || 'untp') + '">' + esc(word('gmBadges.' + badge) || badge) + '</span>').join('');
+    const facts = [m.author ? wordLine('byAuthor', m.author) : '', m.version ? 'v' + m.version : '', word(m.workshop ? 'gmWorkshop' : 'gmLocal'), m.updated ? wordLine('gmUpdated', m.updated) : ''].filter(Boolean).join(' \u00b7 ');
     const steam = m.itemId ? '<div class="key-btn" data-act="gmSteam" data-item="' + esc(m.itemId) + '">' + esc(word('gmSteam')) + ' &#x2197;</div>' : '';
     const toggle = m.hasToggle ? '<label class="setting-toggle' + (g.readOnly ? ' locked' : '') + '" title="' + esc(word(m.enabled ? 'gmTurnOff' : 'gmTurnOn')) + '"><input type="checkbox" data-gmswitch="' + m.key + '"' + (m.enabled ? ' checked' : '') + (g.readOnly ? ' disabled' : '') + '><span class="track"></span><span class="knob"></span></label>' : '';
     const classes = 'gm-item' + (m.mark ? ' ' + m.mark : '') + (m.enabled ? '' : ' off') + (state.gameJump === m.key ? ' flash' : '');
@@ -2831,9 +2134,7 @@
   function gameLine(m) {
     if (m.line === 'blurb') return m.blurb;
 
-    const line = word('gmLines')[m.line];
-
-    return typeof line === 'function' ? line(m.depName) : line || '';
+    return m.line === 'dep' ? wordLine('gmLines.dep', m.depName) : word('gmLines.' + m.line) || '';
   }
 
   function gameMoves(m, g) {
@@ -2846,14 +2147,31 @@
 
   const GAME_MOVE_WORDS = { top: 'moveTop', up: 'moveUp', down: 'moveDown', bottom: 'moveBottom' };
 
+  // A mod name on an English button is in capitals like the rest of the button. Chinese buttons quote it instead.
+  const caps = name => (state.lang === 'zh' ? name : name.toUpperCase());
+
+  // The title and the what-to-do line for a row's problem, or null when the problem has no help.
+  function gameHelpText(m) {
+    if (m.help === 'depOff' || m.help === 'depMissing') return [wordLine('gmHelps.' + m.help + '.0', m.depName), wordLine('gmHelps.' + m.help + '.1', m.depName)];
+
+    if (m.help === 'consent') {
+      const kind = m.line === 'publisherUnknown' ? 'noPublisher' : m.script && m.script.change === 'new' ? 'new' : 'changed';
+
+      return [word('gmHelps.consent.0.' + kind), word('gmHelps.consent.1.' + (kind === 'noPublisher' ? 'noPublisher' : 'other'))];
+    }
+
+    const title = word('gmHelps.' + m.help + '.0');
+
+    return title === undefined ? null : [title, word('gmHelps.' + m.help + '.1')];
+  }
+
   // What the row's problem means and what to do about it, as the game's screen says it.
   function gameHelp(m, g) {
-    const help = word('gmHelps')[m.help];
+    const help = gameHelpText(m);
 
     if (!help) return '';
 
-    const title = typeof help[0] === 'function' ? help[0](m) : help[0];
-    const how = typeof help[1] === 'function' ? help[1](m) : help[1];
+    const [title, how] = help;
     const button = (act, text, extra) => '<div class="key-btn' + (extra || '') + '" data-act="' + act + '" data-key="' + m.key + '">' + esc(text) + '</div>';
     const buttons = [];
     const s = m.script;
@@ -2862,9 +2180,9 @@
 
     if (m.help === 'consent' && m.canConfirm && !g.readOnly && state.gameConfirm !== m.key) buttons.push(button('gmConfirmOpen', word('gmConfirm'), ' go'));
 
-    if (m.help === 'depOff' && m.depKey !== null) buttons.push('<div class="key-btn" data-act="gmDep" data-key="' + m.depKey + '">' + esc(word('gmGoTo')(m.depName)) + '</div>');
+    if (m.help === 'depOff' && m.depKey !== null) buttons.push('<div class="key-btn" data-act="gmDep" data-key="' + m.depKey + '">' + esc(wordLine('gmGoTo', caps(m.depName))) + '</div>');
 
-    if ((m.help === 'depOff' || m.help === 'depMissing') && m.depItemId) buttons.push('<div class="key-btn" data-act="gmSteam" data-item="' + esc(m.depItemId) + '" data-dep="1">' + esc(word('gmDepSteam')(m.depName)) + ' &#x2197;</div>');
+    if ((m.help === 'depOff' || m.help === 'depMissing') && m.depItemId) buttons.push('<div class="key-btn" data-act="gmSteam" data-item="' + esc(m.depItemId) + '" data-dep="1">' + esc(wordLine('gmDepSteam', caps(m.depName))) + ' &#x2197;</div>');
 
     if (m.help === 'damagedLocal') buttons.push('<div class="key-btn" data-act="gmFolder">' + esc(word('gmFolder')) + '</div>');
 
@@ -2873,13 +2191,13 @@
   }
 
   function gameReasons(m, s) {
-    const reason = text => word('gmReason')(text);
+    const reason = text => wordLine('gmReason', text);
     const lines = [];
 
     if (m.help === 'consent' && s) {
       if (s.change) lines.push({ text: reason(changeWord(s.change)), bad: s.change === 'publisher' });
 
-      if (s.publisherChanged && s.change !== 'publisher') lines.push({ text: word('gmChanges').publisher, bad: true });
+      if (s.publisherChanged && s.change !== 'publisher') lines.push({ text: word('gmChanges.publisher'), bad: true });
     }
 
     if ((m.help === 'slow' || m.help === 'systemOff') && s && s.systemReason) lines.push({ text: reason(s.systemReason), bad: false });
@@ -2892,7 +2210,7 @@
   }
 
   function changeWord(change) {
-    return word('gmChanges')[change] || word('gmChanges').again;
+    return word('gmChanges.' + change) || word('gmChanges.again');
   }
 
   // The question the game asks before a mod's scripts may run.
@@ -2900,7 +2218,7 @@
     if (state.gameConfirm !== m.key || !m.script) return '';
 
     const s = m.script;
-    const publisher = m.workshop ? s.publisher || '-' : word('gmLines').local;
+    const publisher = m.workshop ? s.publisher || '-' : word('gmLines.local');
     const fact = (label, value) => '<span>' + esc(word(label)) + '</span><span>' + esc(String(value)) + '</span>';
 
     return '<div class="gm-confirm"><b>' + esc(word('gmConfirmTitle')) + '</b><div class="hl-b">' + esc(word('gmConfirmBody')) + '</div>' +
@@ -2913,7 +2231,7 @@
   function workshopSection() {
     const w = workshop();
     const items = workshopItems();
-    const status = word('wsStatus')[w.status] || '';
+    const status = word('wsStatus.' + w.status) || '';
     const error = w.error ? notice('warn', word('wsErrorTitle'), w.error) : '';
     const rescan = w.status === 'done' || w.status === 'waiting' ? '<div class="key-btn" data-act="wsRescan">' + esc(word('wsRescan')) + '</div>' : '';
     const list = items.length ? items.map(workshopCard).join('') : w.status === 'done' ? '<div class="hl-note">' + esc(word('wsNone')) + '</div>' : '';
@@ -2923,15 +2241,15 @@
   }
 
   function workshopCard(item) {
-    const tag = word('wsStates')[item.state === 'skipped' ? item.skip || 'skipped' : item.state] || item.state;
+    const tag = word('wsStates.' + (item.state === 'skipped' ? item.skip || 'skipped' : item.state)) || item.state;
     const level = item.skip === 'blocked' || item.skip === 'refused' ? 'err' : isWorkshopProblem(item) ? 'warn' : '';
-    const why = item.why && item.skip !== 'noPlugin' ? '<div class="hl-b">' + esc(word('gmReason')(item.why)) + '</div>' : '';
+    const why = item.why && item.skip !== 'noPlugin' ? '<div class="hl-b">' + esc(wordLine('gmReason', item.why)) + '</div>' : '';
     const files = item.files.length ? '<div class="hl-files">' + item.files.map(f => esc('BepInEx/plugins/' + f)).join('<br>') + '</div>' : '';
-    const powers = item.powers.length ? '<div class="hl-b">' + esc(word('wsPowers')(item.powers.map(p => word('powers')[p] || p))) + '</div>' : '';
+    const powers = item.powers.length ? '<div class="hl-b">' + esc(wordLine('wsPowers', andList(item.powers.map(p => word('powers.' + p) || p)))) + '</div>' : '';
     const again = item.state === 'removed' || item.state === 'held' || item.skip === 'conflict' ? '<div class="key-btn" data-act="wsReinstall" data-item="' + esc(item.id) + '">' + esc(word(item.state === 'removed' ? 'wsInstallAgain' : 'tryAgain')) + '</div>' : '';
 
-    return '<div class="hl-item' + (level ? ' ' + level : '') + '"><div class="gm-name"><span class="mname">' + esc(item.name || word('gmFreshName')(item.id)) + '</span><span class="pip ' + (item.state === 'installed' ? 'chg' : level === 'err' ? 'errp' : level ? 'wrnp' : 'offp') + '">' + esc(tag) + '</span></div>' +
-      '<div class="hl-b">' + esc(word('wsExplain')[item.state === 'skipped' ? item.skip || 'skipped' : item.state] || '') + '</div>' + why + powers + files +
+    return '<div class="hl-item' + (level ? ' ' + level : '') + '"><div class="gm-name"><span class="mname">' + esc(item.name || wordLine('gmFreshName', item.id)) + '</span><span class="pip ' + (item.state === 'installed' ? 'chg' : level === 'err' ? 'errp' : level ? 'wrnp' : 'offp') + '">' + esc(tag) + '</span></div>' +
+      '<div class="hl-b">' + esc(word('wsExplain.' + (item.state === 'skipped' ? item.skip || 'skipped' : item.state)) || '') + '</div>' + why + powers + files +
       '<div class="gm-acts">' + again + '<div class="key-btn" data-act="gmSteam" data-item="' + esc(item.id) + '">' + esc(word('gmSteam')) + ' &#x2197;</div></div></div>';
   }
 
@@ -3092,12 +2410,12 @@
       if (!hits.length) continue;
 
       count += hits.length;
-      html += '<div class="sr-mod" data-mod="' + esc(m.guid) + '">' + badge(m, 'mono') + esc(nameOf(m)) + ' <span>' + esc(word('match')(hits.length)) + '</span></div>' + hits.map(s => row(m, s, highlight)).join('');
+      html += '<div class="sr-mod" data-mod="' + esc(m.guid) + '">' + badge(m, 'mono') + esc(nameOf(m)) + ' <span>' + esc(wordCount('match', hits.length)) + '</span></div>' + hits.map(s => row(m, s, highlight)).join('');
     }
 
     const empty = '<div class="empty"><div class="big">' + esc(word('nothing')) + '</div>' + esc(word('tryAnother')) + '</div>';
 
-    morph(pane, '<div class="sr-head"><div class="big">' + count + '</div><div class="q">' + esc(word('settingsMatch')(state.query)) + '</div></div><div class="sets">' + (html || empty) + '</div>');
+    morph(pane, '<div class="sr-head"><div class="big">' + count + '</div><div class="q">' + esc(wordLine('settingsMatch', state.query)) + '</div></div><div class="sets">' + (html || empty) + '</div>');
   }
 
   // ===== One setting =====
@@ -3115,7 +2433,7 @@
     if (s.kind === 'hotkey') {
       const others = conflicts(m, s);
 
-      if (others.length) lines.push('<div class="hint warn">' + esc(word('alsoUsed')(others.join(', '))) + '</div>');
+      if (others.length) lines.push('<div class="hint warn">' + esc(wordLine('alsoUsed', listJoin(others))) + '</div>');
     }
 
     if (note) lines.push('<div class="hint ' + (note.warn ? 'warn' : 'note') + '">' + esc(state.lang === 'zh' ? note.zh : note.en) + '</div>');
@@ -3130,7 +2448,7 @@
     if (isListField(s)) {
       return '<div class="row wide' + (isChanged(s) ? ' chg' : '') + (id === state.pending ? ' flash' : '') + '" data-row="' + index + '">' +
         '<div><div class="lab">' + show(s.label) + readOnly + restartMark + '</div>' + lines.join('') + '</div>' +
-        '<div class="reset' + (canReset ? ' can' : '') + '" data-act="reset" title="' + esc(word('resetTo')(shown(s, s.default))) + '">&#x21BA;</div>' +
+        '<div class="reset' + (canReset ? ' can' : '') + '" data-act="reset" title="' + esc(wordLine('resetTo', shown(s, s.default))) + '">&#x21BA;</div>' +
         '<div class="mf-host' + (s.readOnly ? ' locked' : '') + '">' + (isEntries(s) ? entryField(m, s) : itemField(m, s)) + '</div></div>';
     }
 
@@ -3138,12 +2456,12 @@
       '<div><div class="lab">' + show(s.label) + readOnly + '</div>' + lines.join('') + '</div>' +
       '<div>' + restartMark + '</div>' +
       '<div class="ctl' + (s.readOnly ? ' locked' : '') + '">' + control(m, s, index) + '</div>' +
-      '<div class="reset' + (canReset ? ' can' : '') + '" data-act="reset" title="' + esc(word('resetTo')(shown(s, s.default))) + '">&#x21BA;</div></div>';
+      '<div class="reset' + (canReset ? ' can' : '') + '" data-act="reset" title="' + esc(wordLine('resetTo', shown(s, s.default))) + '">&#x21BA;</div></div>';
   }
 
   // A world rule while a world plays: which value is in play, and the link that moves it between this world and every world.
   function worldLine(s) {
-    const text = s.world.set ? word('worldSet')(shown(s, s.world.global)) : word('worldGlobal');
+    const text = s.world.set ? wordLine('worldSet', shown(s, s.world.global)) : word('worldGlobal');
     const link = '<span class="wld-a" data-act="' + (s.world.set ? 'worldGlobal' : 'worldKeep') + '">' + esc(word(s.world.set ? 'useGlobal' : 'keepWorld')) + '</span>';
 
     return '<div class="hint wld' + (s.world.set ? ' on' : '') + '">' + esc(text) + ' ' + link + '</div>';
@@ -3166,7 +2484,7 @@
 
       if (s.auto && value === '') return word('blankChooses');
 
-      return entriesOf(s, value).map(e => entryName(s, e.id) + (hasValue(s) ? ' ' + valueLabel(s, e.count) : '')).join(', ') || word('none');
+      return listJoin(entriesOf(s, value).map(e => entryName(s, e.id) + (hasValue(s) ? ' ' + valueLabel(s, e.count) : ''))) || word('none');
     }
 
     if (!state.items) return value;
@@ -3177,9 +2495,9 @@
 
     if (isList(s) && s.auto && value === '') return word('blankChooses');
 
-    if (s.kind === 'itemList') return entriesOf(s, value).map(e => itemName(e.id)).join(', ') || word('none');
+    if (s.kind === 'itemList') return listJoin(entriesOf(s, value).map(e => itemName(e.id))) || word('none');
 
-    if (s.kind === 'itemCounts') return entriesOf(s, value).map(e => itemName(e.id) + ' x' + e.count).join(', ') || word('none');
+    if (s.kind === 'itemCounts') return listJoin(entriesOf(s, value).map(e => itemName(e.id) + ' x' + e.count)) || word('none');
 
     return value;
   }
@@ -3252,7 +2570,9 @@
 
     const at = s.choices.findIndex(c => c.toLowerCase() === String(value).toLowerCase());
 
-    return at >= 0 && state.lang === 'zh' && s.choicesZh && s.choicesZh[at] ? s.choicesZh[at] : String(value);
+    const names = state.lang === 'zh' ? s.choicesZh : s.choicesEn;
+
+    return at >= 0 && names && names[at] ? names[at] : String(value);
   }
 
   // The value a new entry starts with: one, brought into the mod's range, or the mod's first choice.
@@ -3343,7 +2663,7 @@
     else if (!max || list.length < max) slots += '<div class="slot add' + (hasValue(s) ? '' : ' plain') + '" data-act="pick"><div class="plus">+</div><div class="al">' + esc(forList(s, 'addItem', 'addEntry')) + '</div></div>';
 
     const pips = max && max <= 12 ? '<span class="mf-pips">' + '<i class="on"></i>'.repeat(Math.min(list.length, max)) + '<i></i>'.repeat(Math.max(0, max - list.length)) + '</span>' : '';
-    const cap = max && !auto ? '<span class="mf-cap">' + pips + '<b>' + list.length + '</b> / ' + max + ' ' + esc(word('kinds')) + '</span>' : '';
+    const cap = max && !auto ? '<span class="mf-cap">' + pips + wordHtml(window.ExiledText.countNamedLine(pageWords(), 'capKinds', max), window.ExiledText.number(max), '<b>' + list.length + '</b>') + '</span>' : '';
     const text = state.editing === id
       ? '<input class="mf-in" data-input="text" value="' + esc(auto ? '' : lineText(s, list) || (s.auto ? NO_ITEMS : '')) + '" spellcheck="false" autocomplete="off">'
       : '<code data-act="editText" title="' + esc(word('editText')) + '">' + esc(auto ? word('blankText') : lineText(s, list) || word('noneText')) + '</code>';
@@ -3377,7 +2697,7 @@
 
     return '<div class="slot auto" title="' + esc((item ? item.en + ' / ' + item.zh + '  ' : '') + '#' + e.id) + '"><div class="tile">' + icon(item) +
       (hasStepper(s) ? '<span class="qty">&times;' + esc(e.count) + '</span>' : '') + '</div>' +
-      '<div class="nm">' + esc(item ? itemText(item) : '#' + e.id) + '</div>' + (from ? '<div class="from">' + esc(word('ofCount')(from.count)) + '</div>' : '') + '</div>';
+      '<div class="nm">' + esc(item ? itemText(item) : '#' + e.id) + '</div>' + (from ? '<div class="from">' + esc(wordLine('ofCount', from.count)) + '</div>' : '') + '</div>';
   }
 
   // A mod's own list as rows, one per entry: its picture, name and what it does, its choice or number, and buttons to
@@ -3392,7 +2712,7 @@
     const waiting = !catalogOf(s).list.length ? '<div class="mf-status note"><i>i</i>' + esc(word('entriesWaiting')) + '</div>' : '';
     const problem = s.problem ? '<div class="mf-status bad"><i>!</i>' + esc(word('modCannotUse')) + '</div>' : '';
     const warn = s.problem ? '<div class="mf-warn"><span>&#x26A0;</span><div>' + esc(textOf(s.problem)) + '</div></div>' : '';
-    const count = list.length ? '<span class="el-count">' + esc(word('chosen')(list.length)) + (s.maxKinds ? ' / ' + s.maxKinds : '') + '</span>' : '';
+    const count = list.length ? '<span class="el-count">' + esc(wordLine('chosen', list.length)) + (s.maxKinds ? ' / ' + s.maxKinds : '') + '</span>' : '';
     const text = state.editing === id
       ? '<input class="mf-in" data-input="text" value="' + esc(auto ? '' : lineText(s, list) || (s.auto ? NO_ITEMS : '')) + '" spellcheck="false" autocomplete="off">'
       : '<code data-act="editText" title="' + esc(word('editText')) + '">' + esc(auto ? word('blankText') : lineText(s, list) || word('noneText')) + '</code>';
@@ -3439,7 +2759,7 @@
 
     if (isAuto(m, s)) return line(' note', 'i', s.blankNote ? textOf(s.blankNote) : word('autoNote'));
 
-    if (recipe && worth(list) > worth(listOf(m, recipe))) return line(' bad', '!', word('profit')(worth(list), worth(listOf(m, recipe))));
+    if (recipe && worth(list) > worth(listOf(m, recipe))) return line(' bad', '!', wordLine('profit', worth(list), worth(listOf(m, recipe))));
 
     if (s.auto) return line('', '&#x2713;', word('byHandNote'));
 
@@ -3656,7 +2976,7 @@
     }
   }
 
-  const searchText = s => word(isEntries(s) ? 'searchEntries' : 'searchItems')(catalogOf(s).list.length.toLocaleString('en'));
+  const searchText = s => wordLine(isEntries(s) ? 'searchEntries' : 'searchItems', window.ExiledText.number(catalogOf(s).list.length));
 
   function fillPicker(row) {
     const host = $('.pk-host');
@@ -3666,10 +2986,10 @@
     const grid = host.querySelector('.pk-grid');
     const top = p.top ? 0 : grid.scrollTop;
     const swapping = p.slot !== null ? list[p.slot] : null;
-    const title = s.kind === 'item' ? word('titleOne') : swapping ? word('titleSwap')(entryName(s, swapping.id)) : forList(s, 'titleAdd', 'titleAddEntry');
+    const title = s.kind === 'item' ? word('titleOne') : swapping ? wordLine('titleSwap', entryName(s, swapping.id)) : forList(s, 'titleAdd', 'titleAddEntry');
 
     host.querySelector('.ti').innerHTML = esc(title) + ' &middot; <em>' + (s.section ? esc(s.section) + ' &middot; ' : '') + esc(s.label) + '</em>';
-    host.querySelector('.used').innerHTML = isList(s) && s.maxKinds ? '<b>' + list.length + '</b> / ' + s.maxKinds + ' ' + esc(word('used')) : '';
+    host.querySelector('.used').innerHTML = isList(s) && s.maxKinds ? wordHtml(word('capUsed'), '<b>' + list.length + '</b>', window.ExiledText.number(s.maxKinds)) : '';
     host.querySelector('.pk-find').placeholder = searchText(s);
     host.querySelector('.pk-cats').innerHTML = pickerShelves(s);
     grid.innerHTML = isEntries(s) ? pickerRows(s, list) : pickerGrid(s, list);
@@ -3708,9 +3028,9 @@
 
     out += found.slice(0, p.shown).map(tile).join('');
 
-    if (!found.length) return '<div class="pk-none">' + esc(word('noMatch')(p.q.trim())) + '</div>';
+    if (!found.length) return '<div class="pk-none">' + esc(wordLine('noMatch', p.q.trim())) + '</div>';
 
-    if (found.length > p.shown) out += '<div class="pk-more" data-act="pkMore">' + esc(word('showing')(p.shown, found.length)) + '</div>';
+    if (found.length > p.shown) out += '<div class="pk-more" data-act="pkMore">' + esc(wordLine('showing', p.shown, found.length)) + '</div>';
 
     return out;
   }
@@ -3725,7 +3045,7 @@
 
     for (const e of list) inList[e.id] = e;
 
-    if (!found.length) return '<div class="pk-none">' + esc(word('noEntryMatch')(p.q.trim())) + '</div>';
+    if (!found.length) return '<div class="pk-none">' + esc(wordLine('noEntryMatch', p.q.trim())) + '</div>';
 
     const line = item => {
       const got = inList[String(item.id)];
@@ -3740,9 +3060,9 @@
 
     let out = found.slice(0, p.shown).map(line).join('');
 
-    if (found.length > p.shown) out += '<div class="pk-more" data-act="pkMore">' + esc(word('showing')(p.shown, found.length)) + '</div>';
+    if (found.length > p.shown) out += '<div class="pk-more" data-act="pkMore">' + esc(wordLine('showing', p.shown, found.length)) + '</div>';
 
-    if (full) out = '<div class="mf-status bad" style="padding:10px 14px"><i>!</i>' + esc(word('entriesFull')(s.maxKinds)) + '</div>' + out;
+    if (full) out = '<div class="mf-status bad" style="padding:10px 14px"><i>!</i>' + esc(wordLine('entriesFull', s.maxKinds)) + '</div>' + out;
 
     return out;
   }
@@ -3784,7 +3104,7 @@
     const isIn = isList(s) && !hasValue(s) && p.slot === null && at >= 0;
     const verb = s.kind === 'item' ? 'pickOne' : p.slot !== null ? 'pickSwap' : isIn ? 'pickIn' : at >= 0 ? 'pickSet' : 'pickAdd';
     const stepper = hasStepper(s) ? '<div class="stp"><span data-act="pkDec">&minus;</span><input data-input="pkCount" value="' + esc(p.count) + '" inputmode="numeric"><span data-act="pkInc">+</span></div>' : '';
-    const full = isFull ? '<div class="mf-status bad"><i>!</i>' + esc(word('listFull')(s.maxKinds)) + '</div>' : '';
+    const full = isFull ? '<div class="mf-status bad"><i>!</i>' + esc(wordCount('listFull', s.maxKinds)) + '</div>' : '';
     const go = '<div class="go' + (isFull || isIn ? ' off' : '') + '" data-act="pkGo">' + esc(word(verb)) + '</div>';
 
     if (!item) return '<div class="t">' + esc(word('none')) + '</div><div class="act">' + go + '</div>';
@@ -3792,7 +3112,7 @@
     return '<div class="big">' + icon(item) + '</div><div class="t">' + esc(itemText(item)) + '</div><div class="t2">' + esc(state.lang === 'zh' ? item.en : item.zh) + '</div>' +
       '<dl><dt>id</dt><dd>' + item.id + '</dd><dt>' + esc(word('category')) + '</dt><dd>' + esc(categoryName(item.cat)) + '</dd>' +
       '<dt>' + esc(word('weight')) + '</dt><dd>' + (item.g / 1000).toLocaleString('en', { maximumFractionDigits: 2 }) + ' kg</dd><dt>' + esc(word('value')) + '</dt><dd>' + item.v + '</dd>' +
-      '<dt>' + esc(word('recipes')) + '</dt><dd>' + esc(word('usesIn')(item.uses)) + '</dd></dl>' +
+      '<dt>' + esc(word('recipes')) + '</dt><dd>' + esc(item.uses ? wordLine('usesIn', window.ExiledText.number(item.uses)) : word('usesNone')) + '</dd></dl>' +
       full + '<div class="act">' + stepper + go + '</div>';
   }
 
@@ -3930,12 +3250,13 @@
     return s.options.findIndex(o => o.toLowerCase() === option.toLowerCase());
   }
 
-  // The mod may name its choices in Chinese; the value written stays the option itself.
+  // The mod may name its choices in Chinese, and a translation may name them too; the value written stays the option.
   function choiceLabel(s, option) {
     const i = choiceIndex(s, option);
-    const zh = state.lang === 'zh' && Array.isArray(s.optionsZh) && i >= 0 ? s.optionsZh[i] : null;
+    const names = state.lang === 'zh' ? s.optionsZh : s.optionsEn;
+    const name = Array.isArray(names) && i >= 0 ? names[i] : null;
 
-    return typeof zh === 'string' && zh ? zh : option;
+    return typeof name === 'string' && name ? name : option;
   }
 
   // The mod may draw a picture of each choice. It is the mod's own markup, so it goes in as it is, clipped to its box.
@@ -3966,7 +3287,7 @@
   // Then the game's hotkeys on the main key: the game ignores held keys, so Ctrl+B also opens what B opens.
   function keyUsers(keys, m, self) {
     const others = [];
-    const name = (mod, label) => (mod === m ? label : nameOf(mod) + ' (' + label + ')');
+    const name = (mod, label) => (mod === m ? label : wordLine('nameWithNote', nameOf(mod), label));
 
     for (const mod of mods()) {
       for (const other of mod.settings) {
@@ -3983,7 +3304,7 @@
     const main = keys.split(' + ')[0];
 
     for (const game of (state.view && state.view.gameKeys) || []) {
-      if (game.key === main) others.push(word('gameKey')(game.label));
+      if (game.key === main) others.push(wordLine('gameKey', game.label));
     }
 
     return others;
@@ -3993,11 +3314,11 @@
     const changed = mods().reduce((sum, m) => sum + m.settings.filter(isChangedThisSession).length, 0);
     const waiting = mods().some(m => m.settings.some(s => isChangedThisSession(s) && s.apply !== 'live'));
     const restarts = mods().filter(isPending).length;
-    const restartText = restarts ? ' <em>' + esc(word('footerRestart')(restarts)) + '</em>' : '';
+    const restartText = restarts ? ' <em>' + esc(wordCount('footerRestart', restarts)) + '</em>' : '';
     const updates = mods().filter(isUpdatable).length;
-    const updateText = updates ? ' <em>' + esc(word('footerUpdates')(updates)) + '</em>' : '';
+    const updateText = updates ? ' <em>' + esc(wordCount('footerUpdates', updates)) + '</em>' : '';
 
-    const changedText = changed ? word('footerSome')(changed) + (waiting ? ' <em>' + esc(word('footerRestartHint')) + '</em>' : '') : esc(word('footerNone'));
+    const changedText = changed ? wordHtml(window.ExiledText.countNamedLine(pageWords(), 'footerSome', changed), '<b>' + window.ExiledText.number(changed) + '</b>') + (waiting ? ' <em>' + esc(word('footerRestartHint')) + '</em>' : '') : esc(word('footerNone'));
     const own = state.ownShown && state.ownFooter;
 
     $('.status-dot').classList.toggle('warn', own ? own.isWarn : waiting || restarts > 0);
@@ -4018,14 +3339,14 @@
 
       if (!isPlanned && m.switch.kind === 'uninstalled') add(m, word('pendUninstalled'), () => send('restore', [m.switch.trash]));
       else if (!isPlanned && isPending(m)) add(m, word(m.switch.next ? 'pendOn' : 'pendOff'), () => send('switch', [m.guid, isOnNow(m) ? '1' : '0']));
-      else if (!isPlanned && m.switch.kind === 'held' && m.switch.next !== isOnNow(m)) add(m, word(m.switch.next ? 'pendOn' : 'pendOff') + (state.lang === 'zh' ? '，' : ', ') + word('heldUntilRestart'), null);
+      else if (!isPlanned && m.switch.kind === 'held' && m.switch.next !== isOnNow(m)) add(m, word(m.switch.next ? 'pendOnHeld' : 'pendOffHeld'), null);
 
-      if (m.install.kind === 'installed') add(m, word('pendUpdate')(tagText(m.install.tag)), m.rollback.kind === 'available' ? () => send('rollback', [m.guid]) : null);
+      if (m.install.kind === 'installed') add(m, wordLine('pendUpdate', tagText(m.install.tag)), m.rollback.kind === 'available' ? () => send('rollback', [m.guid]) : null);
 
-      if (m.rollback.kind === 'done' && !m.rollback.same) add(m, word('pendRollback')(m.rollback.version), () => send('rollForward', [m.guid]));
+      if (m.rollback.kind === 'done' && !m.rollback.same) add(m, wordLine('pendRollback', m.rollback.version), () => send('rollForward', [m.guid]));
 
       for (const s of m.settings) {
-        if (isChangedThisSession(s) && s.apply !== 'live' && !s.readOnly) add(m, word(s.apply === 'restart' ? 'pendSetting' : 'pendSettingMaybe')(s.label), () => send('set', [m.guid, s.section, s.key, s.atStart]));
+        if (isChangedThisSession(s) && s.apply !== 'live' && !s.readOnly) add(m, wordLine(s.apply === 'restart' ? 'pendSetting' : 'pendSettingMaybe', s.label), () => send('set', [m.guid, s.section, s.key, s.atStart]));
       }
     }
 
@@ -4053,7 +3374,7 @@
     }
 
     const planQuits = plan !== null && plan.quits;
-    const head = items.length ? '<div class="pend-hd"><span>&#x21BB;</span><b>' + esc(word('pendTitle')(items.length)) + '</b>' + button('pendToggle', word(state.pendOpen ? 'pendHide' : 'pendShow')) + (state.confirmQuit || planQuits ? '' : button('quitGame', word('quitGame'))) + '</div>' : '';
+    const head = items.length ? '<div class="pend-hd"><span>&#x21BB;</span><b>' + esc(wordCount('pendTitle', items.length)) + '</b>' + button('pendToggle', word(state.pendOpen ? 'pendHide' : 'pendShow')) + (state.confirmQuit || planQuits ? '' : button('quitGame', word('quitGame'))) + '</div>' : '';
     const quit = state.confirmQuit ? '<div class="pend-quit"><span><b>' + esc(word('quitTitle')) + '</b> ' + esc(word('quitBody')) + '</span>' + button('quitYes', word('quitYes'), 'danger') + button('quitNo', word('cancel')) + '</div>' : '';
     const row = (item, i) => '<div class="pend-row"><span class="pn">' + esc(nameOf(item.mod)) + '</span><span class="pt">' + esc(item.text) + '</span>' + (item.undo ? '<div class="key-btn" data-act="undo" data-undo="' + i + '">' + esc(word('undo')) + '</div>' : '') + '</div>';
     const list = items.length && state.pendOpen ? '<div class="pend-list">' + items.map(row).join('') + '</div>' : '';
@@ -4067,30 +3388,30 @@
   function planBlock(button) {
     const plan = startPlan();
     const line = (cls, text) => '<div class="' + cls + '">' + esc(text) + '</div>';
-    const failed = plan.failed.length ? line('pp-warn', word('planFailed')(namesOf(plan.failed))) : '';
+    const failed = plan.failed.length ? line('pp-warn', wordLine('planFailed', namesOf(plan.failed))) : '';
     const block = (title, body, names, acts) => '<div class="pend-plan" data-plan="' + plan.kind + '"><div class="pp-b"><b>' + esc(title) + '</b>' + esc(body) + (names ? line('pp-names', names) : '') + failed + '</div><div class="pp-acts">' + acts + '</div></div>';
     const quit = state.confirmQuit ? '' : button('quitGame', word('quitGame'));
     const stop = button('planStop', word('planStop'));
     const ok = button('planOk', word('planOk'));
 
-    if (plan.kind === 'safeSet') return { quits: true, html: block(word('safeStart'), word('safeSet')(plan.off.length), word('safeOff')(namesOf(plan.off)), quit + stop) };
+    if (plan.kind === 'safeSet') return { quits: true, html: block(word('safeStart'), wordCount('safeSet', plan.off.length), wordLine('safeOff', namesOf(plan.off)), quit + stop) };
 
-    if (plan.kind === 'safeNow') return { quits: false, html: block(word('safeStart'), word('safeNow')(plan.off.length), word('safeOff')(namesOf(plan.off)), ok) };
+    if (plan.kind === 'safeNow') return { quits: false, html: block(word('safeStart'), wordCount('safeNow', plan.off.length), wordLine('safeOff', namesOf(plan.off)), ok) };
 
     if (plan.kind === 'round') {
-      const crashed = plan.crashed ? word('planCrashed')(plan.number - 1) + ' ' : '';
-      const now = plan.running ? word('planPlay') : word('planSetUp')(plan.number);
-      const odds = plan.test ? word('planTest')(plan.suspects) : word('planSuspects')(plan.suspects);
+      const crashed = plan.crashed ? wordLine('planCrashed', plan.number - 1) : '';
+      const now = plan.running ? word('planPlay') : wordLine('planSetUp', plan.number);
+      const odds = plan.test ? wordCount('planTest', plan.suspects) : wordCount('planSuspects', plan.suspects);
       const acts = plan.running ? button('planFine', word('planFine')) + button('planBroken', word('planBroken')) + stop : quit + stop;
 
-      return { quits: !plan.running, html: block(word('planTitle')(plan.number), crashed + now + ' ' + odds, word('planOff')(namesOf(plan.off)), acts) };
+      return { quits: !plan.running, html: block(wordLine('planTitle', plan.number), sentences(crashed, now, odds), wordLine('planOff', namesOf(plan.off)), acts) };
     }
 
     if (plan.kind === 'found') {
       const one = plan.culprit.length === 1;
-      const alsoOff = plan.alsoOff.length ? ' ' + word('foundAlsoOff')(namesOf(plan.alsoOff), one) : '';
+      const alsoOff = plan.alsoOff.length ? wordLine(one ? 'foundAlsoOffOne' : 'foundAlsoOffMany', namesOf(plan.alsoOff)) : '';
 
-      return { quits: false, html: block(word('findProblem'), word(one ? 'foundOne' : 'foundMany')(namesOf(plan.culprit)) + alsoOff + ' ' + word('foundRest'), '', ok) };
+      return { quits: false, html: block(word('findProblem'), sentences(wordLine(one ? 'foundOne' : 'foundMany', namesOf(plan.culprit)), alsoOff, word('foundRest')), '', ok) };
     }
 
     if (plan.kind === 'notFound') return { quits: false, html: block(word('findProblem'), word('notFound'), '', ok) };
@@ -4751,7 +4072,9 @@
     const saved = savedLanguage();
 
     state.view = view;
-    state.lang = saved === 'zh' || saved === 'en' ? saved : view.zh ? 'zh' : 'en';
+    // With a translation pack the switch is hidden and the page follows the game. A line the pack leaves out then shows
+    // in English or Chinese to match the game.
+    state.lang = !view.translated && (saved === 'zh' || saved === 'en') ? saved : view.zh ? 'zh' : 'en';
     state.notes = {};
     state.pending = null;
     state.binding = null;

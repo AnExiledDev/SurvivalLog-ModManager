@@ -395,7 +395,7 @@ public class HealthTests
         var engine = Page(View(new[] { Loaded("g") }));
 
         Assert.Contains("<div class=\"hd-discord\" data-act=\"discord\"><span data-word=\"discord\"></span></div>", header.Substring(0, header.IndexOf("close-btn", StringComparison.Ordinal)));
-        Assert.Contains("discord: 'JOIN THE MODDING DISCORD'", shell);
+        Assert.Contains(PageTexts.Lines, line => line.Name == "discord" && line.Phrase.En == "JOIN THE MODDING DISCORD");
         engine.Execute("fire('click', { target: act('discord') })");
 
         Assert.EndsWith("|discord", engine.Evaluate("posted.filter(function (text) { return text.endsWith('|discord'); }).join('\\n')").AsString());
@@ -489,6 +489,7 @@ public class HealthTests
 
         engine.Execute(Resource("ModManager.Tests.PageFake.js"));
         engine.Execute(ItemFieldPageTests.StandIns);
+        engine.Execute(Resource("ExiledToolkit.text.js"));
         engine.Execute(Resource("ModManager.page.js"));
         engine.Execute(PageScript.Open(view));
 

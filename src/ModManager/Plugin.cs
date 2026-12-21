@@ -20,10 +20,10 @@ namespace ModManager;
 public sealed class Plugin : BasePlugin
 {
     public const string Guid = "com.dev.survivallog.modmanager";
-    public const string Version = "0.22.1";
+    public const string Version = "0.22.2";
 
     /// <summary>The Toolkit version whose internals this build was made against.</summary>
-    private const string ToolkitVersion = ">=0.28.0";
+    private const string ToolkitVersion = ">=0.38.0";
 
     internal const string EscButtonId = "modmanager.mods";
     internal const string TitleButtonId = "modmanager.title";
@@ -57,7 +57,7 @@ public sealed class Plugin : BasePlugin
         }
         catch (Exception ex) when (ex is MissingMethodException or TypeLoadException or MissingFieldException)
         {
-            Log.LogError("Mod Manager needs Exiled's Toolkit 0.28.0 or later, so the Mods screen is off: " + ex.Message);
+            Log.LogError("Mod Manager needs Exiled's Toolkit 0.38.0 or later, so the Mods screen is off: " + ex.Message);
         }
     }
 
@@ -91,7 +91,7 @@ public sealed class Plugin : BasePlugin
             new SavedFile(Path.Combine(Paths.BepInExRootPath, "mod-manager", "start-plan.txt"), "plan for the next game starts", log.Write),
             catalog,
             log.Write);
-        var page = new WebPage(typeof(Plugin).Assembly, "ModManager.page.js", PageScript.Api, PageCommand.Prefix + "noscript", log.Write);
+        var page = new WebPage(typeof(Plugin).Assembly, "ModManager.page.js", PageScript.Api, PageCommand.Prefix + "noscript", log.Write) { ToolkitScripts = new[] { WebPage.Text } };
         var tables = new GameTables(log.Write);
         var code = new CodeScan(log.Write);
         var gameMods = new GameModControls(log.Write);
@@ -124,8 +124,8 @@ public sealed class Plugin : BasePlugin
     /// <summary>The Mods button in the Esc menu, right after Settings, and on the title screen, right before Exit. Exiled's Toolkit places them, so they fit with every other mod's.</summary>
     private static void AddMenuButtons(ModsSession session)
     {
-        GameMenu.Add(new GameMenuButton(EscButtonId, ModsButtonLabel.English, GameMenuPlace.PauseTop, session.Open) { ChineseLabel = ModsButtonLabel.Chinese, Order = MenuOrder });
-        GameMenu.Add(new GameMenuButton(TitleButtonId, ModsButtonLabel.English, GameMenuPlace.Title, session.Open) { ChineseLabel = ModsButtonLabel.Chinese, Order = MenuOrder });
+        GameMenu.Add(new GameMenuButton(EscButtonId, Texts.ModsButton.En, GameMenuPlace.PauseTop, session.Open) { ChineseLabel = Texts.ModsButton.Zh, Order = MenuOrder });
+        GameMenu.Add(new GameMenuButton(TitleButtonId, Texts.ModsButton.En, GameMenuPlace.Title, session.Open) { ChineseLabel = Texts.ModsButton.Zh, Order = MenuOrder });
     }
 
     /// <summary>The game writes its version to Version.txt beside its data; without it, mods are not checked against a version.</summary>

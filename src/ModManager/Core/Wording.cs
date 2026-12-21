@@ -1,25 +1,29 @@
 using System.Linq;
 using System.Text;
+using ExiledToolkit.Kit;
 
 namespace ModManager.Core;
 
 /// <summary>A setting's description in each language; either falls back to the other when the author wrote only one.</summary>
-public sealed record Description(string English, string Chinese);
+public sealed record Description(string English, string Chinese)
+{
+    /// <summary>A translation's line for the English, in both languages, or this text when there is none.</summary>
+    public Description Translated() => Translation.Find(English) is { } line ? new Description(line, line) : this;
+}
 
 /// <summary>Display text made from what BepInEx knows about a setting, since most mods give nothing more.</summary>
 public static class Wording
 {
     /// <summary>
     /// Splits a description written as English lines then Chinese lines (the usual layout for mods in this game) by
-    /// whether a line holds Chinese characters.
+    /// whether a line holds Chinese characters. The Toolkit's translation template splits them the same way, so a
+    /// translation finds a description by its English.
     /// </summary>
     public static Description SplitDescription(string text)
     {
-        var lines = text.Replace("\r", "").Split('\n').Select(line => line.Trim()).Where(line => line.Length > 0).ToArray();
-        var english = string.Join("\n", lines.Where(line => !HasChinese(line)));
-        var chinese = string.Join("\n", lines.Where(HasChinese));
+        var split = Bilingual.Split(text);
 
-        return new Description(english.Length > 0 ? english : chinese, chinese.Length > 0 ? chinese : english);
+        return new Description(split.En, split.Zh);
     }
 
     /// <summary>"IdleFreezeDelay" becomes "Idle freeze delay", "LogUIEvents" becomes "Log UI events", "Slot2" becomes "Slot 2".</summary>
@@ -35,8 +39,6 @@ public static class Wording
 
         return label.ToString();
     }
-
-    private static bool HasChinese(string line) => line.Any(c => c is >= '\u4e00' and <= '\u9fff' or >= '\u3000' and <= '\u303f' or >= '\uff00' and <= '\uffef');
 
     private static bool IsAcronym(string word) => word.Length > 1 && word.All(c => !char.IsLetter(c) || char.IsUpper(c));
 

@@ -312,6 +312,8 @@ public sealed class PendingChangesTests
         engine.Execute(ItemFieldPageTests.StandIns);
         engine.Execute("function undoAt(i) { var data = { act: 'undo', undo: String(i) }; return el('DIV', [], data, { '[data-act]': { dataset: data } }); }");
 
+        engine.Execute(Resource("ExiledToolkit.text.js"));
+
         engine.Execute(Resource("ModManager.page.js"));
         engine.Execute(PageScript.Open(view));
 

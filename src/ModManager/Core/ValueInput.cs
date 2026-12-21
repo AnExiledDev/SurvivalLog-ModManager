@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace ModManager.Core;
 
@@ -63,14 +64,14 @@ public static class ValueInput
 
         if (raw.Equals("false", StringComparison.OrdinalIgnoreCase)) return new Normalized.Accepted("false", false);
 
-        return Reject("Must be on or off.", "只能是开或关。");
+        return Reject(Texts.MustBeOnOrOff);
     }
 
     private static Normalized Number(SettingKind.Number kind, string raw)
     {
-        if (!double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) || !double.IsFinite(value)) return Reject("Must be a number.", "必须是数字。");
+        if (!double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) || !double.IsFinite(value)) return Reject(Texts.MustBeNumber);
 
-        if (kind.IsWhole && value != Math.Floor(value)) return Reject("Must be a whole number.", "必须是整数。");
+        if (kind.IsWhole && value != Math.Floor(value)) return Reject(Texts.MustBeWhole);
 
         var clamped = Clamp(value, kind.Min, kind.Max);
         var text = kind.IsWhole ? ((long)clamped).ToString(CultureInfo.InvariantCulture) : clamped.ToString(CultureInfo.InvariantCulture);
@@ -91,7 +92,7 @@ public static class ValueInput
     {
         var match = kind.Options.FirstOrDefault(option => option.Equals(raw, StringComparison.OrdinalIgnoreCase));
 
-        return match == null ? Reject("Not one of the choices.", "不在可选项中。") : new Normalized.Accepted(match, false);
+        return match == null ? Reject(Texts.NotAChoice) : new Normalized.Accepted(match, false);
     }
 
     private static Normalized Hotkey(SettingKind.Hotkey kind, string raw)
@@ -99,13 +100,13 @@ public static class ValueInput
         var parts = raw.Split('+').Select(part => part.Trim()).ToArray();
         var keys = new List<string>();
 
-        if (parts.Length > 1 && !kind.AllowsModifiers) return Reject("Takes a single key.", "只能设置一个按键。");
+        if (parts.Length > 1 && !kind.AllowsModifiers) return Reject(Texts.SingleKey);
 
         foreach (var part in parts)
         {
             var key = kind.KeyNames.FirstOrDefault(name => name.Equals(part, StringComparison.OrdinalIgnoreCase));
 
-            if (key == null) return Reject("Not a key name: " + part, "不是有效的按键名称：" + part);
+            if (key == null) return Reject(Texts.NotAKey, part);
 
             keys.Add(key);
         }
@@ -114,7 +115,7 @@ public static class ValueInput
     }
 
     private static Normalized Id(string raw) =>
-        IdOf(raw) is { } id ? new Normalized.Accepted(id.ToString(CultureInfo.InvariantCulture), false) : Reject("Must be a whole number, 0 or more.", "必须是不小于 0 的整数。");
+        IdOf(raw) is { } id ? new Normalized.Accepted(id.ToString(CultureInfo.InvariantCulture), false) : Reject(Texts.MustBeWholeFromZero);
 
     /// <summary>The word a list the mod fills in when blank is saved as when it is set to hold nothing.</summary>
     public const string NoItems = "none";
@@ -128,7 +129,7 @@ public static class ValueInput
 
         foreach (var part in Entries(raw))
         {
-            if (IdOf(part) is not { } id) return Reject("Not an item id: " + part, "不是有效的物品编号：" + part);
+            if (IdOf(part) is not { } id) return Reject(Texts.NotAnItemId, part);
 
             if (!ids.Contains(id)) ids.Add(id);
         }
@@ -153,11 +154,11 @@ public static class ValueInput
         {
             var pair = part.Split(':');
 
-            if (pair.Length != 2 || IdOf(pair[0].Trim()) is not { } id) return Reject("Not an item and amount, such as 1203:5: " + part, "不是「物品:数量」格式，例如 1203:5：" + part);
+            if (pair.Length != 2 || IdOf(pair[0].Trim()) is not { } id) return Reject(Texts.NotAnItemAndAmount, part);
 
-            if (IdOf(pair[1].Trim()) is not ({ } count and > 0)) return Reject("The amount must be 1 or more: " + part, "数量必须不小于 1：" + part);
+            if (IdOf(pair[1].Trim()) is not ({ } count and > 0)) return Reject(Texts.AmountFromOne, part);
 
-            if (counts.Any(entry => entry.Id == id)) return Reject("Item listed twice: " + id, "物品重复：" + id);
+            if (counts.Any(entry => entry.Id == id)) return Reject(Texts.ItemTwice, id);
 
             if (kind.MaxCount is { } most && count > most)
             {
@@ -193,12 +194,12 @@ public static class ValueInput
 
             if (id.Length == 0 || id.IndexOfAny(Blanks) >= 0 || pair.Length > 2 || (pair.Length == 2) != carries)
             {
-                return carries ? Reject("Not an entry and its value, such as 12:" + Example(kind) + ": " + part, "不是「编号:值」格式，例如 12:" + Example(kind) + "：" + part) : Reject("Not an entry id: " + part, "不是有效的编号：" + part);
+                return carries ? Reject(Texts.NotAnEntryAndValue, Example(kind), part) : Reject(Texts.NotAnEntryId, part);
             }
 
             if (entries.Any(entry => entry.Id.Equals(id, StringComparison.OrdinalIgnoreCase)))
             {
-                if (carries) return Reject("Listed twice: " + id, "重复：" + id);
+                if (carries) return Reject(Texts.ListedTwice, id);
 
                 continue;
             }
@@ -209,11 +210,11 @@ public static class ValueInput
             {
                 value = choices.FirstOrDefault(choice => choice.Equals(pair[1].Trim(), StringComparison.OrdinalIgnoreCase));
 
-                if (value == null) return Reject("Must be one of " + string.Join(", ", choices) + ": " + part, "只能是 " + string.Join("、", choices) + " 之一：" + part);
+                if (value == null) return new Normalized.Rejected(Texts.Both(isChinese => Texts.MustBeOneOf.Say(isChinese, JoinTexts.List(isChinese, choices), part)));
             }
             else if (kind.HasNumber)
             {
-                if (!double.TryParse(pair[1].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var number) || !double.IsFinite(number)) return Reject("The value must be a number: " + part, "值必须是数字：" + part);
+                if (!double.TryParse(pair[1].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var number) || !double.IsFinite(number)) return Reject(Texts.ValueMustBeNumber, part);
 
                 var clamped = Clamp(number, kind.Min, kind.Max);
 
@@ -224,7 +225,7 @@ public static class ValueInput
             entries.Add((id, value));
         }
 
-        if (kind.MaxKinds is { } most && entries.Count > most) return Reject("At most " + most + " entries.", "最多 " + most + " 项。");
+        if (kind.MaxKinds is { } most && entries.Count > most) return new Normalized.Rejected(Texts.Both(Texts.AtMostEntries, most));
 
         return new Normalized.Accepted(string.Join(",", entries.Select(entry => entry.Value == null ? entry.Id : entry.Id + ":" + entry.Value)), wasClamped);
     }
@@ -235,7 +236,7 @@ public static class ValueInput
 
     private static bool IsNoItems(string raw) => raw.Trim().Equals(NoItems, StringComparison.OrdinalIgnoreCase);
 
-    private static Normalized.Rejected TooMany(int most) => Reject("At most " + most + " different items.", "最多 " + most + " 种物品。");
+    private static Normalized.Rejected TooMany(int most) => new(Texts.Both(Texts.AtMostItems, most));
 
     private static IEnumerable<string> Entries(string raw) => raw.Split(',').Select(part => part.Trim()).Where(part => part.Length > 0);
 
@@ -243,5 +244,5 @@ public static class ValueInput
     private static int? IdOf(string text) =>
         int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var id) ? id : null;
 
-    private static Normalized.Rejected Reject(string english, string chinese) => new(new BilingualText(english, chinese));
+    private static Normalized.Rejected Reject(Phrase reason, params object[] args) => new(Texts.Both(reason, args));
 }

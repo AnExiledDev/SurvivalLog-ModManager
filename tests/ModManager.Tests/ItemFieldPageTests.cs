@@ -629,6 +629,7 @@ public class ItemFieldPageTests
         engine.Execute(Resource("ModManager.Tests.PageFake.js"));
         engine.Execute(StandIns);
         engine.Execute(beforePage);
+        engine.Execute(Resource("ExiledToolkit.text.js"));
         engine.Execute(Resource("ModManager.page.js"));
         engine.Execute(PageScript.Items(Items, new[] { new CategoryName(9, new Description("Materials", "材料")) }));
 

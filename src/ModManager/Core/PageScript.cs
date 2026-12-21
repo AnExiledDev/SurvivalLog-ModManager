@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using ExiledToolkit.Kit;
 
 namespace ModManager.Core;
 
@@ -18,8 +19,10 @@ public static class PageScript
     /// <summary>The object page.js puts on the page; the Toolkit's page probe asks for it, and a page reload drops it.</summary>
     public const string Api = "window.__modmanager";
 
+    /// <summary>Opens the screen. The page's words go first in both languages, for its language switch.</summary>
     /// <param name="filter">A list filter to start on, such as "updates"; null keeps the page's own.</param>
-    public static string Open(ModsView view, string? filter = null) => Call("open", ViewJson(view) + (filter == null ? "" : "," + Str(filter)));
+    public static string Open(ModsView view, string? filter = null) =>
+        PageTexts.Words.ScriptForBoth() + Call("open", ViewJson(view) + (filter == null ? "" : "," + Str(filter)));
 
     /// <summary>The mods' icons as data URIs, by GUID. Sent apart from the view, once per page, since they do not change while the game runs.</summary>
     public static string Icons(IReadOnlyDictionary<string, string> icons) =>
@@ -87,6 +90,7 @@ public static class PageScript
         var json = new StringBuilder("{");
 
         json.Append("\"zh\":").Append(Bool(view.IsChinese));
+        json.Append(",\"translated\":").Append(Bool(IsTranslated()));
         json.Append(",\"openKey\":").Append(Str(view.OpenKey));
         json.Append(",\"game\":").Append(view.GameVersion == null ? "null" : Str(view.GameVersion));
         json.Append(",\"mods\":").Append(List(view.Mods, ModJson));
@@ -113,15 +117,15 @@ public static class PageScript
         var settings = mod.State is ModState.Loaded loaded ? loaded.Settings : Array.Empty<Setting>();
 
         json.Append("\"guid\":").Append(Str(mod.Guid));
-        json.Append(",\"name\":").Append(Str(mod.DisplayName));
-        json.Append(",\"nameZh\":").Append(Str(mod.Info.Name?.Chinese ?? mod.DisplayName));
+        json.Append(",\"name\":").Append(Str(Translation.Find(mod.Info.Name?.English) ?? mod.DisplayName));
+        json.Append(",\"nameZh\":").Append(Str(Translation.Find(mod.Info.Name?.English) ?? mod.Info.Name?.Chinese ?? mod.DisplayName));
         json.Append(",\"plugin\":").Append(Str(mod.Name));
         json.Append(",\"version\":").Append(Str(mod.Version));
         json.Append(",\"file\":").Append(Str(mod.FileName));
         json.Append(",\"loaded\":").Append(Bool(mod.State is ModState.Loaded));
         json.Append(",\"state\":").Append(Str(StateName(mod.State)));
         json.Append(",\"author\":").Append(mod.Info.Author == null ? "null" : Str(mod.Info.Author));
-        json.Append(",\"about\":").Append(mod.Info.Description is { } about ? "{\"en\":" + Str(about.English) + ",\"zh\":" + Str(about.Chinese) + "}" : "null");
+        json.Append(",\"about\":").Append(Text(mod.Info.Description));
         json.Append(",\"links\":").Append(List(mod.Info.Links, link => Str(PageCommand.LinkName(link.Kind))));
         json.Append(",\"category\":").Append(mod.Info.Category is { } category ? Str(category.ToString()) : "null");
         json.Append(",\"library\":").Append(Bool(mod.Info.IsLibrary));
@@ -142,7 +146,7 @@ public static class PageScript
         json.Append(",\"known\":").Append(KnownJson(mod.Known));
         json.Append(",\"fit\":").Append(mod.Fit is { } fit ? "{\"checked\":" + Int(fit.Checked) + ",\"missingCount\":" + Int(fit.MissingCount) + ",\"missing\":" + List(fit.Missing, Str) + "}" : "null");
         json.Append(",\"uninstallPrep\":").Append(Bool(mod.OffersUninstallPrep));
-        json.Append(",\"hotkeys\":").Append(List(mod.Info.Hotkeys, hotkey => "{\"keys\":" + Str(hotkey.Keys) + ",\"en\":" + Str(hotkey.Label.English) + ",\"zh\":" + Str(hotkey.Label.Chinese) + "}"));
+        json.Append(",\"hotkeys\":").Append(List(mod.Info.Hotkeys, hotkey => "{\"keys\":" + Str(hotkey.Keys) + "," + Pair(hotkey.Label) + "}"));
         json.Append(",\"settings\":").Append(List(settings, SettingJson));
 
         return json.Append('}').ToString();
@@ -278,6 +282,9 @@ public static class PageScript
 
     private static string Text(BilingualText? text) => text == null ? "null" : "{\"en\":" + Str(text.English) + ",\"zh\":" + Str(text.Chinese) + "}";
 
+    /// <summary>Whether a translation has words for the Mods screen. The page then hides its language switch.</summary>
+    private static bool IsTranslated() => PageTexts.Lines.Any(line => Translation.Find(line.Phrase.En) != null);
+
     private static string SettingJson(Setting setting)
     {
         var json = new StringBuilder("{");
@@ -285,8 +292,7 @@ public static class PageScript
         json.Append("\"section\":").Append(Str(setting.Id.Section));
         json.Append(",\"key\":").Append(Str(setting.Id.Key));
         json.Append(",\"label\":").Append(Str(setting.Label));
-        json.Append(",\"en\":").Append(Str(setting.Description.English));
-        json.Append(",\"zh\":").Append(Str(setting.Description.Chinese));
+        json.Append(',').Append(Pair(setting.Description));
         json.Append(",\"default\":").Append(Str(setting.Default));
         json.Append(",\"current\":").Append(Str(setting.Current));
         json.Append(",\"atStart\":").Append(Str(setting.AtStart));
@@ -297,11 +303,7 @@ public static class PageScript
         json.Append(",\"world\":").Append(setting.World is { } world ? "{\"set\":" + Bool(world.IsSet) + ",\"global\":" + Str(world.Global) + "}" : "null");
         AppendKind(json, setting.Kind);
 
-        // One name per option, null where the mod gave none, so the page keeps the option itself.
-        if (setting.Kind is SettingKind.Choice choice && setting.ChoiceZh.Count > 0)
-        {
-            json.Append(",\"optionsZh\":").Append(List(choice.Options, option => setting.ChoiceZh.TryGetValue(option, out var name) ? Str(name) : "null"));
-        }
+        if (setting.Kind is SettingKind.Choice choice) AppendNames(json, "options", choice.Options, setting.ChoiceZh);
 
         // One picture per option, null where the mod drew none; sent only when at least one option has one.
         if (setting.Kind is SettingKind.Choice pictured && pictured.Options.Any(setting.ChoicePreview.ContainsKey))
@@ -312,10 +314,7 @@ public static class PageScript
         if (setting.Kind is SettingKind.ItemList or SettingKind.ItemCounts or SettingKind.EntryList) AppendItemField(json, setting);
 
         // The entries come in their own call (Entries), only when they change, so a redraw does not resend them.
-        if (setting.Kind is SettingKind.EntryList { Choices: { } entryChoices })
-        {
-            json.Append(",\"choicesZh\":").Append(List(entryChoices, option => setting.ChoiceZh.TryGetValue(option, out var name) ? Str(name) : "null"));
-        }
+        if (setting.Kind is SettingKind.EntryList { Choices: { } entryChoices }) AppendNames(json, "choices", entryChoices, setting.ChoiceZh);
 
         if (setting.Kind is SettingKind.EntryList) json.Append(",\"catalog\":").Append(Str(EntriesId(setting.Id)));
 
@@ -335,7 +334,29 @@ public static class PageScript
         json.Append(",\"blankNote\":").Append(Text(answer.BlankNote));
     }
 
-    private static string Text(Description? text) => text == null ? "null" : "{\"en\":" + Str(text.English) + ",\"zh\":" + Str(text.Chinese) + "}";
+    private static string Text(Description? text) => text == null ? "null" : "{" + Pair(text) + "}";
+
+    /// <summary>The text as "en" and "zh". A translation's line for the English goes in both.</summary>
+    private static string Pair(Description text)
+    {
+        var shown = text.Translated();
+
+        return "\"en\":" + Str(shown.English) + ",\"zh\":" + Str(shown.Chinese);
+    }
+
+    /// <summary>
+    /// One name per option, null where there is none, so the page keeps the option itself: the mod's Chinese names, and
+    /// a translation's names in both languages. Each list is sent only when it names an option.
+    /// </summary>
+    private static void AppendNames(StringBuilder json, string field, IReadOnlyList<string> options, IReadOnlyDictionary<string, string> chinese)
+    {
+        var translated = options.Select(option => Translation.Find(option)).ToArray();
+        var zh = options.Select((option, i) => translated[i] ?? (chinese.TryGetValue(option, out var name) ? name : null)).ToArray();
+
+        if (translated.Any(name => name != null)) json.Append(",\"" + field + "En\":").Append(List(translated, StrOrNull));
+
+        if (zh.Any(name => name != null)) json.Append(",\"" + field + "Zh\":").Append(List(zh, StrOrNull));
+    }
 
     private static void AppendKind(StringBuilder json, SettingKind kind)
     {

@@ -61,7 +61,7 @@ internal sealed class GameModControls
 
         if (!ModManagerView.TryGetMod(key, out var mod) || mod == null) return GoneMod;
 
-        if (string.IsNullOrEmpty(mod.Id) || mod.State > GameModState.Disabled || !ModManagerView.HasToggle(mod)) return new BilingualText("This mod can't be turned on or off.", "这个 Mod 不能开关。");
+        if (string.IsNullOrEmpty(mod.Id) || mod.State > GameModState.Disabled || !ModManagerView.HasToggle(mod)) return Texts.Both(Texts.GameModNoSwitch);
 
         var store = ModUserStateStore.Load();
 
@@ -102,7 +102,7 @@ internal sealed class GameModControls
     {
         if (ScriptMod(key, out var mod) is { } refusal) return refusal;
 
-        if (!ModScriptConsent.CanConfirm(mod)) return new BilingualText("The game can't confirm this mod's scripts right now.", "游戏现在无法确认这个 Mod 的脚本。");
+        if (!ModScriptConsent.CanConfirm(mod)) return Texts.Both(Texts.GameCannotConfirm);
 
         if (!ModScriptConsent.Confirm(mod, out var error)) return Unsaved(error);
 
@@ -116,7 +116,7 @@ internal sealed class GameModControls
     {
         if (ScriptMod(key, out var mod) is { } refusal) return refusal;
 
-        if (!ModScriptConsent.CanReEnable(mod)) return new BilingualText("The game won't turn this mod's scripts back on right now.", "游戏现在无法重新启用这个 Mod 的脚本。");
+        if (!ModScriptConsent.CanReEnable(mod)) return Texts.Both(Texts.GameCannotReEnable);
 
         if (!ModScriptConsent.ReEnable(mod, out var error)) return Unsaved(error);
 
@@ -131,7 +131,7 @@ internal sealed class GameModControls
     /// </summary>
     public BilingualText? OpenSteam(ulong itemId, bool isDependency) => Run("open a Workshop item in Steam", () =>
     {
-        if (itemId == 0 || !WorkshopService.IsAvailable) return new BilingualText("Steam Workshop isn't available.", "Steam 创意工坊现在用不了。");
+        if (itemId == 0 || !WorkshopService.IsAvailable) return Texts.Both(Texts.NoWorkshop);
 
         if (isDependency || ModManagerView.IsDependencyItem(itemId) || !IsInstalled(itemId)) WorkshopService.OpenItemPage(itemId);
         else WorkshopService.OpenItemChangelog(itemId);
@@ -144,7 +144,7 @@ internal sealed class GameModControls
     {
         var folder = ModPaths.EnsureFolder(ModPaths.GetFolderPath());
 
-        return LocalFileOpener.TryOpenFolder(folder, out var error) ? null : new BilingualText("The folder didn't open: " + error, "文件夹打不开：" + error);
+        return LocalFileOpener.TryOpenFolder(folder, out var error) ? null : Texts.Both(Texts.FolderNotOpened, error);
     });
 
     /// <summary>
@@ -152,13 +152,13 @@ internal sealed class GameModControls
     /// its Mods page no longer sends canRestart, so the page shows QUIT GAME and only an old page asks for this.
     /// </summary>
     public BilingualText? Restart() => Run("restart the game", () =>
-        new BilingualText("The game can't restart itself. Quit, then start it again from Steam.", "游戏无法自动重启。请退出游戏，然后从 Steam 重新打开。"));
+        Texts.Both(Texts.NoRestart));
 
-    private static readonly BilingualText SettingsLocked = new("The game can't save its mod settings right now.", "游戏现在无法保存 Mod 设置。");
+    private static BilingualText SettingsLocked => Texts.Both(Texts.GameSettingsLocked);
 
-    private static readonly BilingualText GoneMod = new("That mod isn't in the game's list any more.", "游戏的列表里已经没有这个 Mod 了。");
+    private static BilingualText GoneMod => Texts.Both(Texts.GameModGone);
 
-    private static BilingualText Unsaved(string? error) => string.IsNullOrEmpty(error) ? new("The game didn't save it.", "游戏没有保存。") : new("The game didn't save it: " + error, "游戏没有保存：" + error);
+    private static BilingualText Unsaved(string? error) => string.IsNullOrEmpty(error) ? Texts.Both(Texts.GameNotSaved) : Texts.Both(Texts.GameNotSavedBecause, error);
 
     private static DateTime StampOf(string? path)
     {
@@ -188,7 +188,7 @@ internal sealed class GameModControls
         {
             _log("could not " + what + ": " + ex.Message);
 
-            return new BilingualText("Something went wrong: " + ex.Message, "出错了：" + ex.Message);
+            return Texts.Both(Texts.WentWrong, ex.Message);
         }
     }
 
@@ -198,11 +198,11 @@ internal sealed class GameModControls
 
         if (!CanSave()) return SettingsLocked;
 
-        if (!ModRuntime.ScriptsEnabled) return new BilingualText("The game has script mods turned off.", "游戏关掉了脚本 Mod。");
+        if (!ModRuntime.ScriptsEnabled) return Texts.Both(Texts.GameScriptsOff);
 
         if (!ModManagerView.TryGetMod(key, out var found) || found == null) return GoneMod;
 
-        if (ModManagerView.IsScriptHeld(found)) return new BilingualText("The game is holding this mod's scripts back.", "游戏暂时不让这个 Mod 的脚本运行。");
+        if (ModManagerView.IsScriptHeld(found)) return Texts.Both(Texts.GameScriptsHeld);
 
         mod = found;
 

@@ -205,7 +205,5 @@ public static class ZipPlan
 /// <summary>What the startup toast says when updates were found.</summary>
 public static class UpdateToast
 {
-    public static BilingualText Text(int count) => count == 1
-        ? new BilingualText("1 mod has an update. Click to see it.", "1 个模组有更新。点击查看。")
-        : new BilingualText(count + " mods have updates. Click to see them.", count + " 个模组有更新。点击查看。");
+    public static BilingualText Text(int count) => Texts.Both(Texts.UpdatesFound, count);
 }

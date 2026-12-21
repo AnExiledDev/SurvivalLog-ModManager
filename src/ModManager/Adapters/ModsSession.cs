@@ -338,7 +338,7 @@ internal sealed class ModsSession
                 RefreshOpen();
                 break;
             case PageCommand.BrowseUndo browseUndo:
-                ShowAfter(_installer.UndoNew(browseUndo.Guid) is { } undoProblem ? new ModNote(browseUndo.Guid, true, new BilingualText("Could not take it out: " + undoProblem + ".", "无法移除：" + undoProblem + "。")) : null);
+                ShowAfter(_installer.UndoNew(browseUndo.Guid) is { } undoProblem ? new ModNote(browseUndo.Guid, true, Texts.Both(Texts.BrowseUndoFailed, undoProblem)) : null);
                 break;
             case PageCommand.AskAuthor ask:
                 AskTheAuthor(ask.NexusId);
@@ -460,7 +460,7 @@ internal sealed class ModsSession
         var text = UpdateToast.Text(count);
         var isChinese = GameLanguage.IsChinese();
 
-        Toasts.Show(new ToastRequest("Mod Manager", isChinese ? "模组更新" : "Mod updates")
+        Toasts.Show(new ToastRequest("Mod Manager", Texts.UpdatesTitle.Pick(isChinese))
         {
             Body = isChinese ? text.Chinese : text.English,
             OnClick = () => OpenScreen(UpdatesFilter),
@@ -475,7 +475,7 @@ internal sealed class ModsSession
 
         var isChinese = GameLanguage.IsChinese();
 
-        Toasts.Show(new ToastRequest("Mod Manager", isChinese ? "创意工坊模组" : "Workshop mods")
+        Toasts.Show(new ToastRequest("Mod Manager", Texts.WorkshopTitle.Pick(isChinese))
         {
             Body = isChinese ? text.Chinese : text.English,
             OnClick = () => OpenScreen(WorkshopTab),

@@ -480,6 +480,7 @@ public sealed class ProfilesTests
 
         engine.Execute(Resource("ModManager.Tests.PageFake.js"));
         engine.Execute(ItemFieldPageTests.StandIns);
+        engine.Execute(Resource("ExiledToolkit.text.js"));
         engine.Execute(Resource("ModManager.page.js"));
         engine.Execute(PageScript.Open(new ModsView(new[] { Loaded("a", "1.0", true) }, Array.Empty<string>(), false, "F10") { Profiles = profiles }));
         engine.Execute("function pf(name, profile) { return el('SPAN', [], { act: name, pf: profile }, { '[data-act]': { dataset: { act: name, pf: profile } } }); }");

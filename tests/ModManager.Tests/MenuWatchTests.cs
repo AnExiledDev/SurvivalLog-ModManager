@@ -47,8 +47,8 @@ public class MenuWatchTests
     [Fact]
     public void The_button_is_called_Mods()
     {
-        Assert.Equal("Mods", ModsButtonLabel.English);
-        Assert.Equal("模组", ModsButtonLabel.Chinese);
+        Assert.Equal("Mods", Texts.ModsButton.En);
+        Assert.Equal("模组", Texts.ModsButton.Zh);
     }
 
     private static Engine Page()
@@ -57,6 +57,7 @@ public class MenuWatchTests
 
         engine.Execute(Resource("ModManager.Tests.PageFake.js"));
         engine.Execute(Frames);
+        engine.Execute(Resource("ExiledToolkit.text.js"));
         engine.Execute(Resource("ModManager.page.js"));
 
         return engine;

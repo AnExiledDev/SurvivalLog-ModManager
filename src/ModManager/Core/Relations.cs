@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace ModManager.Core;
 
@@ -114,35 +115,17 @@ public static class NeedsNotes
 {
     public static BilingualText TurnedOn(IReadOnlyList<string> turnedOn, IReadOnlyList<string> missing, IReadOnlyList<string> failed, IReadOnlyList<string> wrongVersion)
     {
-        var english = new List<string>();
-        var chinese = new List<string>();
+        if (turnedOn.Count + failed.Count + missing.Count + wrongVersion.Count == 0) return Texts.Both(Texts.NeedsAllOn);
 
-        if (turnedOn.Count > 0)
+        return Texts.Both(isChinese => JoinTexts.Sentences(isChinese, new[]
         {
-            english.Add("On from the next start: " + string.Join(", ", turnedOn) + ".");
-            chinese.Add("下次启动时开启：" + string.Join("、", turnedOn) + "。");
-        }
-
-        if (failed.Count > 0)
-        {
-            english.Add("Could not turn on: " + string.Join(", ", failed) + ".");
-            chinese.Add("无法开启：" + string.Join("、", failed) + "。");
-        }
-
-        if (missing.Count > 0)
-        {
-            english.Add("Not installed, so install these yourself: " + string.Join(", ", missing) + ".");
-            chinese.Add("未安装，请自行安装：" + string.Join("、", missing) + "。");
-        }
-
-        if (wrongVersion.Count > 0)
-        {
-            english.Add("Wrong version, so install one that fits: " + string.Join(", ", wrongVersion) + ".");
-            chinese.Add("版本不符，请安装符合要求的版本：" + string.Join("、", wrongVersion) + "。");
-        }
-
-        if (english.Count == 0) return new BilingualText("Everything it needs is already on.", "它需要的模组都已开启。");
-
-        return new BilingualText(string.Join(" ", english), string.Join("", chinese));
+            Listed(isChinese, Texts.NeedsOn, turnedOn),
+            Listed(isChinese, Texts.NeedsFailed, failed),
+            Listed(isChinese, Texts.NeedsMissing, missing),
+            Listed(isChinese, Texts.NeedsWrongVersion, wrongVersion),
+        }));
     }
+
+    /// <summary>The line with the mods listed in it, or nothing when there are none.</summary>
+    private static string Listed(bool isChinese, Phrase line, IReadOnlyList<string> names) => names.Count == 0 ? "" : line.Say(isChinese, JoinTexts.List(isChinese, names));
 }

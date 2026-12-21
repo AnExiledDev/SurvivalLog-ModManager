@@ -25,7 +25,7 @@ public class SwitchNotesTests
         var note = SwitchNotes.Moved(true, false, new[] { "Child A", "Child B" });
 
         Assert.Contains("Child A, Child B", note.English);
-        Assert.Contains("Child A, Child B", note.Chinese);
+        Assert.Contains("Child A、Child B", note.Chinese);
         Assert.DoesNotContain("will not start", SwitchNotes.Moved(true, false, Array.Empty<string>()).English);
     }
 }

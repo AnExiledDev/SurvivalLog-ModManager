@@ -6,8 +6,6 @@ namespace ModManager.Adapters;
 /// <summary>Writes one value through the plugin's ConfigFile, so the plugin's own change handlers run and the .cfg is saved.</summary>
 internal static class ConfigWriter
 {
-    private static readonly BilingualText NotSaved = new("Could not save this value. The log has the reason.", "无法保存此值，原因见日志。");
-
     /// <summary>Null when the value was written; otherwise a warning to show under the setting.</summary>
     public static SettingNote? Write(PluginCatalog catalog, Setting setting, string value, Action<string> log)
     {
@@ -41,7 +39,7 @@ internal static class ConfigWriter
     {
         log("could not set " + id + ": " + reason);
 
-        return new SettingNote(id, true, NotSaved);
+        return new SettingNote(id, true, Texts.Both(Texts.ValueNotSaved));
     }
 
     private static SettingNote Failed(Setting setting, string reason, Action<string> log) => Failed(setting.Id, reason, log);
