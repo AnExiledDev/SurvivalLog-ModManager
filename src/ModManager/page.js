@@ -2620,7 +2620,7 @@
     return entries.map(e => (hasValue(s) ? e.id + ':' + e.count : e.id)).join(',');
   }
 
-  const lineText = (s, entries) => entries.map(e => (hasValue(s) ? e.id + ':' + e.count : e.id)).join(', ');
+  const lineText = (s, entries) => entries.map(e => (hasValue(s) ? e.id + ':' + e.count : e.id)).join(', '); // text-rules: item ids for a config line the player edits as text
   const isAuto = (m, s) => s.auto && valueNow(m, s) === '';
   const valueNow = (m, s) => (state.drafts[settingId(m, s)] !== undefined ? state.drafts[settingId(m, s)] : s.current);
 
