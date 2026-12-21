@@ -107,9 +107,9 @@ Settings live in `BepInEx\config\com.dev.survivallog.modmanager.cfg`, created th
 
 ## Troubleshooting
 
-Tested on Survival Log 1.2.24402 with BepInEx `6.0.0-be.788`.
+Tested on Survival Log 1.2.24510 with BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Mod Manager 0.22.0 started`. If it is missing, check that Exiled's Toolkit 0.38.0 or newer is installed: BepInEx does not load Mod Manager without it.
+Check `BepInEx\LogOutput.log` for a line like `===== Mod Manager 0.22.2 started`. If it is missing, check that Exiled's Toolkit 0.38.0 or newer is installed: BepInEx does not load Mod Manager without it.
 
 - Every setting the screen changes is logged as `set <mod>/<section>/<key> from <old> to <new>`, and every DLL it moves as `turned off <mod> from the next start: moved <from> to <to>`.
 - Update checks log `checking GitHub for updates of <n> repositories`, then `latest release of <owner/repository>: <tag>` for each one, or the reason it could not be checked.
