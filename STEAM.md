@@ -14,7 +14,7 @@ Description (Steam BBCode):
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.38.0 or later.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put Mod Manager itself in the game. The guide shows how. Once it's in, it installs the other BepInEx mods you subscribe to.[/*]
-[*]Made for Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Mod Manager adds a Mods screen to Survival Log. See every BepInEx mod you have, whether it loaded, and change its settings without opening a .cfg file. Open it with the Mods button in the Esc menu or on the title screen.
@@ -53,7 +53,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\mod-manager.log.
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.38.0 或更高版本。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把 Mod Manager 本身装进游戏，教程里有做法。装好以后，它会自动安装你订阅的其他 BepInEx 模组。[/*]
-[*]适用于 Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 Mod Manager 为 Survival Log 加入一个模组界面。查看你安装的每个 BepInEx 模组、是否已加载，并直接修改设置，不用打开 .cfg 文件。点击 Esc 菜单或标题画面中的「模组」按钮即可打开。
