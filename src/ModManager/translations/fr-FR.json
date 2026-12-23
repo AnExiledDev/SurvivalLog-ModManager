@@ -1,0 +1,4090 @@
+{
+  "format": 1,
+  "language": "fr-FR",
+  "name": "Français",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "ModManager.PageTexts.Lines.loaded": {
+      "en": "LOADED",
+      "zh": "已加载",
+      "text": "CHARGÉS"
+    },
+    "ModManager.PageTexts.Lines.settings": {
+      "en": "SETTINGS",
+      "zh": "项设置",
+      "text": "PARAMÈTRES"
+    },
+    "ModManager.PageTexts.Lines.toggle": {
+      "en": "toggle",
+      "zh": "切换",
+      "text": "basculer"
+    },
+    "ModManager.PageTexts.Lines.close": {
+      "en": "close",
+      "zh": "关闭",
+      "text": "fermer"
+    },
+    "ModManager.PageTexts.Lines.search": {
+      "en": "SEARCH EVERY SETTING",
+      "zh": "搜索所有设置",
+      "text": "RECHERCHER DANS TOUS LES PARAMÈTRES"
+    },
+    "ModManager.PageTexts.Lines.all": {
+      "en": "All",
+      "zh": "全部",
+      "text": "Tous"
+    },
+    "ModManager.PageTexts.Lines.changed": {
+      "en": "Changed",
+      "zh": "已修改",
+      "text": "Modifiés"
+    },
+    "ModManager.PageTexts.Lines.groupLoaded": {
+      "en": "Loaded",
+      "zh": "已加载",
+      "text": "Chargés"
+    },
+    "ModManager.PageTexts.Lines.groupNotLoaded": {
+      "en": "Not loaded",
+      "zh": "未加载",
+      "text": "Non chargés"
+    },
+    "ModManager.PageTexts.Lines.problems": {
+      "en": "Problems",
+      "zh": "问题",
+      "text": "Problèmes"
+    },
+    "ModManager.PageTexts.Lines.nothing": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Rien"
+    },
+    "ModManager.PageTexts.Lines.noModMatches": {
+      "en": "No mod matches.",
+      "zh": "没有匹配的模组。",
+      "text": "Aucun mod ne correspond."
+    },
+    "ModManager.PageTexts.Lines.tryAnother": {
+      "en": "Try another word.",
+      "zh": "换个词试试。",
+      "text": "Essayez un autre mot."
+    },
+    "ModManager.PageTexts.Lines.noSettings": {
+      "en": "no settings",
+      "zh": "无设置",
+      "text": "aucun paramètre"
+    },
+    "ModManager.PageTexts.Lines.notLoadedSub": {
+      "en": "not loaded",
+      "zh": "未加载",
+      "text": "non chargé"
+    },
+    "ModManager.PageTexts.Lines.settingsMatch": {
+      "en": "SETTINGS MATCH \"{0}\"",
+      "zh": "项设置匹配「{0}」",
+      "text": "PARAMÈTRES CORRESPONDANT À « {0} »"
+    },
+    "ModManager.PageTexts.Lines.statusNotLoaded": {
+      "en": "NOT LOADED",
+      "zh": "未加载",
+      "text": "NON CHARGÉ"
+    },
+    "ModManager.PageTexts.Lines.sinceStart": {
+      "en": "since the game started",
+      "zh": "自游戏启动起",
+      "text": "depuis le lancement du jeu"
+    },
+    "ModManager.PageTexts.Lines.found": {
+      "en": "Settings found in its BepInEx config.",
+      "zh": "设置读取自它的 BepInEx 配置。",
+      "text": "Paramètres trouvés dans sa config BepInEx."
+    },
+    "ModManager.PageTexts.Lines.foundNone": {
+      "en": "This mod has no settings to show.",
+      "zh": "这个模组没有可显示的设置。",
+      "text": "Ce mod n'a aucun paramètre à afficher."
+    },
+    "ModManager.PageTexts.Lines.openCfg": {
+      "en": "OPEN .CFG FOLDER",
+      "zh": "打开 .CFG 文件夹",
+      "text": "OUVRIR LE DOSSIER .CFG"
+    },
+    "ModManager.PageTexts.Lines.resetAll": {
+      "en": "RESET ALL TO DEFAULT",
+      "zh": "全部恢复默认",
+      "text": "TOUT RÉTABLIR PAR DÉFAUT"
+    },
+    "ModManager.PageTexts.Lines.notLoadedTitle": {
+      "en": "Not loaded.",
+      "zh": "未加载。",
+      "text": "Non chargé."
+    },
+    "ModManager.PageTexts.Lines.notLoadedBody": {
+      "en": "BepInEx found this mod but did not start it, so its settings cannot be shown. The BepInEx log says why.",
+      "zh": "BepInEx 找到了这个模组，但没有启动它，所以无法显示它的设置。原因见 BepInEx 日志。",
+      "text": "BepInEx a trouvé ce mod mais ne l'a pas lancé, donc ses paramètres ne peuvent pas s'afficher. Le journal de BepInEx dit pourquoi."
+    },
+    "ModManager.PageTexts.Lines.noSettingsTitle": {
+      "en": "NO SETTINGS",
+      "zh": "无设置",
+      "text": "AUCUN PARAMÈTRE"
+    },
+    "ModManager.PageTexts.Lines.noSettingsBody": {
+      "en": "This mod has nothing to set.",
+      "zh": "这个模组没有可以设置的内容。",
+      "text": "Ce mod n'a rien à régler."
+    },
+    "ModManager.PageTexts.Lines.mayRestart": {
+      "en": "MAY NEED RESTART",
+      "zh": "可能需要重启",
+      "text": "REDÉMARRAGE POSSIBLE"
+    },
+    "ModManager.PageTexts.Lines.resetTo": {
+      "en": "Reset to {0}",
+      "zh": "恢复为 {0}",
+      "text": "Rétablir {0}"
+    },
+    "ModManager.PageTexts.Lines.pressKey": {
+      "en": "PRESS A KEY",
+      "zh": "请按一个键",
+      "text": "APPUYEZ SUR UNE TOUCHE"
+    },
+    "ModManager.PageTexts.Lines.none": {
+      "en": "None",
+      "zh": "无",
+      "text": "Aucune"
+    },
+    "ModManager.PageTexts.Lines.alsoUsed": {
+      "en": "Also used by {0}.",
+      "zh": "也被 {0} 使用。",
+      "text": "Aussi utilisée par {0}."
+    },
+    "ModManager.PageTexts.Lines.readOnly": {
+      "en": "Read only",
+      "zh": "只读",
+      "text": "Lecture seule"
+    },
+    "ModManager.PageTexts.Lines.gameKey": {
+      "en": "the game ({0})",
+      "zh": "游戏（{0}）",
+      "text": "le jeu ({0})"
+    },
+    "ModManager.PageTexts.Lines.worldSet": {
+      "en": "This world keeps its own value. Every other world uses {0}.",
+      "zh": "这个存档使用自己的值。其他存档使用 {0}。",
+      "text": "Ce monde garde sa propre valeur. Tous les autres mondes utilisent {0}."
+    },
+    "ModManager.PageTexts.Lines.worldGlobal": {
+      "en": "Changes here are for every world.",
+      "zh": "这里的改动对所有存档生效。",
+      "text": "Les changements ici valent pour tous les mondes."
+    },
+    "ModManager.PageTexts.Lines.useGlobal": {
+      "en": "USE GLOBAL",
+      "zh": "使用全局",
+      "text": "VALEUR COMMUNE"
+    },
+    "ModManager.PageTexts.Lines.keepWorld": {
+      "en": "THIS WORLD ONLY",
+      "zh": "仅限这个存档",
+      "text": "CE MONDE SEULEMENT"
+    },
+    "ModManager.PageTexts.Lines.footerNone": {
+      "en": "No changes this session. Everything saves the moment you change it.",
+      "zh": "本次没有修改。每项设置一改就会保存。",
+      "text": "Aucun changement pendant cette session. Tout est enregistré dès que vous le changez."
+    },
+    "ModManager.PageTexts.Lines.footerRestartHint": {
+      "en": "Some only apply after a restart, and those are marked.",
+      "zh": "其中有些需要重启游戏才会生效，这些设置旁有标记。",
+      "text": "Certains ne s'appliquent qu'après un redémarrage, et ils sont signalés."
+    },
+    "ModManager.PageTexts.Lines.groupOff": {
+      "en": "Off",
+      "zh": "已关闭",
+      "text": "Désactivé"
+    },
+    "ModManager.PageTexts.Lines.offSub": {
+      "en": "off",
+      "zh": "已关闭",
+      "text": "désactivé"
+    },
+    "ModManager.PageTexts.Lines.statusOff": {
+      "en": "OFF",
+      "zh": "已关闭",
+      "text": "DÉSACTIVÉ"
+    },
+    "ModManager.PageTexts.Lines.statusRequired": {
+      "en": "REQUIRED",
+      "zh": "必需",
+      "text": "REQUIS"
+    },
+    "ModManager.PageTexts.Lines.pipRestart": {
+      "en": "RESTART",
+      "zh": "重启",
+      "text": "REDÉMARRAGE"
+    },
+    "ModManager.PageTexts.Lines.offNext": {
+      "en": "off from the next start",
+      "zh": "下次启动时关闭",
+      "text": "désactivé au prochain lancement"
+    },
+    "ModManager.PageTexts.Lines.onNext": {
+      "en": "on from the next start",
+      "zh": "下次启动时开启",
+      "text": "activé au prochain lancement"
+    },
+    "ModManager.PageTexts.Lines.lockedSelf": {
+      "en": "this is the Mod Manager",
+      "zh": "这就是模组管理器",
+      "text": "c'est le Gestionnaire de mods"
+    },
+    "ModManager.PageTexts.Lines.lockedNeeded": {
+      "en": "the Mod Manager needs it",
+      "zh": "模组管理器需要它",
+      "text": "le Gestionnaire de mods en a besoin"
+    },
+    "ModManager.PageTexts.Lines.cannotMove": {
+      "en": "its DLL is outside the plugins folder",
+      "zh": "它的 DLL 不在 plugins 文件夹中",
+      "text": "sa DLL est hors du dossier plugins"
+    },
+    "ModManager.PageTexts.Lines.heldUntilRestart": {
+      "en": "its files change at the next start, so restart first",
+      "zh": "它的文件将在下次启动时更换，请先重启游戏",
+      "text": "ses fichiers changent au prochain lancement, redémarrez d'abord"
+    },
+    "ModManager.PageTexts.Lines.byAuthor": {
+      "en": "by {0}",
+      "zh": "作者 {0}",
+      "text": "par {0}"
+    },
+    "ModManager.PageTexts.Lines.neededBy": {
+      "en": "Needed by {0}",
+      "zh": "被以下模组需要：{0}",
+      "text": "Requis par {0}"
+    },
+    "ModManager.PageTexts.Lines.linkNexus": {
+      "en": "NEXUS",
+      "zh": "NEXUS",
+      "text": "NEXUS"
+    },
+    "ModManager.PageTexts.Lines.linkGithub": {
+      "en": "GITHUB",
+      "zh": "GITHUB",
+      "text": "GITHUB"
+    },
+    "ModManager.PageTexts.Lines.linkWebsite": {
+      "en": "WEBSITE",
+      "zh": "网站",
+      "text": "SITE WEB"
+    },
+    "ModManager.PageTexts.Lines.offTitle": {
+      "en": "Turned off.",
+      "zh": "已关闭。",
+      "text": "Désactivé."
+    },
+    "ModManager.PageTexts.Lines.offBody": {
+      "en": "Its DLL is in a folder BepInEx skips, so it did not start and its settings cannot be shown. Its settings file is kept.",
+      "zh": "它的 DLL 在 BepInEx 会跳过的文件夹中，所以没有启动，也无法显示设置。它的设置文件会保留。",
+      "text": "Sa DLL est dans un dossier que BepInEx ignore, donc il ne s'est pas lancé et ses paramètres ne peuvent pas s'afficher. Son fichier de paramètres est gardé."
+    },
+    "ModManager.PageTexts.Lines.pendingOffTitle": {
+      "en": "Off from the next start.",
+      "zh": "下次启动时关闭。",
+      "text": "Désactivé au prochain lancement."
+    },
+    "ModManager.PageTexts.Lines.pendingOffBody": {
+      "en": "It keeps running until you restart the game.",
+      "zh": "在重启游戏之前它会继续运行。",
+      "text": "Il continue de tourner jusqu'au redémarrage du jeu."
+    },
+    "ModManager.PageTexts.Lines.pendingOnTitle": {
+      "en": "On from the next start.",
+      "zh": "下次启动时开启。",
+      "text": "Activé au prochain lancement."
+    },
+    "ModManager.PageTexts.Lines.pendingOnBody": {
+      "en": "Restart the game to start it.",
+      "zh": "重启游戏后它就会启动。",
+      "text": "Redémarrez le jeu pour le lancer."
+    },
+    "ModManager.PageTexts.Lines.alsoStops": {
+      "en": "These need it and will not start either: {0}.",
+      "zh": "以下模组需要它，也不会启动：{0}。",
+      "text": "Ceux-ci en ont besoin et ne se lanceront pas non plus : {0}."
+    },
+    "ModManager.PageTexts.Lines.updates": {
+      "en": "Updates",
+      "zh": "可更新",
+      "text": "Mises à jour"
+    },
+    "ModManager.PageTexts.Lines.pipUpdate": {
+      "en": "UPDATE",
+      "zh": "更新",
+      "text": "MISE À JOUR"
+    },
+    "ModManager.PageTexts.Lines.getUpdate": {
+      "en": "GET UPDATE",
+      "zh": "获取更新",
+      "text": "OBTENIR LA MISE À JOUR"
+    },
+    "ModManager.PageTexts.Lines.updateTitle": {
+      "en": "Version {0} is out.",
+      "zh": "新版本 {0} 已发布。",
+      "text": "La version {0} est sortie."
+    },
+    "ModManager.PageTexts.Lines.updateBody": {
+      "en": "You have {0}.",
+      "zh": "你的版本是 {0}。",
+      "text": "Vous avez {0}."
+    },
+    "ModManager.PageTexts.Lines.updChecking": {
+      "en": "checking for updates",
+      "zh": "正在检查更新",
+      "text": "recherche de mises à jour"
+    },
+    "ModManager.PageTexts.Lines.updCurrent": {
+      "en": "up to date",
+      "zh": "已是最新",
+      "text": "à jour"
+    },
+    "ModManager.PageTexts.Lines.updNoReleases": {
+      "en": "no releases on GitHub yet",
+      "zh": "GitHub 上还没有发布版本",
+      "text": "pas encore de version sur GitHub"
+    },
+    "ModManager.PageTexts.Lines.updFailed": {
+      "en": "could not check for updates",
+      "zh": "无法检查更新",
+      "text": "impossible de vérifier les mises à jour"
+    },
+    "ModManager.PageTexts.Lines.updUnreadable": {
+      "en": "latest release {0}",
+      "zh": "最新发布 {0}",
+      "text": "dernière version {0}"
+    },
+    "ModManager.PageTexts.Lines.whatsNew": {
+      "en": "WHAT'S NEW",
+      "zh": "更新内容",
+      "text": "NOUVEAUTÉS"
+    },
+    "ModManager.PageTexts.Lines.notesLoading": {
+      "en": "Loading the release notes.",
+      "zh": "正在加载更新说明。",
+      "text": "Chargement des notes de version."
+    },
+    "ModManager.PageTexts.Lines.notesEmpty": {
+      "en": "The releases since yours have no notes.",
+      "zh": "你的版本之后的发布都没有更新说明。",
+      "text": "Les versions sorties depuis la vôtre n'ont pas de notes."
+    },
+    "ModManager.PageTexts.Lines.notesBusy": {
+      "en": "GitHub is busy for now (it limits how often anyone without an account can ask). The release page has the notes.",
+      "zh": "GitHub 暂时繁忙（它限制了未登录时的查询次数）。发布页面上有更新说明。",
+      "text": "GitHub est occupé pour l'instant (il limite la fréquence des demandes sans compte). La page de la version a les notes."
+    },
+    "ModManager.PageTexts.Lines.notesFailed": {
+      "en": "Could not load the release notes. The release page has them.",
+      "zh": "无法加载更新说明。发布页面上有。",
+      "text": "Impossible de charger les notes de version. La page de la version les a."
+    },
+    "ModManager.PageTexts.Lines.linkIssues": {
+      "en": "REPORT A PROBLEM",
+      "zh": "反馈问题",
+      "text": "SIGNALER UN PROBLÈME"
+    },
+    "ModManager.PageTexts.Lines.groupLibraries": {
+      "en": "Libraries",
+      "zh": "前置库",
+      "text": "Bibliothèques"
+    },
+    "ModManager.PageTexts.Lines.library": {
+      "en": "LIBRARY",
+      "zh": "前置库",
+      "text": "BIBLIOTHÈQUE"
+    },
+    "ModManager.PageTexts.Lines.needsRestart": {
+      "en": "NEEDS RESTART",
+      "zh": "需要重启",
+      "text": "REDÉMARRAGE NÉCESSAIRE"
+    },
+    "ModManager.PageTexts.Lines.categories.Gameplay": {
+      "en": "Gameplay",
+      "zh": "玩法",
+      "text": "Gameplay"
+    },
+    "ModManager.PageTexts.Lines.categories.Balance": {
+      "en": "Balance",
+      "zh": "平衡",
+      "text": "Équilibrage"
+    },
+    "ModManager.PageTexts.Lines.categories.QualityOfLife": {
+      "en": "Quality of life",
+      "zh": "便利",
+      "text": "Confort"
+    },
+    "ModManager.PageTexts.Lines.categories.Interface": {
+      "en": "Interface",
+      "zh": "界面",
+      "text": "Interface"
+    },
+    "ModManager.PageTexts.Lines.categories.Visuals": {
+      "en": "Visuals",
+      "zh": "画面",
+      "text": "Visuels"
+    },
+    "ModManager.PageTexts.Lines.categories.Audio": {
+      "en": "Audio",
+      "zh": "音频",
+      "text": "Audio"
+    },
+    "ModManager.PageTexts.Lines.categories.Cheats": {
+      "en": "Cheats",
+      "zh": "作弊",
+      "text": "Triches"
+    },
+    "ModManager.PageTexts.Lines.categories.Tools": {
+      "en": "Tools",
+      "zh": "工具",
+      "text": "Outils"
+    },
+    "ModManager.PageTexts.Lines.pipUntested": {
+      "en": "VERSION",
+      "zh": "版本",
+      "text": "VERSION"
+    },
+    "ModManager.PageTexts.Lines.untestedTitle": {
+      "en": "Not checked on this game version yet.",
+      "zh": "尚未在此游戏版本上验证。",
+      "text": "Pas encore vérifié sur cette version du jeu."
+    },
+    "ModManager.PageTexts.Lines.untestedBody": {
+      "en": "It is known to work on {0}. It may still work.",
+      "zh": "已知可在 {0} 上运行。它可能仍可正常运行。",
+      "text": "On sait qu'il marche avec {0}. Il peut quand même marcher."
+    },
+    "ModManager.PageTexts.Lines.untestedBodyGame": {
+      "en": "It is known to work on {0}, and this game is {1}. It may still work.",
+      "zh": "已知可在 {0} 上运行，当前游戏是 {1}。它可能仍可正常运行。",
+      "text": "On sait qu'il marche avec {0}, et ce jeu est en version {1}. Il peut quand même marcher."
+    },
+    "ModManager.PageTexts.Lines.untestedErrorsTitle": {
+      "en": "May need an update for this game version.",
+      "zh": "可能需要为此游戏版本更新。",
+      "text": "Peut avoir besoin d'une mise à jour pour cette version du jeu."
+    },
+    "ModManager.PageTexts.Lines.untestedErrorsBody": {
+      "en": "It is known to work on {0}. It logged errors this session.",
+      "zh": "已知可在 {0} 上运行。本次运行中它记录了错误。",
+      "text": "On sait qu'il marche avec {0}. Il a enregistré des erreurs pendant cette session."
+    },
+    "ModManager.PageTexts.Lines.untestedErrorsBodyGame": {
+      "en": "It is known to work on {0}, and this game is {1}. It logged errors this session.",
+      "zh": "已知可在 {0} 上运行，当前游戏是 {1}。本次运行中它记录了错误。",
+      "text": "On sait qu'il marche avec {0}, et ce jeu est en version {1}. Il a enregistré des erreurs pendant cette session."
+    },
+    "ModManager.PageTexts.Lines.relNeeds": {
+      "en": "NEEDS",
+      "zh": "需要",
+      "text": "REQUIERT"
+    },
+    "ModManager.PageTexts.Lines.relWorksWith": {
+      "en": "WORKS WITH (OPTIONAL)",
+      "zh": "可配合（可选）",
+      "text": "FONCTIONNE AVEC (FACULTATIF)"
+    },
+    "ModManager.PageTexts.Lines.relNot": {
+      "en": "DOES NOT WORK WITH",
+      "zh": "不兼容",
+      "text": "NE FONCTIONNE PAS AVEC"
+    },
+    "ModManager.PageTexts.Lines.relNeededBy": {
+      "en": "NEEDED BY",
+      "zh": "被这些模组需要",
+      "text": "REQUIS PAR"
+    },
+    "ModManager.PageTexts.Lines.relUsedBy": {
+      "en": "USED BY (OPTIONAL)",
+      "zh": "可被这些模组使用（可选）",
+      "text": "UTILISÉ PAR (FACULTATIF)"
+    },
+    "ModManager.PageTexts.Lines.hasVersion": {
+      "en": "{0}, needs {1}",
+      "zh": "{0}，需要 {1}",
+      "text": "{0}, requiert {1}"
+    },
+    "ModManager.PageTexts.Lines.relStopsThem": {
+      "en": "Needs this mod, so it will not start while this one is off",
+      "zh": "它需要本模组，本模组关闭时它不会启动",
+      "text": "A besoin de ce mod, donc ne se lancera pas tant que celui-ci est désactivé"
+    },
+    "ModManager.PageTexts.Lines.relStatus.missing": {
+      "en": "not installed",
+      "zh": "未安装",
+      "text": "non installé"
+    },
+    "ModManager.PageTexts.Lines.relStatus.on": {
+      "en": "on",
+      "zh": "已开启",
+      "text": "activé"
+    },
+    "ModManager.PageTexts.Lines.relStatus.wrongVersion": {
+      "en": "wrong version",
+      "zh": "版本不符",
+      "text": "mauvaise version"
+    },
+    "ModManager.PageTexts.Lines.tabSettings": {
+      "en": "Settings",
+      "zh": "设置",
+      "text": "Paramètres"
+    },
+    "ModManager.PageTexts.Lines.tabConflicts": {
+      "en": "Conflicts",
+      "zh": "冲突",
+      "text": "Conflits"
+    },
+    "ModManager.PageTexts.Lines.tabChangelog": {
+      "en": "Changelog",
+      "zh": "更新日志",
+      "text": "Changements"
+    },
+    "ModManager.PageTexts.Lines.thisMod": {
+      "en": "This mod",
+      "zh": "本模组",
+      "text": "Ce mod"
+    },
+    "ModManager.PageTexts.Lines.tabErrors": {
+      "en": "Errors",
+      "zh": "错误",
+      "text": "Erreurs"
+    },
+    "ModManager.PageTexts.Lines.pipError": {
+      "en": "ERROR",
+      "zh": "错误",
+      "text": "ERREUR"
+    },
+    "ModManager.PageTexts.Lines.pipWarning": {
+      "en": "WARNING",
+      "zh": "警告",
+      "text": "AVERTISSEMENT"
+    },
+    "ModManager.PageTexts.Lines.errorsIntro": {
+      "en": "Warnings and errors this mod logged this session, newest first. COPY MOD LIST at the bottom puts them in a bug report, which helps the mod's author find the cause.",
+      "zh": "本模组在这次游戏中记录的警告和错误，最新的在前。底部的「复制模组列表」会把它们放进问题反馈，帮模组作者找到原因。",
+      "text": "Les avertissements et erreurs que ce mod a enregistrés pendant cette session, les plus récents d'abord. COPIER LA LISTE DES MODS en bas les met dans un rapport de bug, ce qui aide l'auteur du mod à trouver la cause."
+    },
+    "ModManager.PageTexts.Lines.loggedBy": {
+      "en": "logged by {0}",
+      "zh": "来源：{0}",
+      "text": "enregistré par {0}"
+    },
+    "ModManager.PageTexts.Lines.clashLine": {
+      "en": "It went through {0}, which these mods also patch:",
+      "zh": "它经过了 {0}，以下模组也修改了这段代码：",
+      "text": "Elle est passée par {0}, que ces mods modifient aussi :"
+    },
+    "ModManager.PageTexts.Lines.otherErrors": {
+      "en": "BepInEx and game errors",
+      "zh": "BepInEx 和游戏的错误",
+      "text": "Erreurs de BepInEx et du jeu"
+    },
+    "ModManager.PageTexts.Lines.otherErrorsIntro": {
+      "en": "Warnings and errors this session that no mod could be matched to: from BepInEx, the game itself, or a mod that logged without its name. COPY MOD LIST at the bottom puts them in a bug report.",
+      "zh": "这次游戏中无法对应到某个模组的警告和错误：来自 BepInEx、游戏本身，或没有写明名字的模组。底部的「复制模组列表」会把它们放进问题反馈。",
+      "text": "Les avertissements et erreurs de cette session qui n'ont pu être reliés à aucun mod : ils viennent de BepInEx, du jeu, ou d'un mod qui n'a pas donné son nom. COPIER LA LISTE DES MODS en bas les met dans un rapport de bug."
+    },
+    "ModManager.PageTexts.Lines.changelogNote": {
+      "en": "The published changelog. It can be ahead of the version you have.",
+      "zh": "这是已发布的更新日志，可能比你安装的版本更新。",
+      "text": "La liste des changements publiée. Elle peut être en avance sur votre version."
+    },
+    "ModManager.PageTexts.Lines.changelogLoading": {
+      "en": "Loading the changelog.",
+      "zh": "正在加载更新日志。",
+      "text": "Chargement de la liste des changements."
+    },
+    "ModManager.PageTexts.Lines.changelogEmpty": {
+      "en": "The changelog is empty.",
+      "zh": "更新日志是空的。",
+      "text": "La liste des changements est vide."
+    },
+    "ModManager.PageTexts.Lines.changelogFailed": {
+      "en": "Could not load the changelog. The CHANGELOG link above opens it in your browser.",
+      "zh": "无法加载更新日志。上方的「更新日志」链接可以在浏览器中打开它。",
+      "text": "Impossible de charger la liste des changements. Le lien CHANGEMENTS au-dessus l'ouvre dans votre navigateur."
+    },
+    "ModManager.PageTexts.Lines.conflictsIntro": {
+      "en": "Other mods that patch the same game code as this one. This shows where to look when mods misbehave together, but it does not mean there is a problem. If two mods act up while both are on, try turning one off.",
+      "zh": "与本模组修改了相同游戏代码的其他模组。这只是模组一起出问题时的排查线索，不代表一定有问题。如果两个模组同时开启时出现异常，试着关闭其中一个。",
+      "text": "Les autres mods qui modifient le même code du jeu que celui-ci. Ça montre où regarder quand des mods se comportent mal ensemble, mais ça ne veut pas dire qu'il y a un problème. Si deux mods font des siennes quand ils sont tous les deux activés, essayez d'en désactiver un."
+    },
+    "ModManager.PageTexts.Lines.risk.likely": {
+      "en": "LIKELY TO CLASH",
+      "zh": "很可能冲突",
+      "text": "CONFLIT PROBABLE"
+    },
+    "ModManager.PageTexts.Lines.risk.may": {
+      "en": "MAY CLASH",
+      "zh": "可能冲突",
+      "text": "CONFLIT POSSIBLE"
+    },
+    "ModManager.PageTexts.Lines.risk.harmless": {
+      "en": "PROBABLY HARMLESS",
+      "zh": "大概无害",
+      "text": "SANS DOUTE SANS DANGER"
+    },
+    "ModManager.PageTexts.Lines.riskWhy.likely": {
+      "en": "Here one mod can cancel out what the other does. The line under each one says how.",
+      "zh": "在这里一个模组可能抵消另一个模组的修改。每处下方写明了原因。",
+      "text": "Ici, un mod peut annuler ce que fait l'autre. La ligne sous chacun dit comment."
+    },
+    "ModManager.PageTexts.Lines.riskWhy.may": {
+      "en": "They usually work together, but one may change what the other expects. The line under each one says how.",
+      "zh": "它们通常可以一起使用，但一方可能会改变另一方所预期的结果。每处下方写明了原因。",
+      "text": "Ils marchent en général ensemble, mais l'un peut changer ce que l'autre attend. La ligne sous chacun dit comment."
+    },
+    "ModManager.PageTexts.Lines.riskWhy.harmless": {
+      "en": "Neither mod can undo what the other does here. That rarely causes trouble.",
+      "zh": "在这里两个模组都无法抵消对方的修改，很少引起问题。",
+      "text": "Ici, aucun des deux ne peut défaire ce que fait l'autre. Ça pose rarement problème."
+    },
+    "ModManager.PageTexts.Lines.effect.before": {
+      "en": "runs before it",
+      "zh": "在它之前运行",
+      "text": "passe avant elle"
+    },
+    "ModManager.PageTexts.Lines.effect.after": {
+      "en": "runs after it",
+      "zh": "在它之后运行",
+      "text": "passe après elle"
+    },
+    "ModManager.PageTexts.Lines.effect.args": {
+      "en": "changes what it is given",
+      "zh": "修改它收到的参数",
+      "text": "change ce qu'elle reçoit"
+    },
+    "ModManager.PageTexts.Lines.effect.result": {
+      "en": "changes what it returns",
+      "zh": "修改它的返回值",
+      "text": "change ce qu'elle renvoie"
+    },
+    "ModManager.PageTexts.Lines.effect.skip": {
+      "en": "can skip it",
+      "zh": "可以跳过它",
+      "text": "peut la sauter"
+    },
+    "ModManager.PageTexts.Lines.effect.rewrite": {
+      "en": "changes the call to it",
+      "zh": "修改了对它的调用",
+      "text": "change son appel"
+    },
+    "ModManager.PageTexts.Lines.reason.bothResult": {
+      "en": "Both change what it returns. Only the last one to run counts, and that is {0}.",
+      "zh": "两者都修改它的返回值。只有最后运行的那个有效，也就是{0}。",
+      "text": "Les deux changent ce qu'elle renvoie. Seul le dernier à passer compte, et c'est {0}."
+    },
+    "ModManager.PageTexts.Lines.reason.bothRewrite": {
+      "en": "Both change the call to it, so the second may not find what it looks for.",
+      "zh": "两者都修改了对它的调用，后一个可能找不到它要找的内容。",
+      "text": "Les deux changent son appel, donc le second peut ne pas trouver ce qu'il cherche."
+    },
+    "ModManager.PageTexts.Lines.reason.skipRewrite": {
+      "en": "When one skips it, the other's change to the call never runs.",
+      "zh": "一方跳过它时，另一方对调用的修改就不会运行。",
+      "text": "Quand l'un la saute, le changement d'appel de l'autre ne s'exécute jamais."
+    },
+    "ModManager.PageTexts.Lines.reason.bothArgs": {
+      "en": "Both change what it is given. The changes add up, one after the other.",
+      "zh": "两者都修改它收到的参数，修改会依次叠加。",
+      "text": "Les deux changent ce qu'elle reçoit. Les changements s'ajoutent l'un après l'autre."
+    },
+    "ModManager.PageTexts.Lines.reason.skip": {
+      "en": "When one skips it, the other may be counting on it having run.",
+      "zh": "一方跳过它时，另一方可能依赖它已经运行过。",
+      "text": "Quand l'un la saute, l'autre compte peut-être sur le fait qu'elle a tourné."
+    },
+    "ModManager.PageTexts.Lines.reason.rewrite": {
+      "en": "One changes the call to it, and the other may count on the usual call.",
+      "zh": "一方修改了对它的调用，另一方可能依赖原本的调用。",
+      "text": "L'un change son appel, et l'autre compte peut-être sur l'appel habituel."
+    },
+    "ModManager.PageTexts.Lines.thisModInLine": {
+      "en": "this mod",
+      "zh": "本模组",
+      "text": "ce mod"
+    },
+    "ModManager.PageTexts.Lines.andMore": {
+      "en": "and {0} more",
+      "zh": "另外 {0} 处",
+      "text": "et {0} de plus"
+    },
+    "ModManager.PageTexts.Lines.claimsTitle": {
+      "en": "Change the same things",
+      "zh": "修改了相同的内容",
+      "text": "Changent les mêmes choses"
+    },
+    "ModManager.PageTexts.Lines.claimsWhy": {
+      "en": "These change the same game data or code as this one. The line under each one says what happens.",
+      "zh": "这些模组与本模组修改了相同的游戏数据或代码。每处下方写明了会发生什么。",
+      "text": "Ceux-ci changent les mêmes données ou le même code du jeu que celui-ci. La ligne sous chacun dit ce qui se passe."
+    },
+    "ModManager.PageTexts.Lines.unreportedMod": {
+      "en": "Unknown mod",
+      "zh": "未知模组",
+      "text": "Mod inconnu"
+    },
+    "ModManager.PageTexts.Lines.claimWhat.sameRow": {
+      "en": "same row",
+      "zh": "相同的行",
+      "text": "même ligne"
+    },
+    "ModManager.PageTexts.Lines.claimWhat.sameValue": {
+      "en": "same value",
+      "zh": "相同的数值",
+      "text": "même valeur"
+    },
+    "ModManager.PageTexts.Lines.claimWhat.bothHook": {
+      "en": "both hook it",
+      "zh": "都挂钩了它",
+      "text": "deux hooks"
+    },
+    "ModManager.PageTexts.Lines.claimWhat.hookAndPatch": {
+      "en": "hook and Harmony patch",
+      "zh": "挂钩与 Harmony 补丁",
+      "text": "hook et patch Harmony"
+    },
+    "ModManager.PageTexts.Lines.claimWhat.sameBytes": {
+      "en": "same code bytes",
+      "zh": "相同的代码字节",
+      "text": "mêmes octets de code"
+    },
+    "ModManager.PageTexts.Lines.claimWhat.bytesUnderHook": {
+      "en": "code under a hook",
+      "zh": "挂钩处的代码",
+      "text": "code sous un hook"
+    },
+    "ModManager.PageTexts.Lines.claimWhat.bothAdd": {
+      "en": "both add to it",
+      "zh": "都往里添加",
+      "text": "ajouts des deux"
+    },
+    "ModManager.PageTexts.Lines.claimWhat.setAfterAdded": {
+      "en": "replaced",
+      "zh": "被替换",
+      "text": "remplacé"
+    },
+    "ModManager.PageTexts.Lines.claimWhat.addedAfterSet": {
+      "en": "added later",
+      "zh": "之后添加",
+      "text": "ajouté ensuite"
+    },
+    "ModManager.PageTexts.Lines.claimWhat.writtenOver": {
+      "en": "written over",
+      "zh": "被改掉了",
+      "text": "écrasé"
+    },
+    "ModManager.PageTexts.Lines.claim.sameRow": {
+      "en": "Both add a row with this id. Only one of the two can be in the game.",
+      "zh": "两者都添加了这个编号的行，游戏中只能有其中一个。",
+      "text": "Les deux ajoutent une ligne avec cet id. Une seule des deux peut être dans le jeu."
+    },
+    "ModManager.PageTexts.Lines.claim.sameValue": {
+      "en": "This mod sets it to {0} and {1} sets it to {2}. The game has the value from {3}, which wrote it last.",
+      "zh": "本模组把它设为 {0}，{1} 把它设为 {2}。游戏用的是最后写入的{3}的值。",
+      "text": "Ce mod le règle sur {0} et {1} le règle sur {2}. Le jeu a la valeur de {3}, qui l'a écrite en dernier."
+    },
+    "ModManager.PageTexts.Lines.claim.sameValueSame": {
+      "en": "Both set it to {0}, so it makes no difference.",
+      "zh": "两者都把它设为 {0}，所以没有影响。",
+      "text": "Les deux le règlent sur {0}, donc ça ne change rien."
+    },
+    "ModManager.PageTexts.Lines.claim.bothHook": {
+      "en": "Both hook this game method directly. A method takes only one hook like that, so one of them does not work.",
+      "zh": "两者都直接挂钩了这个游戏方法。一个方法只能有一个这样的挂钩，所以其中一个不起作用。",
+      "text": "Les deux posent un hook direct sur cette méthode du jeu. Une méthode n'accepte qu'un seul hook de ce type, donc l'un des deux ne marche pas."
+    },
+    "ModManager.PageTexts.Lines.claim.hookAndPatch": {
+      "en": "One hooks this game method directly and the other patches it with Harmony. That can crash the game or stop one of them from working.",
+      "zh": "一方直接挂钩了这个游戏方法，另一方用 Harmony 给它打了补丁。这可能让游戏崩溃，或让其中一个不起作用。",
+      "text": "L'un pose un hook direct sur cette méthode du jeu et l'autre la patche avec Harmony. Ça peut faire planter le jeu ou empêcher l'un des deux de marcher."
+    },
+    "ModManager.PageTexts.Lines.claim.sameBytes": {
+      "en": "Both change the same bytes of this game method. Only the last change is there, so the other mod's change is lost.",
+      "zh": "两者都修改了这个游戏方法中相同的字节。只有最后的修改还在，另一个模组的修改丢失了。",
+      "text": "Les deux changent les mêmes octets de cette méthode du jeu. Seul le dernier changement reste, donc celui de l'autre mod est perdu."
+    },
+    "ModManager.PageTexts.Lines.claim.bytesUnderHook": {
+      "en": "One changes the start of this game method, right where the other's hook goes. One of them may not work, or the game may crash.",
+      "zh": "一方修改了这个游戏方法的开头，正是另一方挂钩的位置。其中一个可能不起作用，游戏也可能崩溃。",
+      "text": "L'un change le début de cette méthode du jeu, là où va le hook de l'autre. L'un des deux peut ne pas marcher, ou le jeu peut planter."
+    },
+    "ModManager.PageTexts.Lines.claim.writtenOver": {
+      "en": "This mod set it to {0}, but the game now has {1}. Another mod changed it, and that mod does not say what it changes.",
+      "zh": "本模组把它设为 {0}，但游戏里现在是 {1}。另一个模组改了它，而那个模组不说明自己改了什么。",
+      "text": "Ce mod l'a réglé sur {0}, mais le jeu a maintenant {1}. Un autre mod l'a changé, et ce mod ne dit pas ce qu'il change."
+    },
+    "ModManager.PageTexts.Lines.claim.bothAdd": {
+      "en": "Both add their own entries to it. The game keeps both.",
+      "zh": "两者都往里添加了自己的内容，游戏会全部保留。",
+      "text": "Les deux y ajoutent leurs entrées. Le jeu garde les deux."
+    },
+    "ModManager.PageTexts.Lines.claim.setAfterAddedMine": {
+      "en": "This mod replaces it after {0} added its own entries to it. What {0} added may be gone.",
+      "zh": "本模组在 {0} 往里添加自己的内容之后替换了它。{0} 添加的内容可能已经没了。",
+      "text": "Ce mod le remplace après que {0} y a ajouté ses entrées. Ce que {0} a ajouté peut avoir disparu."
+    },
+    "ModManager.PageTexts.Lines.claim.setAfterAddedTheirs": {
+      "en": "{0} replaces it after this mod added its own entries to it. What this mod added may be gone.",
+      "zh": "{0} 在本模组往里添加自己的内容之后替换了它。本模组添加的内容可能已经没了。",
+      "text": "{0} le remplace après que ce mod y a ajouté ses entrées. Ce que ce mod a ajouté peut avoir disparu."
+    },
+    "ModManager.PageTexts.Lines.claim.addedAfterSetMine": {
+      "en": "{0} sets it and this mod adds its own entries after that. The game keeps both.",
+      "zh": "{0} 设置了它，本模组之后又往里添加了自己的内容。游戏会全部保留。",
+      "text": "{0} le règle et ce mod y ajoute ensuite ses entrées. Le jeu garde les deux."
+    },
+    "ModManager.PageTexts.Lines.claim.addedAfterSetTheirs": {
+      "en": "This mod sets it and {0} adds its own entries after that. The game keeps both.",
+      "zh": "本模组设置了它，{0} 之后又往里添加了自己的内容。游戏会全部保留。",
+      "text": "Ce mod le règle et {0} y ajoute ensuite ses entrées. Le jeu garde les deux."
+    },
+    "ModManager.PageTexts.Lines.needsProblem": {
+      "en": "It needs these, which are off, not installed or the wrong version, so it will not start: {0}.",
+      "zh": "它需要的以下模组已关闭、未安装或版本不符，所以它不会启动：{0}。",
+      "text": "Il a besoin de ceux-ci, qui sont désactivés, absents ou dans la mauvaise version, donc il ne se lancera pas : {0}."
+    },
+    "ModManager.PageTexts.Lines.clashProblem": {
+      "en": "It does not work with these, which are on, so it will not start: {0}.",
+      "zh": "它与以下已开启的模组不兼容，所以它不会启动：{0}。",
+      "text": "Il ne fonctionne pas avec ceux-ci, qui sont activés, donc il ne se lancera pas : {0}."
+    },
+    "ModManager.PageTexts.Lines.turnOnNeeds": {
+      "en": "TURN ON WHAT IT NEEDS",
+      "zh": "开启它需要的模组",
+      "text": "ACTIVER CE QU'IL FAUT"
+    },
+    "ModManager.PageTexts.Lines.installUpdate": {
+      "en": "INSTALL UPDATE",
+      "zh": "安装更新",
+      "text": "INSTALLER LA MISE À JOUR"
+    },
+    "ModManager.PageTexts.Lines.tryAgain": {
+      "en": "TRY AGAIN",
+      "zh": "重试",
+      "text": "RÉESSAYER"
+    },
+    "ModManager.PageTexts.Lines.installing": {
+      "en": "Installing the update.",
+      "zh": "正在安装更新。",
+      "text": "Installation de la mise à jour."
+    },
+    "ModManager.PageTexts.Lines.installed": {
+      "en": "Version {0} is installed. Restart the game to use it.",
+      "zh": "版本 {0} 已安装。重启游戏后生效。",
+      "text": "La version {0} est installée. Redémarrez le jeu pour l'utiliser."
+    },
+    "ModManager.PageTexts.Lines.installFailed": {
+      "en": "Could not install the update: {0}.",
+      "zh": "无法安装更新：{0}。",
+      "text": "Impossible d'installer la mise à jour : {0}."
+    },
+    "ModManager.PageTexts.Lines.installRefused": {
+      "en": "The Mod Manager will not install this update: {0}. GET UPDATE still lets you install it by hand.",
+      "zh": "模组管理器不会安装此更新：{0}。仍可通过「获取更新」手动安装。",
+      "text": "Le Gestionnaire de mods n'installera pas cette mise à jour : {0}. OBTENIR LA MISE À JOUR permet quand même de l'installer à la main."
+    },
+    "ModManager.PageTexts.Lines.installAll": {
+      "en": "INSTALL ALL UPDATES ({0})",
+      "zh": "安装全部更新（{0}）",
+      "text": "INSTALLER TOUTES LES MISES À JOUR ({0})"
+    },
+    "ModManager.PageTexts.Lines.pipAsk": {
+      "en": "ASK",
+      "zh": "待确认",
+      "text": "À CONFIRMER"
+    },
+    "ModManager.PageTexts.Lines.pipRefused": {
+      "en": "REFUSED",
+      "zh": "已拒绝",
+      "text": "REFUSÉE"
+    },
+    "ModManager.PageTexts.Lines.pipHeld": {
+      "en": "HELD",
+      "zh": "已暂缓",
+      "text": "RETENUE"
+    },
+    "ModManager.PageTexts.Lines.pipBroken": {
+      "en": "BROKEN",
+      "zh": "已知故障",
+      "text": "DÉFECTUEUSE"
+    },
+    "ModManager.PageTexts.Lines.heldUpdate": {
+      "en": "Version {0} is known not to work, so the Mod Manager will not install it:",
+      "zh": "版本 {0} 已知无法正常工作，模组管理器不会安装它：",
+      "text": "On sait que la version {0} ne marche pas, donc le Gestionnaire de mods ne l'installera pas :"
+    },
+    "ModManager.PageTexts.Lines.brokenTitle": {
+      "en": "This version is known not to work.",
+      "zh": "此版本已知无法正常工作。",
+      "text": "On sait que cette version ne marche pas."
+    },
+    "ModManager.PageTexts.Lines.nexusTitle": {
+      "en": "Version {0} is on Nexus Mods.",
+      "zh": "Nexus Mods 上已有版本 {0}。",
+      "text": "La version {0} est sur Nexus Mods."
+    },
+    "ModManager.PageTexts.Lines.nexusBody": {
+      "en": "You have {0}. The Mod Manager cannot install mods from Nexus Mods, so download it from its page there.",
+      "zh": "你的版本是 {0}。模组管理器无法从 Nexus Mods 安装模组，请到它在那里的页面下载。",
+      "text": "Vous avez la {0}. Le Gestionnaire de mods ne peut pas installer de mods depuis Nexus Mods, alors téléchargez-le depuis sa page là-bas."
+    },
+    "ModManager.PageTexts.Lines.nexusCurrent": {
+      "en": "up to date on Nexus",
+      "zh": "Nexus 上已是最新",
+      "text": "à jour sur Nexus"
+    },
+    "ModManager.PageTexts.Lines.pipOutdated": {
+      "en": "OUTDATED",
+      "zh": "可能过时",
+      "text": "OBSOLÈTE"
+    },
+    "ModManager.PageTexts.Lines.fitTitle": {
+      "en": "May not work with this game version.",
+      "zh": "可能不适用于此游戏版本。",
+      "text": "Peut ne pas marcher avec cette version du jeu."
+    },
+    "ModManager.PageTexts.Lines.knownConflicts": {
+      "en": "Known not to work together",
+      "zh": "已知不能一起使用",
+      "text": "Connus pour ne pas marcher ensemble"
+    },
+    "ModManager.PageTexts.Lines.knownConflictsWhy": {
+      "en": "These mods are known to break each other. Keep only one of them on.",
+      "zh": "这些模组已知会互相破坏。只保留其中一个开启。",
+      "text": "On sait que ces mods se cassent l'un l'autre. N'en gardez qu'un seul activé."
+    },
+    "ModManager.PageTexts.Lines.needsApproval": {
+      "en": "Version {0} can do things the installed version cannot: it can {1}. Mods can have good reasons for this. Install it only if you trust where it comes from.",
+      "zh": "版本 {0} 能做到当前版本做不到的事：它可以{1}。模组这样做可能有正当理由。只有在信任它的来源时才安装。",
+      "text": "La version {0} peut faire des choses que la version installée ne peut pas : elle peut {1}. Les mods peuvent avoir de bonnes raisons pour ça. Installez-la seulement si vous faites confiance à sa source."
+    },
+    "ModManager.PageTexts.Lines.installAnyway": {
+      "en": "INSTALL ANYWAY",
+      "zh": "仍然安装",
+      "text": "INSTALLER QUAND MÊME"
+    },
+    "ModManager.PageTexts.Lines.powers.network": {
+      "en": "connect to the internet",
+      "zh": "连接互联网",
+      "text": "se connecter à internet"
+    },
+    "ModManager.PageTexts.Lines.powers.programs": {
+      "en": "start other programs",
+      "zh": "启动其他程序",
+      "text": "lancer d'autres programmes"
+    },
+    "ModManager.PageTexts.Lines.powers.native": {
+      "en": "call Windows or other native code directly",
+      "zh": "直接调用 Windows 或其他原生代码",
+      "text": "appeler directement Windows ou d'autre code natif"
+    },
+    "ModManager.PageTexts.Lines.powers.loadsCode": {
+      "en": "load code that is not in its DLL",
+      "zh": "加载不在其 DLL 中的代码",
+      "text": "charger du code qui n'est pas dans sa DLL"
+    },
+    "ModManager.PageTexts.Lines.powers.registry": {
+      "en": "read or change the Windows registry",
+      "zh": "读取或修改 Windows 注册表",
+      "text": "lire ou modifier le registre Windows"
+    },
+    "ModManager.PageTexts.Lines.powers.opens": {
+      "en": "open links or files in other programs",
+      "zh": "用其他程序打开链接或文件",
+      "text": "ouvrir des liens ou des fichiers dans d'autres programmes"
+    },
+    "ModManager.PageTexts.Lines.powers.newDll": {
+      "en": "add another DLL file",
+      "zh": "添加另一个 DLL 文件",
+      "text": "ajouter un autre fichier DLL"
+    },
+    "ModManager.PageTexts.Lines.powers.unreadable": {
+      "en": "include a DLL the Mod Manager cannot read",
+      "zh": "包含一个模组管理器无法读取的 DLL",
+      "text": "inclure une DLL que le Gestionnaire de mods ne peut pas lire"
+    },
+    "ModManager.PageTexts.Lines.rollbackTitle": {
+      "en": "An earlier version is kept.",
+      "zh": "保留了一个旧版本。",
+      "text": "Une version précédente est gardée."
+    },
+    "ModManager.PageTexts.Lines.rollbackBody": {
+      "en": "The last update replaced {0}. If this version gives you trouble, you can go back to it.",
+      "zh": "上次更新替换了 {0}。如果这个版本有问题，可以退回到它。",
+      "text": "La dernière mise à jour a remplacé la {0}. Si cette version vous pose problème, vous pouvez y revenir."
+    },
+    "ModManager.PageTexts.Lines.rollbackButton": {
+      "en": "ROLL BACK TO {0}",
+      "zh": "退回到 {0}",
+      "text": "REVENIR À {0}"
+    },
+    "ModManager.PageTexts.Lines.rolledBack": {
+      "en": "Rolled back to {0}. Restart the game to use it.",
+      "zh": "已退回到 {0}。重启游戏后生效。",
+      "text": "Retour à la {0} effectué. Redémarrez le jeu pour l'utiliser."
+    },
+    "ModManager.PageTexts.Lines.rollbackFailed": {
+      "en": "Could not roll back: {0}.",
+      "zh": "无法退回：{0}。",
+      "text": "Impossible de revenir en arrière : {0}."
+    },
+    "ModManager.PageTexts.Lines.advanced": {
+      "en": "Advanced",
+      "zh": "高级",
+      "text": "Avancé"
+    },
+    "ModManager.PageTexts.Lines.hotkeys": {
+      "en": "HOTKEYS",
+      "zh": "快捷键",
+      "text": "RACCOURCIS"
+    },
+    "ModManager.PageTexts.Lines.linkChangelog": {
+      "en": "CHANGELOG",
+      "zh": "更新日志",
+      "text": "CHANGEMENTS"
+    },
+    "ModManager.PageTexts.Lines.remove": {
+      "en": "Remove",
+      "zh": "移除",
+      "text": "Retirer"
+    },
+    "ModManager.PageTexts.Lines.addItem": {
+      "en": "ADD ITEM",
+      "zh": "添加物品",
+      "text": "AJOUTER UN OBJET"
+    },
+    "ModManager.PageTexts.Lines.setByHand": {
+      "en": "SET BY HAND",
+      "zh": "手动设置",
+      "text": "RÉGLER À LA MAIN"
+    },
+    "ModManager.PageTexts.Lines.swapItem": {
+      "en": "Pick another item",
+      "zh": "换一个物品",
+      "text": "Choisir un autre objet"
+    },
+    "ModManager.PageTexts.Lines.ofCount": {
+      "en": "of {0}",
+      "zh": "共 {0}",
+      "text": "sur {0}"
+    },
+    "ModManager.PageTexts.Lines.editText": {
+      "en": "Edit as text",
+      "zh": "以文本编辑",
+      "text": "Modifier en texte"
+    },
+    "ModManager.PageTexts.Lines.blankText": {
+      "en": "(blank)",
+      "zh": "（留空）",
+      "text": "(vide)"
+    },
+    "ModManager.PageTexts.Lines.noneText": {
+      "en": "(nothing)",
+      "zh": "（无）",
+      "text": "(rien)"
+    },
+    "ModManager.PageTexts.Lines.blankChooses": {
+      "en": "blank, the mod chooses",
+      "zh": "留空，由模组决定",
+      "text": "vide, le mod choisit"
+    },
+    "ModManager.PageTexts.Lines.modCanUse": {
+      "en": "The mod can use this list.",
+      "zh": "模组可以使用这份清单。",
+      "text": "Le mod peut utiliser cette liste."
+    },
+    "ModManager.PageTexts.Lines.modCannotUse": {
+      "en": "The mod cannot use this list as it is.",
+      "zh": "模组无法按现在的样子使用这份清单。",
+      "text": "Le mod ne peut pas utiliser cette liste telle quelle."
+    },
+    "ModManager.PageTexts.Lines.autoNote": {
+      "en": "Left blank, so the mod chooses this list.",
+      "zh": "留空，由模组决定这份清单。",
+      "text": "Laissé vide, donc le mod choisit cette liste."
+    },
+    "ModManager.PageTexts.Lines.byHandNote": {
+      "en": "Set by hand. Reset it to let the mod choose again.",
+      "zh": "已手动设置。重置后由模组重新决定。",
+      "text": "Réglé à la main. Réinitialisez pour laisser le mod choisir à nouveau."
+    },
+    "ModManager.PageTexts.Lines.profit": {
+      "en": "Taking it down gives back more than it costs to make ({0} against {1}), so building it and taking it down again makes a profit.",
+      "zh": "拆除返还的价值高于制作成本（{0} 对 {1}），所以造了再拆可以赚钱。",
+      "text": "Le démonter rend plus qu'il ne coûte à fabriquer ({0} contre {1}), donc le construire puis le démonter rapporte."
+    },
+    "ModManager.PageTexts.Lines.atBench": {
+      "en": "AT THE WORKBENCH",
+      "zh": "工作台",
+      "text": "À L'ÉTABLI"
+    },
+    "ModManager.PageTexts.Lines.noMaterials": {
+      "en": "No materials yet",
+      "zh": "还没有材料",
+      "text": "Pas encore de matériaux"
+    },
+    "ModManager.PageTexts.Lines.pieces": {
+      "en": "pieces",
+      "zh": "件数",
+      "text": "pièces"
+    },
+    "ModManager.PageTexts.Lines.kgCarry": {
+      "en": "kg to carry",
+      "zh": "公斤",
+      "text": "kg à porter"
+    },
+    "ModManager.PageTexts.Lines.tradeValue": {
+      "en": "trade value",
+      "zh": "交易价值",
+      "text": "valeur d'échange"
+    },
+    "ModManager.PageTexts.Lines.givesBack": {
+      "en": "Taking it down gives back",
+      "zh": "拆除后返还",
+      "text": "Le démonter rend"
+    },
+    "ModManager.PageTexts.Lines.autoMark": {
+      "en": "auto",
+      "zh": "自动",
+      "text": "auto"
+    },
+    "ModManager.PageTexts.Lines.byHandMark": {
+      "en": "by hand",
+      "zh": "手动",
+      "text": "à la main"
+    },
+    "ModManager.PageTexts.Lines.usedInRecipes": {
+      "en": "Used in recipes",
+      "zh": "常用材料",
+      "text": "Utilisé dans les recettes"
+    },
+    "ModManager.PageTexts.Lines.everyItem": {
+      "en": "Every item",
+      "zh": "全部物品",
+      "text": "Tous les objets"
+    },
+    "ModManager.PageTexts.Lines.searchItems": {
+      "en": "Search {0} items by name, Chinese name or id",
+      "zh": "按名称、英文或 id 搜索 {0} 种物品",
+      "text": "Chercher parmi {0} objets par nom, nom chinois ou id"
+    },
+    "ModManager.PageTexts.Lines.capUsed": {
+      "en": "{0} / {1} used",
+      "zh": "{0} / {1} 已用",
+      "text": "{0} / {1} utilisés"
+    },
+    "ModManager.PageTexts.Lines.addEntry": {
+      "en": "ADD",
+      "zh": "添加",
+      "text": "AJOUTER"
+    },
+    "ModManager.PageTexts.Lines.titleAddEntry": {
+      "en": "ADD TO THE LIST",
+      "zh": "加入清单",
+      "text": "AJOUTER À LA LISTE"
+    },
+    "ModManager.PageTexts.Lines.swapEntry": {
+      "en": "Pick another",
+      "zh": "换一个",
+      "text": "Choisir autre chose"
+    },
+    "ModManager.PageTexts.Lines.everything": {
+      "en": "Everything",
+      "zh": "全部",
+      "text": "Tout"
+    },
+    "ModManager.PageTexts.Lines.haveShelf": {
+      "en": "You have",
+      "zh": "你有的",
+      "text": "Vous avez"
+    },
+    "ModManager.PageTexts.Lines.searchEntries": {
+      "en": "Search {0} by name or Chinese name",
+      "zh": "按名称或英文搜索 {0} 项",
+      "text": "Chercher parmi {0} par nom ou nom chinois"
+    },
+    "ModManager.PageTexts.Lines.noEntryMatch": {
+      "en": "Nothing matches \"{0}\".",
+      "zh": "没有与「{0}」匹配的项。",
+      "text": "Aucun résultat pour « {0} »."
+    },
+    "ModManager.PageTexts.Lines.entriesFull": {
+      "en": "The list holds {0} already. Remove one first.",
+      "zh": "清单里已有 {0} 项。请先移除一项。",
+      "text": "La liste en contient déjà {0}. Retirez-en un d'abord."
+    },
+    "ModManager.PageTexts.Lines.nothingChosen": {
+      "en": "Nothing in the list yet.",
+      "zh": "清单里还没有内容。",
+      "text": "Rien dans la liste pour l'instant."
+    },
+    "ModManager.PageTexts.Lines.chosen": {
+      "en": "{0} in the list",
+      "zh": "清单里有 {0} 项",
+      "text": "{0} dans la liste"
+    },
+    "ModManager.PageTexts.Lines.added": {
+      "en": "ADDED",
+      "zh": "已添加",
+      "text": "AJOUTÉ"
+    },
+    "ModManager.PageTexts.Lines.notListed": {
+      "en": "The mod does not list this one anymore.",
+      "zh": "模组现在没有列出这一项。",
+      "text": "Le mod ne propose plus celui-ci."
+    },
+    "ModManager.PageTexts.Lines.moveUp": {
+      "en": "Move up",
+      "zh": "上移",
+      "text": "Monter"
+    },
+    "ModManager.PageTexts.Lines.moveDown": {
+      "en": "Move down",
+      "zh": "下移",
+      "text": "Descendre"
+    },
+    "ModManager.PageTexts.Lines.entriesWaiting": {
+      "en": "The mod has not listed the choices for this yet. It lists them once a save is loaded.",
+      "zh": "模组还没有列出可选的内容。载入存档后就会列出。",
+      "text": "Le mod n'a pas encore donné les choix pour ceci. Il les donne une fois une sauvegarde chargée."
+    },
+    "ModManager.PageTexts.Lines.pickSet": {
+      "en": "SET COUNT",
+      "zh": "设置数量",
+      "text": "RÉGLER LA QUANTITÉ"
+    },
+    "ModManager.PageTexts.Lines.pickSwap": {
+      "en": "SWAP IN",
+      "zh": "替换",
+      "text": "ÉCHANGER"
+    },
+    "ModManager.PageTexts.Lines.pickOne": {
+      "en": "PICK",
+      "zh": "选择",
+      "text": "CHOISIR"
+    },
+    "ModManager.PageTexts.Lines.pickIn": {
+      "en": "IN THE LIST",
+      "zh": "已在清单中",
+      "text": "DANS LA LISTE"
+    },
+    "ModManager.PageTexts.Lines.titleAdd": {
+      "en": "ADD AN ITEM",
+      "zh": "添加物品",
+      "text": "AJOUTER UN OBJET"
+    },
+    "ModManager.PageTexts.Lines.titleSwap": {
+      "en": "SWAP {0}",
+      "zh": "替换 {0}",
+      "text": "REMPLACER {0}"
+    },
+    "ModManager.PageTexts.Lines.titleOne": {
+      "en": "PICK AN ITEM",
+      "zh": "选择物品",
+      "text": "CHOISIR UN OBJET"
+    },
+    "ModManager.PageTexts.Lines.clickToSee": {
+      "en": "Click an item to see it here.",
+      "zh": "点击物品可在这里查看。",
+      "text": "Cliquez sur un objet pour le voir ici."
+    },
+    "ModManager.PageTexts.Lines.dblClickAdds": {
+      "en": "Double-click adds it at once",
+      "zh": "双击直接添加",
+      "text": "Un double-clic l'ajoute tout de suite"
+    },
+    "ModManager.PageTexts.Lines.category": {
+      "en": "Category",
+      "zh": "类别",
+      "text": "Catégorie"
+    },
+    "ModManager.PageTexts.Lines.weight": {
+      "en": "Weight",
+      "zh": "重量",
+      "text": "Poids"
+    },
+    "ModManager.PageTexts.Lines.value": {
+      "en": "Value",
+      "zh": "价值",
+      "text": "Valeur"
+    },
+    "ModManager.PageTexts.Lines.recipes": {
+      "en": "Recipes",
+      "zh": "配方",
+      "text": "Recettes"
+    },
+    "ModManager.PageTexts.Lines.usesIn": {
+      "en": "a material in {0} of the game's recipes",
+      "zh": "游戏中 {0} 个配方的材料",
+      "text": "matériau dans des recettes du jeu : {0}"
+    },
+    "ModManager.PageTexts.Lines.usesNone": {
+      "en": "not used by any of the game's recipes",
+      "zh": "游戏配方都不用它",
+      "text": "utilisé dans aucune recette du jeu"
+    },
+    "ModManager.PageTexts.Lines.noMatch": {
+      "en": "No item matches \"{0}\".",
+      "zh": "没有物品符合「{0}」。",
+      "text": "Aucun objet ne correspond à « {0} »."
+    },
+    "ModManager.PageTexts.Lines.showing": {
+      "en": "Showing {0} of {1}. Scroll for more, or search.",
+      "zh": "已显示 {0} / {1}，继续滚动或搜索。",
+      "text": "{0} sur {1} affichés. Faites défiler pour en voir plus, ou cherchez."
+    },
+    "ModManager.PageTexts.Lines.copyList": {
+      "en": "COPY MOD LIST",
+      "zh": "复制模组列表",
+      "text": "COPIER LA LISTE DES MODS"
+    },
+    "ModManager.PageTexts.Lines.copied": {
+      "en": "COPIED",
+      "zh": "已复制",
+      "text": "COPIÉ"
+    },
+    "ModManager.PageTexts.Lines.copyFailed": {
+      "en": "COULD NOT COPY",
+      "zh": "无法复制",
+      "text": "COPIE IMPOSSIBLE"
+    },
+    "ModManager.PageTexts.Lines.copyHint": {
+      "en": "Copies every mod with its version and state, the conflicts, game changes no mod reported and the errors this session, to paste into a bug report.",
+      "zh": "复制所有模组及其版本和状态，以及冲突、没有模组报告的游戏改动和这次游戏的错误，可粘贴到问题反馈中。",
+      "text": "Copie chaque mod avec sa version et son état, les conflits, les changements du jeu qu'aucun mod n'a signalés et les erreurs de cette session, pour les coller dans un rapport de bug."
+    },
+    "ModManager.PageTexts.Lines.uninstall": {
+      "en": "UNINSTALL",
+      "zh": "卸载",
+      "text": "DÉSINSTALLER"
+    },
+    "ModManager.PageTexts.Lines.restore": {
+      "en": "RESTORE",
+      "zh": "恢复",
+      "text": "RESTAURER"
+    },
+    "ModManager.PageTexts.Lines.cancel": {
+      "en": "CANCEL",
+      "zh": "取消",
+      "text": "ANNULER"
+    },
+    "ModManager.PageTexts.Lines.pipUninstalled": {
+      "en": "UNINSTALLED",
+      "zh": "已卸载",
+      "text": "DÉSINSTALLÉ"
+    },
+    "ModManager.PageTexts.Lines.uninstalledNext": {
+      "en": "gone from the next start",
+      "zh": "下次启动时移除",
+      "text": "absent au prochain lancement"
+    },
+    "ModManager.PageTexts.Lines.uninstallTitle": {
+      "en": "Uninstall {0}?",
+      "zh": "卸载 {0}？",
+      "text": "Désinstaller {0} ?"
+    },
+    "ModManager.PageTexts.Lines.uninstallBody": {
+      "en": "Its DLL moves to the trash now, and the game keeps running it until you quit. RESTORE on the TRASH page puts it back.",
+      "zh": "它的 DLL 现在会移到回收站，在你退出游戏之前游戏会继续运行它。在「回收站」页面点「恢复」可以把它放回去。",
+      "text": "Sa DLL part à la corbeille maintenant, et le jeu continue de le faire tourner jusqu'à ce que vous quittiez. RESTAURER sur la page CORBEILLE le remet en place."
+    },
+    "ModManager.PageTexts.Lines.prepOff": {
+      "en": "This mod can get your save ready to load without it: turn on its Uninstall Prep setting, save your game, then uninstall.",
+      "zh": "这个模组可以让你的存档在没有它时也能读取：先开启它的「Uninstall Prep」设置，保存游戏，然后再卸载。",
+      "text": "Ce mod peut préparer votre sauvegarde pour qu'elle se charge sans lui : activez son réglage « Uninstall Prep », sauvegardez, puis désinstallez."
+    },
+    "ModManager.PageTexts.Lines.prepOn": {
+      "en": "Uninstall Prep is on. Save your game before you quit, so the save loads without this mod.",
+      "zh": "「Uninstall Prep」已开启。退出前请保存游戏，这样存档在没有这个模组时也能读取。",
+      "text": "« Uninstall Prep » est activé. Sauvegardez avant de quitter, pour que la sauvegarde se charge sans ce mod."
+    },
+    "ModManager.PageTexts.Lines.prepNotRunning": {
+      "en": "This mod can get saves ready to load without it, but only while it runs. To do that first, turn it on, restart the game and use its Uninstall Prep setting.",
+      "zh": "这个模组可以让存档在没有它时也能读取，但只能在它运行时做到。如果要先这样做，请开启它，重启游戏，然后使用它的「Uninstall Prep」设置。",
+      "text": "Ce mod peut préparer les sauvegardes pour qu'elles se chargent sans lui, mais seulement quand il tourne. Pour le faire d'abord, activez-le, redémarrez le jeu et utilisez son réglage « Uninstall Prep »."
+    },
+    "ModManager.PageTexts.Lines.prepTurnOn": {
+      "en": "TURN ON UNINSTALL PREP",
+      "zh": "开启 UNINSTALL PREP",
+      "text": "ACTIVER UNINSTALL PREP"
+    },
+    "ModManager.PageTexts.Lines.removeSettings": {
+      "en": "Also remove its settings file",
+      "zh": "同时移除它的设置文件",
+      "text": "Supprimer aussi son fichier de paramètres"
+    },
+    "ModManager.PageTexts.Lines.uninstalledTitle": {
+      "en": "Uninstalled.",
+      "zh": "已卸载。",
+      "text": "Désinstallé."
+    },
+    "ModManager.PageTexts.Lines.uninstalledBody": {
+      "en": "Its DLL is in the trash, so it will not start again. It keeps running until you quit the game. RESTORE puts it back.",
+      "zh": "它的 DLL 在回收站中，所以不会再启动。在你退出游戏之前它会继续运行。「恢复」可以把它放回去。",
+      "text": "Sa DLL est à la corbeille, donc il ne se lancera plus. Il tourne jusqu'à ce que vous quittiez le jeu. RESTAURER le remet en place."
+    },
+    "ModManager.PageTexts.Lines.pageTrash": {
+      "en": "TRASH",
+      "zh": "回收站",
+      "text": "CORBEILLE"
+    },
+    "ModManager.PageTexts.Lines.trashTitle": {
+      "en": "Uninstalled mods",
+      "zh": "已卸载的模组",
+      "text": "Mods désinstallés"
+    },
+    "ModManager.PageTexts.Lines.trashIntro": {
+      "en": "Mods you uninstalled, with their settings file when you chose to remove it too. RESTORE puts a mod back where it was. EMPTY TRASH deletes them for good, except the ones uninstalled this session, which the game is still running.",
+      "zh": "你卸载的模组，以及你选择一起移除的设置文件。「恢复」会把模组放回原处。「清空回收站」会永久删除它们，但这次卸载的除外，因为游戏仍在运行它们。",
+      "text": "Les mods que vous avez désinstallés, avec leur fichier de paramètres si vous avez choisi de le supprimer aussi. RESTAURER remet un mod à sa place. VIDER LA CORBEILLE les supprime pour de bon, sauf ceux désinstallés pendant cette session, que le jeu fait encore tourner."
+    },
+    "ModManager.PageTexts.Lines.trashEmpty": {
+      "en": "The trash is empty.",
+      "zh": "回收站是空的。",
+      "text": "La corbeille est vide."
+    },
+    "ModManager.PageTexts.Lines.emptyTrash": {
+      "en": "EMPTY TRASH",
+      "zh": "清空回收站",
+      "text": "VIDER LA CORBEILLE"
+    },
+    "ModManager.PageTexts.Lines.emptyYes": {
+      "en": "DELETE FOR GOOD",
+      "zh": "永久删除",
+      "text": "SUPPRIMER POUR DE BON"
+    },
+    "ModManager.PageTexts.Lines.trashSettings": {
+      "en": "with its settings file",
+      "zh": "含设置文件",
+      "text": "avec son fichier de paramètres"
+    },
+    "ModManager.PageTexts.Lines.trashThisSession": {
+      "en": "this session",
+      "zh": "这次卸载",
+      "text": "cette session"
+    },
+    "ModManager.PageTexts.Lines.pageMods": {
+      "en": "MODS",
+      "zh": "模组",
+      "text": "MODS"
+    },
+    "ModManager.PageTexts.Lines.pageHealth": {
+      "en": "HEALTH",
+      "zh": "健康",
+      "text": "DIAGNOSTIC"
+    },
+    "ModManager.PageTexts.Lines.healthTitle": {
+      "en": "Install check",
+      "zh": "安装检查",
+      "text": "Vérification de l'installation"
+    },
+    "ModManager.PageTexts.Lines.healthNone": {
+      "en": "Nothing wrong was found.",
+      "zh": "没有发现问题。",
+      "text": "Aucun problème trouvé."
+    },
+    "ModManager.PageTexts.Lines.healthAllClear": {
+      "en": "Nothing wrong was found: the install check is clean and nothing logged an error no mod could be matched to.",
+      "zh": "没有发现问题：安装检查正常，也没有无法对应到模组的错误。",
+      "text": "Aucun problème trouvé : la vérification de l'installation est propre, et aucune erreur sans mod associé n'a été enregistrée."
+    },
+    "ModManager.PageTexts.Lines.pageBrowse": {
+      "en": "BROWSE",
+      "zh": "浏览",
+      "text": "PARCOURIR"
+    },
+    "ModManager.PageTexts.Lines.browseTitle": {
+      "en": "Mods for Survival Log",
+      "zh": "Survival Log 的模组",
+      "text": "Mods pour Survival Log"
+    },
+    "ModManager.PageTexts.Lines.browseIntro": {
+      "en": "Every mod for the game on Nexus Mods. The ones set up for the Mod Manager install from here and get their updates in the Mods list. The rest you download from Nexus by hand.",
+      "zh": "Nexus Mods 上本游戏的所有模组。支持模组管理器的模组可以在这里安装，并在模组列表中获得更新。其他的需要从 Nexus 手动下载。",
+      "text": "Tous les mods du jeu sur Nexus Mods. Ceux prévus pour le Gestionnaire de mods s'installent d'ici et reçoivent leurs mises à jour dans la liste des mods. Les autres se téléchargent à la main sur Nexus."
+    },
+    "ModManager.PageTexts.Lines.browseOff": {
+      "en": "BROWSE needs the update checks, which are off. Turn on \"Check for updates\" in the Mod Manager's settings to see the mods.",
+      "zh": "浏览需要开启更新检查，而它现在是关闭的。在模组管理器的设置中开启「Check for updates」即可查看模组。",
+      "text": "PARCOURIR a besoin de la recherche de mises à jour, qui est désactivée. Activez « Check for updates » dans les paramètres du Gestionnaire de mods pour voir les mods."
+    },
+    "ModManager.PageTexts.Lines.browseAsking": {
+      "en": "Asking Nexus Mods and the wiki for the list of mods.",
+      "zh": "正在向 Nexus Mods 和维基获取模组列表。",
+      "text": "Demande de la liste des mods à Nexus Mods et au wiki."
+    },
+    "ModManager.PageTexts.Lines.browseFind": {
+      "en": "Search mods",
+      "zh": "搜索模组",
+      "text": "Chercher des mods"
+    },
+    "ModManager.PageTexts.Lines.bwAll": {
+      "en": "ALL",
+      "zh": "全部",
+      "text": "TOUS"
+    },
+    "ModManager.PageTexts.Lines.bwInstallable": {
+      "en": "ONE-CLICK INSTALL",
+      "zh": "一键安装",
+      "text": "INSTALLATION EN UN CLIC"
+    },
+    "ModManager.PageTexts.Lines.bwManual": {
+      "en": "MANUAL DOWNLOAD",
+      "zh": "手动下载",
+      "text": "TÉLÉCHARGEMENT MANUEL"
+    },
+    "ModManager.PageTexts.Lines.bwInstalledF": {
+      "en": "INSTALLED",
+      "zh": "已安装",
+      "text": "INSTALLÉS"
+    },
+    "ModManager.PageTexts.Lines.bwSortEndorsed": {
+      "en": "MOST ENDORSED",
+      "zh": "最多点赞",
+      "text": "LES PLUS APPRÉCIÉS"
+    },
+    "ModManager.PageTexts.Lines.bwSortDownloads": {
+      "en": "MOST DOWNLOADED",
+      "zh": "最多下载",
+      "text": "LES PLUS TÉLÉCHARGÉS"
+    },
+    "ModManager.PageTexts.Lines.bwSortUpdated": {
+      "en": "RECENTLY UPDATED",
+      "zh": "最近更新",
+      "text": "MIS À JOUR RÉCEMMENT"
+    },
+    "ModManager.PageTexts.Lines.bwSortName": {
+      "en": "NAME",
+      "zh": "名称",
+      "text": "NOM"
+    },
+    "ModManager.PageTexts.Lines.bwInstall": {
+      "en": "INSTALL",
+      "zh": "安装",
+      "text": "INSTALLER"
+    },
+    "ModManager.PageTexts.Lines.bwOpenNexus": {
+      "en": "OPEN ON NEXUS",
+      "zh": "在 NEXUS 打开",
+      "text": "OUVRIR SUR NEXUS"
+    },
+    "ModManager.PageTexts.Lines.bwAsk": {
+      "en": "ASK THE AUTHOR",
+      "zh": "请作者支持",
+      "text": "DEMANDER À L'AUTEUR"
+    },
+    "ModManager.PageTexts.Lines.bwShameTitle": {
+      "en": "No Mod Manager support",
+      "zh": "不支持模组管理器",
+      "text": "Pas de prise en charge du Gestionnaire de mods"
+    },
+    "ModManager.PageTexts.Lines.bwShameMore": {
+      "en": "MORE",
+      "zh": "展开",
+      "text": "PLUS"
+    },
+    "ModManager.PageTexts.Lines.bwShameLess": {
+      "en": "LESS",
+      "zh": "收起",
+      "text": "MOINS"
+    },
+    "ModManager.PageTexts.Lines.bwShameBody": {
+      "en": "Manual download. Its author has not set it up for the Mod Manager yet, so you download it from Nexus, unpack it yourself and install its updates by hand too. ASK THE AUTHOR copies a short request and opens the mod's posts on Nexus, where you can paste it.",
+      "zh": "需要手动下载。作者还没有为模组管理器做好设置，所以你得从 Nexus 下载并手动解压，更新也要手动安装。「请作者支持」会复制一段简短的请求，并打开该模组在 Nexus 上的帖子页面，你可以把请求粘贴到那里。",
+      "text": "Téléchargement manuel. Son auteur ne l'a pas encore préparé pour le Gestionnaire de mods, donc vous le téléchargez sur Nexus, le décompressez vous-même et installez aussi ses mises à jour à la main. DEMANDER À L'AUTEUR copie une courte demande et ouvre les messages du mod sur Nexus, où vous pouvez la coller."
+    },
+    "ModManager.PageTexts.Lines.bwAsked": {
+      "en": "The request is copied. Paste it in the mod's posts on Nexus.",
+      "zh": "请求已复制。请粘贴到该模组在 Nexus 上的帖子里。",
+      "text": "La demande est copiée. Collez-la dans les messages du mod sur Nexus."
+    },
+    "ModManager.PageTexts.Lines.bwAskFailed": {
+      "en": "Could not copy the request. The mod's posts are open on Nexus.",
+      "zh": "无法复制请求。该模组在 Nexus 上的帖子页面已打开。",
+      "text": "Impossible de copier la demande. Les messages du mod sont ouverts sur Nexus."
+    },
+    "ModManager.PageTexts.Lines.bwNoIndex": {
+      "en": "The wiki's list of mods set up for the Mod Manager could not be read, so nothing here can be installed and no mod is marked as a manual download. The Mod Manager asks for it again the next time it checks for updates.",
+      "zh": "无法读取维基上支持模组管理器的模组列表，所以这里暂时无法安装，也不会把任何模组标为手动下载。模组管理器下次检查更新时会再次获取。",
+      "text": "La liste du wiki des mods prévus pour le Gestionnaire de mods n'a pas pu être lue, donc rien ici ne peut être installé et aucun mod n'est indiqué en téléchargement manuel. Le Gestionnaire de mods la redemande à la prochaine recherche de mises à jour."
+    },
+    "ModManager.PageTexts.Lines.bwUnknown": {
+      "en": "SUPPORT NOT KNOWN",
+      "zh": "是否支持未知",
+      "text": "PRISE EN CHARGE INCONNUE"
+    },
+    "ModManager.PageTexts.Lines.bwWikiOnly": {
+      "en": "Only the Survival Log Wiki has a download of this mod. Turn on \"Wiki downloads\" in the Mod Manager's settings to install it here.",
+      "zh": "只有 Survival Log 维基提供这个模组的下载。在模组管理器的设置中开启「Wiki downloads」，即可在这里安装。",
+      "text": "Seul le wiki de Survival Log propose ce mod en téléchargement. Activez « Wiki downloads » dans les paramètres du Gestionnaire de mods pour l'installer d'ici."
+    },
+    "ModManager.PageTexts.Lines.bwInstalling": {
+      "en": "Installing.",
+      "zh": "正在安装。",
+      "text": "Installation."
+    },
+    "ModManager.PageTexts.Lines.bwDone": {
+      "en": "Installed {0}. It starts the next time you start the game.",
+      "zh": "已安装 {0}。下次启动游戏时生效。",
+      "text": "{0} est installé. Il se lancera au prochain lancement du jeu."
+    },
+    "ModManager.PageTexts.Lines.bwFailed": {
+      "en": "Could not install it: {0}.",
+      "zh": "无法安装：{0}。",
+      "text": "Impossible de l'installer : {0}."
+    },
+    "ModManager.PageTexts.Lines.bwRefused": {
+      "en": "The Mod Manager will not install it: {0}.",
+      "zh": "模组管理器不会安装它：{0}。",
+      "text": "Le Gestionnaire de mods ne l'installera pas : {0}."
+    },
+    "ModManager.PageTexts.Lines.bwApproval": {
+      "en": "Version {0} comes from its author's GitHub, and its code can {1}. Mods can have good reasons for this. Install it only if you trust where it comes from.",
+      "zh": "版本 {0} 来自作者的 GitHub，它的代码可以{1}。模组这样做可能有正当理由。只有在信任它的来源时才安装。",
+      "text": "La version {0} vient du GitHub de son auteur, et son code peut {1}. Les mods peuvent avoir de bonnes raisons pour ça. Installez-la seulement si vous faites confiance à sa source."
+    },
+    "ModManager.PageTexts.Lines.bwNeeds": {
+      "en": "It also needs {0}, which you download by hand.",
+      "zh": "它还需要{0}，需要手动下载。",
+      "text": "Il a aussi besoin de {0}, à télécharger à la main."
+    },
+    "ModManager.PageTexts.Lines.pendNew": {
+      "en": "Installed, starts at the next game start",
+      "zh": "已安装，下次启动时生效",
+      "text": "Installé, se lance au prochain lancement du jeu"
+    },
+    "ModManager.PageTexts.Lines.pageProfiles": {
+      "en": "PROFILES",
+      "zh": "配置方案",
+      "text": "PROFILS"
+    },
+    "ModManager.PageTexts.Lines.pfTitle": {
+      "en": "Profiles",
+      "zh": "配置方案",
+      "text": "Profils"
+    },
+    "ModManager.PageTexts.Lines.pfIntro": {
+      "en": "A profile is a setup you can go back to: which mods are on and which are off, and every setting you changed. Mods turn on and off from the next start; settings change at once. COPY CODE gives a short code to share, and anyone with the Mod Manager can paste it here to get the same setup, with the mods it needs installed from BROWSE.",
+      "zh": "配置方案是一套可以随时换回去的配置：哪些模组开启、哪些关闭，以及你改过的每项设置。模组的开关从下次启动起生效，设置立即生效。「复制代码」会生成一段可分享的短代码，任何使用模组管理器的人都可以把它粘贴到这里，得到同样的配置，所需的模组从「浏览」安装。",
+      "text": "Un profil est une configuration à laquelle vous pouvez revenir : quels mods sont activés ou désactivés, et chaque paramètre que vous avez changé. Les mods s'activent et se désactivent au prochain lancement, les paramètres changent tout de suite. COPIER LE CODE donne un code court à partager, et n'importe qui avec le Gestionnaire de mods peut le coller ici pour avoir la même configuration, avec les mods nécessaires installés depuis PARCOURIR."
+    },
+    "ModManager.PageTexts.Lines.pfName": {
+      "en": "Name this setup",
+      "zh": "为当前配置命名",
+      "text": "Nommez cette configuration"
+    },
+    "ModManager.PageTexts.Lines.pfSave": {
+      "en": "SAVE THIS SETUP",
+      "zh": "保存当前配置",
+      "text": "ENREGISTRER CETTE CONFIGURATION"
+    },
+    "ModManager.PageTexts.Lines.pfNone": {
+      "en": "No profiles yet. Save your setup to make one.",
+      "zh": "还没有配置方案。保存当前配置即可创建一个。",
+      "text": "Pas encore de profil. Enregistrez votre configuration pour en créer un."
+    },
+    "ModManager.PageTexts.Lines.pfFacts": {
+      "en": "{0}, {1}, {2}",
+      "zh": "{0}，{1}，{2}",
+      "text": "{0}, {1}, {2}"
+    },
+    "ModManager.PageTexts.Lines.pfShow": {
+      "en": "SEE CHANGES",
+      "zh": "查看变化",
+      "text": "VOIR LES CHANGEMENTS"
+    },
+    "ModManager.PageTexts.Lines.pfCopy": {
+      "en": "COPY CODE",
+      "zh": "复制代码",
+      "text": "COPIER LE CODE"
+    },
+    "ModManager.PageTexts.Lines.pfDelete": {
+      "en": "DELETE",
+      "zh": "删除",
+      "text": "SUPPRIMER"
+    },
+    "ModManager.PageTexts.Lines.pfDeleteYes": {
+      "en": "DELETE PROFILE",
+      "zh": "删除配置方案",
+      "text": "SUPPRIMER LE PROFIL"
+    },
+    "ModManager.PageTexts.Lines.pfDeleteAsk": {
+      "en": "Delete the profile \"{0}\"?",
+      "zh": "删除配置方案「{0}」？",
+      "text": "Supprimer le profil « {0} » ?"
+    },
+    "ModManager.PageTexts.Lines.pfPasteTitle": {
+      "en": "Paste a code",
+      "zh": "粘贴代码",
+      "text": "Coller un code"
+    },
+    "ModManager.PageTexts.Lines.pfPasteHint": {
+      "en": "A profile code someone shared, or a list from COPY MOD LIST.",
+      "zh": "别人分享的配置方案代码，或「复制模组列表」复制的列表。",
+      "text": "Un code de profil partagé par quelqu'un, ou une liste de COPIER LA LISTE DES MODS."
+    },
+    "ModManager.PageTexts.Lines.pfChanges": {
+      "en": "What \"{0}\" changes",
+      "zh": "「{0}」会改变的内容",
+      "text": "Ce que change « {0} »"
+    },
+    "ModManager.PageTexts.Lines.pfListOnly": {
+      "en": "This is a mod list, so it only turns mods on and off and leaves your settings alone.",
+      "zh": "这是模组列表，只会开关模组，不会改动你的设置。",
+      "text": "C'est une liste de mods, donc elle ne fait qu'activer et désactiver des mods et laisse vos paramètres tels quels."
+    },
+    "ModManager.PageTexts.Lines.pfNothing": {
+      "en": "Your setup already matches it.",
+      "zh": "你的配置已经与它一致。",
+      "text": "Votre configuration y correspond déjà."
+    },
+    "ModManager.PageTexts.Lines.pfOn": {
+      "en": "Turn on from the next start",
+      "zh": "下次启动起开启",
+      "text": "Activer au prochain lancement"
+    },
+    "ModManager.PageTexts.Lines.pfOff": {
+      "en": "Turn off from the next start",
+      "zh": "下次启动起关闭",
+      "text": "Désactiver au prochain lancement"
+    },
+    "ModManager.PageTexts.Lines.pfInstall": {
+      "en": "Install from BROWSE",
+      "zh": "从「浏览」安装",
+      "text": "Installer depuis PARCOURIR"
+    },
+    "ModManager.PageTexts.Lines.pfMissing": {
+      "en": "Not installed: download by hand",
+      "zh": "未安装：需要手动下载",
+      "text": "Non installé : à télécharger à la main"
+    },
+    "ModManager.PageTexts.Lines.pfSet": {
+      "en": "Settings that change now",
+      "zh": "立即更改的设置",
+      "text": "Paramètres qui changent maintenant"
+    },
+    "ModManager.PageTexts.Lines.pfWait": {
+      "en": "Settings set once the mod runs",
+      "zh": "模组运行后才能设置",
+      "text": "Paramètres réglés une fois le mod lancé"
+    },
+    "ModManager.PageTexts.Lines.pfVersion": {
+      "en": "Another version installed",
+      "zh": "安装的版本不同",
+      "text": "Une autre version est installée"
+    },
+    "ModManager.PageTexts.Lines.pfVersionRow": {
+      "en": "{0}: you have {1}, the profile has {2}.",
+      "zh": "{0}：你的是 {1}，配置方案中是 {2}。",
+      "text": "{0} : vous avez la {1}, le profil a la {2}."
+    },
+    "ModManager.PageTexts.Lines.pfStays": {
+      "en": "Cannot be turned off here",
+      "zh": "无法在这里关闭",
+      "text": "Ne peut pas être désactivé ici"
+    },
+    "ModManager.PageTexts.Lines.pfUse": {
+      "en": "USE THIS SETUP",
+      "zh": "使用此配置",
+      "text": "UTILISER CETTE CONFIGURATION"
+    },
+    "ModManager.PageTexts.Lines.pfKeep": {
+      "en": "SAVE AS PROFILE",
+      "zh": "保存为配置方案",
+      "text": "ENREGISTRER COMME PROFIL"
+    },
+    "ModManager.PageTexts.Lines.pfClose": {
+      "en": "CLOSE",
+      "zh": "关闭",
+      "text": "FERMER"
+    },
+    "ModManager.PageTexts.Lines.healthIntro": {
+      "en": "Problems with how BepInEx and the mods are installed, found by looking at the game folder each time this screen opens.",
+      "zh": "每次打开这个界面时都会查看游戏文件夹，列出 BepInEx 和模组在安装上的问题。",
+      "text": "Les problèmes dans l'installation de BepInEx et des mods, trouvés en examinant le dossier du jeu à chaque ouverture de cet écran."
+    },
+    "ModManager.PageTexts.Lines.discord": {
+      "en": "JOIN THE MODDING DISCORD",
+      "zh": "加入模组 Discord",
+      "text": "REJOINDRE LE DISCORD DE MODDING"
+    },
+    "ModManager.PageTexts.Lines.discordTip": {
+      "en": "The unofficial modding Discord for Survival Log. Opens in your browser.",
+      "zh": "Survival Log 非官方模组 Discord，会在浏览器中打开。",
+      "text": "Le Discord non officiel de modding de Survival Log. S'ouvre dans votre navigateur."
+    },
+    "ModManager.PageTexts.Lines.safeStart": {
+      "en": "SAFE START",
+      "zh": "安全启动",
+      "text": "DÉMARRAGE SÉCURISÉ"
+    },
+    "ModManager.PageTexts.Lines.findProblem": {
+      "en": "FIND THE PROBLEM MOD",
+      "zh": "查找问题模组",
+      "text": "TROUVER LE MOD FAUTIF"
+    },
+    "ModManager.PageTexts.Lines.planStop": {
+      "en": "STOP",
+      "zh": "停止",
+      "text": "ARRÊTER"
+    },
+    "ModManager.PageTexts.Lines.planOk": {
+      "en": "OK",
+      "zh": "确定",
+      "text": "OK"
+    },
+    "ModManager.PageTexts.Lines.planFine": {
+      "en": "NO PROBLEM",
+      "zh": "没有问题",
+      "text": "AUCUN PROBLÈME"
+    },
+    "ModManager.PageTexts.Lines.planBroken": {
+      "en": "STILL BROKEN",
+      "zh": "还是有问题",
+      "text": "TOUJOURS CASSÉ"
+    },
+    "ModManager.PageTexts.Lines.toolsTitle": {
+      "en": "Find the mod behind a problem",
+      "zh": "找出导致问题的模组",
+      "text": "Trouver le mod derrière un problème"
+    },
+    "ModManager.PageTexts.Lines.toolsIntro": {
+      "en": "If the game crashes or something stops working and you don't know which mod causes it, these turn mods off for you. Both need the game started again. Mods the Mod Manager can't turn off stay on, and STOP at the bottom of the screen puts everything back.",
+      "zh": "如果游戏崩溃或某个功能失灵，又不知道是哪个模组导致的，这两个按钮可以帮你关闭模组。两者都需要重新启动游戏。模组管理器无法关闭的模组会保持开启，按界面底部的「停止」可以把一切恢复原样。",
+      "text": "Si le jeu plante ou si quelque chose ne marche plus et que vous ne savez pas quel mod en est la cause, ceux-ci désactivent des mods pour vous. Les deux demandent de relancer le jeu. Les mods que le Gestionnaire de mods ne peut pas désactiver restent activés, et ARRÊTER en bas de l'écran remet tout en place."
+    },
+    "ModManager.PageTexts.Lines.safeTip": {
+      "en": "The next start runs with every mod off that can be turned off, and the start after that turns them back on. If the problem is gone in that start, a mod causes it.",
+      "zh": "下次启动时关闭所有能关闭的模组，再下一次启动时重新开启它们。如果那次启动时问题消失了，就说明是某个模组导致的。",
+      "text": "Le prochain lancement se fait avec tous les mods désactivables désactivés, et le lancement suivant les réactive. Si le problème disparaît pendant ce lancement, c'est un mod qui le cause."
+    },
+    "ModManager.PageTexts.Lines.findTip": {
+      "en": "Each start turns about half of the mods off, and you say whether the problem still shows up. A crash counts as still broken without you saying so. 20 mods take 5 or 6 starts.",
+      "zh": "每次启动关闭大约一半的模组，由你告诉它问题是否还在。游戏崩溃时不用你说，也会算作还是有问题。20 个模组需要启动 5 到 6 次。",
+      "text": "Chaque lancement désactive environ la moitié des mods, et vous dites si le problème est toujours là. Un plantage compte comme toujours cassé sans que vous ayez à le dire. 20 mods demandent 5 ou 6 lancements."
+    },
+    "ModManager.PageTexts.Lines.toolsBusySafe": {
+      "en": "SAFE START is set up. Its buttons are at the bottom of the screen.",
+      "zh": "「安全启动」已准备好。它的按钮在界面底部。",
+      "text": "Le DÉMARRAGE SÉCURISÉ est prêt. Ses boutons sont en bas de l'écran."
+    },
+    "ModManager.PageTexts.Lines.toolsBusyFind": {
+      "en": "FIND THE PROBLEM MOD is running. Its buttons are at the bottom of the screen.",
+      "zh": "「查找问题模组」正在进行。它的按钮在界面底部。",
+      "text": "TROUVER LE MOD FAUTIF est en cours. Ses boutons sont en bas de l'écran."
+    },
+    "ModManager.PageTexts.Lines.refuseNothing": {
+      "en": "No mod can be turned off right now, so there is nothing to test.",
+      "zh": "现在没有可以关闭的模组，所以没有可测试的。",
+      "text": "Aucun mod ne peut être désactivé pour l'instant, donc il n'y a rien à tester."
+    },
+    "ModManager.PageTexts.Lines.refuseFiles": {
+      "en": "Some mod files can only be moved after the game restarts. Restart the game, then try again.",
+      "zh": "有些模组文件要等游戏重启后才能移动。请先重启游戏，然后再试。",
+      "text": "Certains fichiers de mods ne peuvent être déplacés qu'après un redémarrage du jeu. Redémarrez le jeu, puis réessayez."
+    },
+    "ModManager.PageTexts.Lines.crashTitle": {
+      "en": "Last session",
+      "zh": "上次运行",
+      "text": "Dernière session"
+    },
+    "ModManager.PageTexts.Lines.crashBody": {
+      "en": "The game didn't close normally last time. It may have crashed, or it was closed some other way, like from Task Manager.",
+      "zh": "上次游戏没有正常关闭。可能是崩溃了，也可能是用其他方式关闭的，比如任务管理器。",
+      "text": "Le jeu ne s'est pas fermé normalement la dernière fois. Il a peut-être planté, ou il a été fermé autrement, par exemple depuis le Gestionnaire des tâches."
+    },
+    "ModManager.PageTexts.Lines.crashMods": {
+      "en": "The newest errors before it ended came from {0}. If it happens again, try turning those off first, or use FIND THE PROBLEM MOD below.",
+      "zh": "结束前最新的错误来自 {0}。如果再次发生，可以先试着关闭这些模组，或者使用下面的「查找问题模组」。",
+      "text": "Les dernières erreurs avant la fin venaient de {0}. Si ça recommence, essayez d'abord de les désactiver, ou utilisez TROUVER LE MOD FAUTIF ci-dessous."
+    },
+    "ModManager.PageTexts.Lines.crashNoMods": {
+      "en": "No mod logged an error before it ended. If it keeps happening, FIND THE PROBLEM MOD below can find the mod that causes it.",
+      "zh": "结束前没有模组记录错误。如果经常这样，下面的「查找问题模组」可以找出导致问题的模组。",
+      "text": "Aucun mod n'a enregistré d'erreur avant la fin. Si ça continue, TROUVER LE MOD FAUTIF ci-dessous peut trouver le mod qui le cause."
+    },
+    "ModManager.PageTexts.Lines.safeOff": {
+      "en": "Off: {0}.",
+      "zh": "关闭的模组：{0}。",
+      "text": "Désactivés : {0}."
+    },
+    "ModManager.PageTexts.Lines.planTitle": {
+      "en": "FIND THE PROBLEM MOD: ROUND {0}",
+      "zh": "查找问题模组：第 {0} 轮",
+      "text": "TROUVER LE MOD FAUTIF : MANCHE {0}"
+    },
+    "ModManager.PageTexts.Lines.planSetUp": {
+      "en": "Round {0} is set up for the next start. Quit the game and start it again.",
+      "zh": "第 {0} 轮已为下次启动准备好。请退出游戏，然后重新启动。",
+      "text": "La manche {0} est prête pour le prochain lancement. Quittez le jeu et relancez-le."
+    },
+    "ModManager.PageTexts.Lines.planPlay": {
+      "en": "Play until the problem would show up, then say how it went. If the game crashes, just start it again. The next round is already set up.",
+      "zh": "请玩到问题本该出现的时候，然后告诉它结果。如果游戏崩溃，直接重新启动即可，下一轮已经准备好了。",
+      "text": "Jouez jusqu'au moment où le problème devrait apparaître, puis dites comment ça s'est passé. Si le jeu plante, relancez-le simplement. La manche suivante est déjà prête."
+    },
+    "ModManager.PageTexts.Lines.planCrashed": {
+      "en": "The game didn't close normally during round {0}, so that round counts as still broken.",
+      "zh": "第 {0} 轮时游戏没有正常关闭，所以那一轮算作还是有问题。",
+      "text": "Le jeu ne s'est pas fermé normalement pendant la manche {0}, donc cette manche compte comme toujours cassé."
+    },
+    "ModManager.PageTexts.Lines.planOff": {
+      "en": "Off in this round: {0}.",
+      "zh": "这一轮关闭的模组：{0}。",
+      "text": "Désactivés pendant cette manche : {0}."
+    },
+    "ModManager.PageTexts.Lines.planFailed": {
+      "en": "These mods' files couldn't be moved, so they may not be on or off as planned: {0}. The Mod Manager's log says why.",
+      "zh": "这些模组的文件无法移动，所以它们可能没有按计划开启或关闭：{0}。模组管理器的日志写明了原因。",
+      "text": "Les fichiers de ces mods n'ont pas pu être déplacés, donc ils ne sont peut-être pas activés ou désactivés comme prévu : {0}. Le journal du Gestionnaire de mods dit pourquoi."
+    },
+    "ModManager.PageTexts.Lines.foundOne": {
+      "en": "The problem comes from {0}. It stays off from the next start.",
+      "zh": "问题出在 {0}。从下次启动起它会保持关闭。",
+      "text": "Le problème vient de {0}. Il reste désactivé à partir du prochain lancement."
+    },
+    "ModManager.PageTexts.Lines.foundMany": {
+      "en": "The problem comes from one of these mods, which can only be turned off together: {0}. They stay off from the next start.",
+      "zh": "问题出在这几个只能一起关闭的模组之一：{0}。从下次启动起它们会保持关闭。",
+      "text": "Le problème vient de l'un de ces mods, qui ne peuvent être désactivés qu'ensemble : {0}. Ils restent désactivés à partir du prochain lancement."
+    },
+    "ModManager.PageTexts.Lines.foundAlsoOffOne": {
+      "en": "These mods need it, so they stay off too: {0}.",
+      "zh": "这些模组需要它，所以也会保持关闭：{0}。",
+      "text": "Ces mods en ont besoin, donc ils restent désactivés aussi : {0}."
+    },
+    "ModManager.PageTexts.Lines.foundAlsoOffMany": {
+      "en": "These mods need them, so they stay off too: {0}.",
+      "zh": "这些模组需要它们，所以也会保持关闭：{0}。",
+      "text": "Ces mods en ont besoin, donc ils restent désactivés aussi : {0}."
+    },
+    "ModManager.PageTexts.Lines.foundRest": {
+      "en": "Every other mod is back on from the next start. To use a mod again, turn it on in MODS.",
+      "zh": "其他模组从下次启动起都会重新开启。想再用某个模组，在「MODS」里开启它即可。",
+      "text": "Tous les autres mods sont réactivés à partir du prochain lancement. Pour réutiliser un mod, activez-le dans MODS."
+    },
+    "ModManager.PageTexts.Lines.notFound": {
+      "en": "It couldn't find one mod that causes the problem. The problem may not show up every time, or it may come from a mod the Mod Manager can't turn off, or from the game itself. Every mod is back on from the next start.",
+      "zh": "没能找到导致问题的某一个模组。问题可能不是每次都会出现，也可能来自模组管理器无法关闭的模组，或者游戏本身。从下次启动起所有模组都会重新开启。",
+      "text": "Impossible de trouver un mod unique qui cause le problème. Le problème n'apparaît peut-être pas à chaque fois, ou il vient d'un mod que le Gestionnaire de mods ne peut pas désactiver, ou du jeu lui-même. Tous les mods sont réactivés à partir du prochain lancement."
+    },
+    "ModManager.PageTexts.Lines.planStopped": {
+      "en": "Stopped. Every mod it turned off is back on from the next start.",
+      "zh": "已停止。它关闭的模组从下次启动起都会重新开启。",
+      "text": "Arrêté. Tous les mods qu'il a désactivés sont réactivés à partir du prochain lancement."
+    },
+    "ModManager.PageTexts.Lines.dataTitle": {
+      "en": "Game data check",
+      "zh": "游戏数据检查",
+      "text": "Vérification des données du jeu"
+    },
+    "ModManager.PageTexts.Lines.dataIntro": {
+      "en": "Each time this screen opens, the game's tables (items, recipes, buildings and the rest) are compared with a copy taken when the game loaded them. Changes no mod reported through Exiled's Toolkit are listed here. A change made while the game was still loading is in the copy, so it can't show.",
+      "zh": "每次打开这个界面时，都会把游戏的数据表（物品、配方、建筑等）和游戏载入它们时保存的副本对比。这里列出没有模组通过 Exiled's Toolkit 报告的改动。游戏还在载入时做的改动已经在副本里，所以不会显示。",
+      "text": "À chaque ouverture de cet écran, les tables du jeu (objets, recettes, bâtiments et le reste) sont comparées avec une copie prise quand le jeu les a chargées. Les changements qu'aucun mod n'a signalés via Exiled's Toolkit sont listés ici. Un changement fait pendant que le jeu chargeait encore est dans la copie, donc il ne peut pas apparaître."
+    },
+    "ModManager.PageTexts.Lines.dataWaiting": {
+      "en": "The game hasn't loaded its tables yet. They are checked the next time this screen opens after it has.",
+      "zh": "游戏还没有载入数据表。载入后再打开这个界面时就会检查。",
+      "text": "Le jeu n'a pas encore chargé ses tables. Elles seront vérifiées à la prochaine ouverture de cet écran après leur chargement."
+    },
+    "ModManager.PageTexts.Lines.dataChecking": {
+      "en": "Checking the game's tables...",
+      "zh": "正在检查游戏的数据表...",
+      "text": "Vérification des tables du jeu..."
+    },
+    "ModManager.PageTexts.Lines.dataLoadedFirst": {
+      "en": "The game loaded its tables before the Mod Manager started, so there is no clean copy to compare them with.",
+      "zh": "游戏在模组管理器启动之前就载入了数据表，所以没有干净的副本可以对比。",
+      "text": "Le jeu a chargé ses tables avant le lancement du Gestionnaire de mods, donc il n'y a pas de copie propre pour les comparer."
+    },
+    "ModManager.PageTexts.Lines.dataUnreadable": {
+      "en": "The Mod Manager couldn't read the game's tables, so they aren't checked. A game update may have changed how they are stored. The Mod Manager's log says which table and why.",
+      "zh": "模组管理器无法读取游戏的数据表，所以没有检查。可能是游戏更新改变了它们的存放方式。模组管理器的日志写明了是哪个表以及原因。",
+      "text": "Le Gestionnaire de mods n'a pas pu lire les tables du jeu, donc elles ne sont pas vérifiées. Une mise à jour du jeu a peut-être changé leur stockage. Le journal du Gestionnaire de mods dit quelle table et pourquoi."
+    },
+    "ModManager.PageTexts.Lines.dataSame": {
+      "en": "All {0} tables ({1} rows) are just as the game loaded them.",
+      "zh": "全部 {0} 个数据表（{1} 行）都和游戏载入时一样。",
+      "text": "Les {0} tables ({1} lignes) sont toutes telles que le jeu les a chargées."
+    },
+    "ModManager.PageTexts.Lines.dataWriters": {
+      "en": "Running mods whose code changes this table: {0}.",
+      "zh": "代码会改动这个数据表的运行中模组：{0}。",
+      "text": "Mods en cours dont le code change cette table : {0}."
+    },
+    "ModManager.PageTexts.Lines.dataNoWriter": {
+      "en": "None of the running mods' code changes this table in a way the Mod Manager can see. A mod may change it some other way, or the game may have changed it.",
+      "zh": "运行中的模组里，没有哪个的代码以模组管理器能看到的方式改动这个数据表。可能是某个模组用别的方式改动了它，也可能是游戏改动的。",
+      "text": "Aucun code des mods en cours ne change cette table d'une façon que le Gestionnaire de mods peut voir. Un mod l'a peut-être changée autrement, ou le jeu l'a changée."
+    },
+    "ModManager.PageTexts.Lines.dataRowAdded": {
+      "en": "Row {0} added",
+      "zh": "新增第 {0} 行",
+      "text": "Ligne {0} ajoutée"
+    },
+    "ModManager.PageTexts.Lines.dataRowRemoved": {
+      "en": "Row {0} removed",
+      "zh": "删除第 {0} 行",
+      "text": "Ligne {0} supprimée"
+    },
+    "ModManager.PageTexts.Lines.dataWasNow": {
+      "en": "{0} {1}: was {2}, now {3}",
+      "zh": "{0} {1}：原为 {2}，现为 {3}",
+      "text": "{0} {1} : avant {2}, maintenant {3}"
+    },
+    "ModManager.PageTexts.Lines.dataTextChanged": {
+      "en": "{0} {1}: changed",
+      "zh": "{0} {1}：已改动",
+      "text": "{0} {1} : modifié"
+    },
+    "ModManager.PageTexts.Lines.dataAgain": {
+      "en": "CHECK AGAIN",
+      "zh": "重新检查",
+      "text": "VÉRIFIER À NOUVEAU"
+    },
+    "ModManager.PageTexts.Lines.codeTitle": {
+      "en": "Game code check",
+      "zh": "游戏代码检查",
+      "text": "Vérification du code du jeu"
+    },
+    "ModManager.PageTexts.Lines.codeIntro": {
+      "en": "The first time this screen opens, and again after the mods' patches change, the game's code is compared with GameAssembly.dll on disk. Harmony patches and changes mods reported through Exiled's Toolkit are left out. Any other change is listed here, by the game method it is in.",
+      "zh": "第一次打开这个界面时，以及模组的补丁有变化之后，会把游戏的代码和磁盘上的 GameAssembly.dll 对比。Harmony 补丁和模组通过 Exiled's Toolkit 报告的改动不算在内。其他改动按所在的游戏方法列在这里。",
+      "text": "À la première ouverture de cet écran, puis après chaque changement des patchs des mods, le code du jeu est comparé avec GameAssembly.dll sur le disque. Les patchs Harmony et les changements signalés via Exiled's Toolkit sont exclus. Tout autre changement est listé ici, par méthode du jeu concernée."
+    },
+    "ModManager.PageTexts.Lines.codeChecking": {
+      "en": "Checking the game's code...",
+      "zh": "正在检查游戏的代码...",
+      "text": "Vérification du code du jeu..."
+    },
+    "ModManager.PageTexts.Lines.codeUnreadable": {
+      "en": "The Mod Manager couldn't read the game's code or GameAssembly.dll, so the code isn't checked. The Mod Manager's log says why.",
+      "zh": "模组管理器无法读取游戏的代码或 GameAssembly.dll，所以没有检查代码。模组管理器的日志写明了原因。",
+      "text": "Le Gestionnaire de mods n'a pas pu lire le code du jeu ou GameAssembly.dll, donc le code n'est pas vérifié. Le journal du Gestionnaire de mods dit pourquoi."
+    },
+    "ModManager.PageTexts.Lines.codeFileChanged": {
+      "en": "GameAssembly.dll on disk is from a different game build than the one running. The game was probably updated while it was open. Restart the game to check its code.",
+      "zh": "磁盘上的 GameAssembly.dll 和正在运行的游戏不是同一个版本，可能是游戏开着时更新了。重启游戏后才能检查代码。",
+      "text": "GameAssembly.dll sur le disque vient d'une autre version du jeu que celle qui tourne. Le jeu a sans doute été mis à jour pendant qu'il était ouvert. Redémarrez le jeu pour vérifier son code."
+    },
+    "ModManager.PageTexts.Lines.codeTooMany": {
+      "en": "Far more of the game's code differs from GameAssembly.dll than mods ever change, so the file on disk doesn't match the running game. Restart the game to check its code.",
+      "zh": "游戏代码和 GameAssembly.dll 的差别远多于模组会做的改动，所以磁盘上的文件和正在运行的游戏对不上。重启游戏后才能检查代码。",
+      "text": "Le code du jeu diffère bien plus de GameAssembly.dll que ce que les mods changent jamais, donc le fichier sur le disque ne correspond pas au jeu qui tourne. Redémarrez le jeu pour vérifier son code."
+    },
+    "ModManager.PageTexts.Lines.codeSame": {
+      "en": "All {0} MB of the game's code matches GameAssembly.dll.",
+      "zh": "全部 {0} MB 游戏代码都和 GameAssembly.dll 中的一样。",
+      "text": "Les {0} Mo de code du jeu correspondent tous à GameAssembly.dll."
+    },
+    "ModManager.PageTexts.Lines.codeChangers": {
+      "en": "Running mods whose code can change the game's code outside Harmony: {0}.",
+      "zh": "能在 Harmony 之外改动游戏代码的运行中模组：{0}。",
+      "text": "Mods en cours dont le code peut changer le code du jeu en dehors de Harmony : {0}."
+    },
+    "ModManager.PageTexts.Lines.codeNoChanger": {
+      "en": "None of the running mods can change the game's code outside Harmony in a way the Mod Manager can see. Another program, or a mod that loads its code some other way, may have made these changes.",
+      "zh": "运行中的模组里，没有哪个能以模组管理器看得到的方式在 Harmony 之外改动游戏代码。可能是别的程序，或用其他方式载入代码的模组做了这些改动。",
+      "text": "Aucun des mods en cours ne peut changer le code du jeu en dehors de Harmony d'une façon que le Gestionnaire de mods peut voir. Un autre programme, ou un mod qui charge son code autrement, a pu faire ces changements."
+    },
+    "ModManager.PageTexts.Lines.hBepInEx": {
+      "en": "BepInEx {0} is installed",
+      "zh": "安装的是 BepInEx {0}",
+      "text": "BepInEx {0} est installé"
+    },
+    "ModManager.PageTexts.Lines.hBepInExBody": {
+      "en": "These mods are made and tested on BepInEx {0} for IL2CPP games. Another build can keep mods from starting or cause errors. If mods misbehave, install that build.",
+      "zh": "这些模组是在适用于 IL2CPP 游戏的 BepInEx {0} 上制作和测试的。其他版本可能让模组无法启动或出错。如果模组出现问题，请安装这个版本。",
+      "text": "Ces mods sont faits et testés sur BepInEx {0} pour les jeux IL2CPP. Une autre version peut empêcher les mods de se lancer ou causer des erreurs. Si des mods se comportent mal, installez cette version."
+    },
+    "ModManager.PageTexts.Lines.hToolkit": {
+      "en": "{0} needs a newer Exiled's Toolkit",
+      "zh": "{0} 需要更新版本的 Exiled's Toolkit",
+      "text": "{0} a besoin d'un Exiled's Toolkit plus récent"
+    },
+    "ModManager.PageTexts.Lines.hToolkitBody": {
+      "en": "It needs {0}, and you have version {1}, so BepInEx will not start it. Update Exiled's Toolkit.",
+      "zh": "它需要 {0}，而你的版本是 {1}，所以 BepInEx 不会启动它。请更新 Exiled's Toolkit。",
+      "text": "Il a besoin de la {0}, et vous avez la version {1}, donc BepInEx ne le lancera pas. Mettez à jour Exiled's Toolkit."
+    },
+    "ModManager.PageTexts.Lines.hSameGuid": {
+      "en": "One mod is in more than one DLL: {0}",
+      "zh": "同一个模组出现在多个 DLL 中：{0}",
+      "text": "Un même mod est dans plusieurs DLL : {0}"
+    },
+    "ModManager.PageTexts.Lines.hSameGuidBody": {
+      "en": "BepInEx starts only one of them, and it may not be the newest. Keep one and delete the others:",
+      "zh": "BepInEx 只会启动其中一个，而且可能不是最新的。保留一个，删除其他的：",
+      "text": "BepInEx n'en lance qu'une, et ce n'est peut-être pas la plus récente. Gardez-en une et supprimez les autres :"
+    },
+    "ModManager.PageTexts.Lines.hSameDll": {
+      "en": "The same DLL is installed twice",
+      "zh": "同一个 DLL 安装了两次",
+      "text": "La même DLL est installée deux fois"
+    },
+    "ModManager.PageTexts.Lines.hSameDllBody": {
+      "en": "Only one copy is used, and it may be the older one. Keep one and delete the others:",
+      "zh": "只会用到其中一份，而且可能是旧的那份。保留一个，删除其他的：",
+      "text": "Une seule copie est utilisée, et c'est peut-être la plus ancienne. Gardez-en une et supprimez les autres :"
+    },
+    "ModManager.PageTexts.Lines.hNested": {
+      "en": "This folder should not be in plugins",
+      "zh": "这个文件夹不应该在 plugins 里面",
+      "text": "Ce dossier ne devrait pas être dans plugins"
+    },
+    "ModManager.PageTexts.Lines.hNestedBody": {
+      "en": "This usually means a mod was unpacked one folder too deep. Its DLLs still start, but anything in it meant for BepInEx/config or BepInEx/patchers does nothing there. Move what is inside to the right folders:",
+      "zh": "这通常说明模组解压时多了一层文件夹。里面的 DLL 仍会启动，但本该放进 BepInEx/config 或 BepInEx/patchers 的文件放在这里不起作用。请把里面的内容移到正确的文件夹：",
+      "text": "Ça veut souvent dire qu'un mod a été décompressé un dossier trop bas. Ses DLL se lancent quand même, mais ce qui devait aller dans BepInEx/config ou BepInEx/patchers ne sert à rien là. Déplacez ce qu'il contient dans les bons dossiers :"
+    },
+    "ModManager.PageTexts.Lines.hUnused": {
+      "en": "Settings files without a mod",
+      "zh": "没有对应模组的设置文件",
+      "text": "Fichiers de paramètres sans mod"
+    },
+    "ModManager.PageTexts.Lines.hUnusedBody": {
+      "en": "No installed mod goes by these names, so they are most likely left from mods you removed. They do nothing and can be deleted from BepInEx/config:",
+      "zh": "没有已安装的模组用到这些名字，所以它们很可能是已移除的模组留下的。它们不起作用，可以从 BepInEx/config 删除：",
+      "text": "Aucun mod installé ne porte ces noms, donc ils restent sans doute de mods que vous avez retirés. Ils ne font rien et peuvent être supprimés de BepInEx/config :"
+    },
+    "ModManager.PageTexts.Lines.pendShow": {
+      "en": "SHOW",
+      "zh": "展开",
+      "text": "AFFICHER"
+    },
+    "ModManager.PageTexts.Lines.pendHide": {
+      "en": "HIDE",
+      "zh": "收起",
+      "text": "MASQUER"
+    },
+    "ModManager.PageTexts.Lines.undo": {
+      "en": "UNDO",
+      "zh": "撤销",
+      "text": "ANNULER"
+    },
+    "ModManager.PageTexts.Lines.quitGame": {
+      "en": "QUIT GAME",
+      "zh": "退出游戏",
+      "text": "QUITTER LE JEU"
+    },
+    "ModManager.PageTexts.Lines.pendOn": {
+      "en": "turns on",
+      "zh": "将开启",
+      "text": "s'active"
+    },
+    "ModManager.PageTexts.Lines.pendOnHeld": {
+      "en": "turns on, its files change at the next start, so restart first",
+      "zh": "将开启，它的文件将在下次启动时更换，请先重启游戏",
+      "text": "s'active, ses fichiers changent au prochain lancement, redémarrez d'abord"
+    },
+    "ModManager.PageTexts.Lines.pendOff": {
+      "en": "turns off",
+      "zh": "将关闭",
+      "text": "se désactive"
+    },
+    "ModManager.PageTexts.Lines.pendOffHeld": {
+      "en": "turns off, its files change at the next start, so restart first",
+      "zh": "将关闭，它的文件将在下次启动时更换，请先重启游戏",
+      "text": "se désactive, ses fichiers changent au prochain lancement, redémarrez d'abord"
+    },
+    "ModManager.PageTexts.Lines.pendUninstalled": {
+      "en": "uninstalled",
+      "zh": "已卸载",
+      "text": "désinstallé"
+    },
+    "ModManager.PageTexts.Lines.pendUpdate": {
+      "en": "update to {0} installed",
+      "zh": "已安装更新 {0}",
+      "text": "mise à jour vers la {0} installée"
+    },
+    "ModManager.PageTexts.Lines.pendRollback": {
+      "en": "rolled back to {0}",
+      "zh": "已退回到 {0}",
+      "text": "revenu à la {0}"
+    },
+    "ModManager.PageTexts.Lines.pendSetting": {
+      "en": "{0} changed, applies after a restart",
+      "zh": "「{0}」已修改，重启后生效",
+      "text": "{0} modifié, s'applique après un redémarrage"
+    },
+    "ModManager.PageTexts.Lines.pendSettingMaybe": {
+      "en": "{0} changed, may apply only after a restart",
+      "zh": "「{0}」已修改，可能需要重启才生效",
+      "text": "{0} modifié, peut ne s'appliquer qu'après un redémarrage"
+    },
+    "ModManager.PageTexts.Lines.quitTitle": {
+      "en": "Quit the game now?",
+      "zh": "现在退出游戏？",
+      "text": "Quitter le jeu maintenant ?"
+    },
+    "ModManager.PageTexts.Lines.quitBody": {
+      "en": "The game saves your run as it does when you close its window. Start it again to use the changes.",
+      "zh": "游戏会像关闭窗口时一样保存你的进度。重新启动游戏即可使用这些改动。",
+      "text": "Le jeu sauvegarde votre partie comme quand vous fermez sa fenêtre. Relancez-le pour utiliser les changements."
+    },
+    "ModManager.PageTexts.Lines.quitYes": {
+      "en": "QUIT NOW",
+      "zh": "立即退出",
+      "text": "QUITTER MAINTENANT"
+    },
+    "ModManager.PageTexts.Lines.pageWorkshop": {
+      "en": "WORKSHOP",
+      "zh": "创意工坊",
+      "text": "WORKSHOP"
+    },
+    "ModManager.PageTexts.Lines.fromWorkshop": {
+      "en": "From the Workshop",
+      "zh": "来自创意工坊",
+      "text": "Depuis le Workshop"
+    },
+    "ModManager.PageTexts.Lines.moveTop": {
+      "en": "Move to the top",
+      "zh": "移到最前",
+      "text": "Mettre tout en haut"
+    },
+    "ModManager.PageTexts.Lines.moveBottom": {
+      "en": "Move to the bottom",
+      "zh": "移到最后",
+      "text": "Mettre tout en bas"
+    },
+    "ModManager.PageTexts.Lines.gmTitle": {
+      "en": "Game mods",
+      "zh": "游戏 Mod",
+      "text": "Mods du jeu"
+    },
+    "ModManager.PageTexts.Lines.gmIntro": {
+      "en": "Mods the game loads itself: Workshop items you subscribe to and folders in the game's Mods folder. This is the same list as the game's Mods screen, and a change made here shows there too.",
+      "zh": "由游戏加载的 Mod：你在创意工坊订阅的条目，以及游戏 Mods 文件夹里的文件夹。这和游戏的 Mod 界面是同一份列表，在这里的改动那边也会看到。",
+      "text": "Les mods que le jeu charge lui-même : les objets du Workshop auxquels vous êtes abonné et les dossiers du dossier Mods du jeu. C'est la même liste que l'écran Mods du jeu, et un changement fait ici s'y voit aussi."
+    },
+    "ModManager.PageTexts.Lines.gmFolder": {
+      "en": "OPEN THE MODS FOLDER",
+      "zh": "打开 Mods 文件夹",
+      "text": "OUVRIR LE DOSSIER MODS"
+    },
+    "ModManager.PageTexts.Lines.gmSteam": {
+      "en": "VIEW IN STEAM",
+      "zh": "在 Steam 中查看",
+      "text": "VOIR DANS STEAM"
+    },
+    "ModManager.PageTexts.Lines.gmOn": {
+      "en": "On",
+      "zh": "已开启",
+      "text": "Activé"
+    },
+    "ModManager.PageTexts.Lines.gmOrderHint": {
+      "en": "When two mods change the same number or rule, the one higher up wins. When two change the same character's looks, the lower one wins. If nothing clashes, leave the order as it is. A new order takes effect after a restart.",
+      "zh": "多个 Mod 改同一个数值或规则时，以排在前面的为准；换同一个角色外观时，以排在后面的为准。没有冲突就不用调，调整后重启游戏生效。",
+      "text": "Quand deux mods changent le même chiffre ou la même règle, celui du haut l'emporte. Quand deux mods changent l'apparence du même personnage, celui du bas l'emporte. Si rien ne se chevauche, laissez l'ordre tel quel. Un nouvel ordre s'applique après un redémarrage."
+    },
+    "ModManager.PageTexts.Lines.gmNoneShown": {
+      "en": "No mods match.",
+      "zh": "没有符合条件的 Mod。",
+      "text": "Aucun mod ne correspond."
+    },
+    "ModManager.PageTexts.Lines.gmEmpty": {
+      "en": "No mods yet. Put a mod in the Mods folder in the game's folder, or subscribe to one on the Workshop.",
+      "zh": "还没有 Mod。把 Mod 放进游戏目录的 Mods 文件夹，或在创意工坊订阅。",
+      "text": "Pas encore de mod. Mettez un mod dans le dossier Mods du dossier du jeu, ou abonnez-vous à un mod sur le Workshop."
+    },
+    "ModManager.PageTexts.Lines.gmFreshName": {
+      "en": "Workshop item {0}",
+      "zh": "创意工坊条目 {0}",
+      "text": "Objet du Workshop {0}"
+    },
+    "ModManager.PageTexts.Lines.gmFreshLine": {
+      "en": "Just subscribed. Its name shows and it loads after you restart the game.",
+      "zh": "刚订阅，重启游戏后会显示名称并加载。",
+      "text": "Abonnement tout juste fait. Son nom s'affiche et il se charge après le redémarrage du jeu."
+    },
+    "ModManager.PageTexts.Lines.gmErrorTitle": {
+      "en": "Couldn't read the game's mod list.",
+      "zh": "读不到游戏的 Mod 列表。",
+      "text": "Impossible de lire la liste des mods du jeu."
+    },
+    "ModManager.PageTexts.Lines.gmReason": {
+      "en": "Reason: {0}",
+      "zh": "原因：{0}",
+      "text": "Raison : {0}"
+    },
+    "ModManager.PageTexts.Lines.gmSafeMode": {
+      "en": "The game started in safe mode, so it loaded no mods from the Workshop or the Mods folder.",
+      "zh": "当前为安全模式，社区内容未加载。",
+      "text": "Le jeu a démarré en mode sans échec, donc il n'a chargé aucun mod du Workshop ni du dossier Mods."
+    },
+    "ModManager.PageTexts.Lines.gmNotReady": {
+      "en": "The game loaded no mods this time. Restart the game to load them.",
+      "zh": "本次启动没有加载 Mod，重启游戏后生效。",
+      "text": "Le jeu n'a chargé aucun mod cette fois. Redémarrez le jeu pour les charger."
+    },
+    "ModManager.PageTexts.Lines.gmReadOnly": {
+      "en": "The game can't save mod settings right now, so the switches are off.",
+      "zh": "现在无法保存 Mod 设置，开关已停用。",
+      "text": "Le jeu ne peut pas enregistrer les réglages des mods pour l'instant, donc les interrupteurs sont désactivés."
+    },
+    "ModManager.PageTexts.Lines.gmRestartBoth": {
+      "en": "You changed {0} and subscribed to {1}. They take effect after you restart the game.",
+      "zh": "你改了 {0}，有 {1}，重启游戏后生效。",
+      "text": "Vous avez changé {0} et vous êtes abonné à {1}. Ça s'applique après le redémarrage du jeu."
+    },
+    "ModManager.PageTexts.Lines.gmRestartNone": {
+      "en": "Changes to mods take effect after you restart the game.",
+      "zh": "Mod 的改动在重启游戏后生效。",
+      "text": "Les changements de mods s'appliquent après le redémarrage du jeu."
+    },
+    "ModManager.PageTexts.Lines.gmRestartBtn": {
+      "en": "RESTART GAME",
+      "zh": "重启游戏",
+      "text": "REDÉMARRER LE JEU"
+    },
+    "ModManager.PageTexts.Lines.gmRestartAsk": {
+      "en": "Restart the game now?",
+      "zh": "现在重启游戏？",
+      "text": "Redémarrer le jeu maintenant ?"
+    },
+    "ModManager.PageTexts.Lines.gmRestartYes": {
+      "en": "RESTART NOW",
+      "zh": "立即重启",
+      "text": "REDÉMARRER MAINTENANT"
+    },
+    "ModManager.PageTexts.Lines.gmRestartBody": {
+      "en": "The game closes and Steam opens it again. Your run is saved the same way as when you close the game window.",
+      "zh": "游戏将退出，并通过 Steam 自动重新打开。你的进度会像关闭游戏窗口时一样保存。",
+      "text": "Le jeu se ferme et Steam le rouvre. Votre partie est sauvegardée comme quand vous fermez la fenêtre du jeu."
+    },
+    "ModManager.PageTexts.Lines.gmNoRestartBody": {
+      "en": "The game closes and saves your run, the same as when you close its window. Start it again from Steam to use the changes.",
+      "zh": "游戏会像关闭窗口时一样保存你的进度并退出。请从 Steam 重新打开游戏，改动才会生效。",
+      "text": "Le jeu se ferme et sauvegarde votre partie, comme quand vous fermez sa fenêtre. Relancez-le depuis Steam pour utiliser les changements."
+    },
+    "ModManager.PageTexts.Lines.gmBadges.wait": {
+      "en": "NEEDS YOUR CONFIRM",
+      "zh": "等待你确认",
+      "text": "À CONFIRMER"
+    },
+    "ModManager.PageTexts.Lines.gmBadges.blocked": {
+      "en": "BLOCKED",
+      "zh": "已屏蔽",
+      "text": "BLOQUÉ"
+    },
+    "ModManager.PageTexts.Lines.gmBadges.overridden": {
+      "en": "DUPLICATE",
+      "zh": "重复",
+      "text": "DOUBLON"
+    },
+    "ModManager.PageTexts.Lines.gmBadges.pending": {
+      "en": "AFTER RESTART",
+      "zh": "重启后生效",
+      "text": "APRÈS REDÉMARRAGE"
+    },
+    "ModManager.PageTexts.Lines.gmBadges.script": {
+      "en": "SCRIPTS",
+      "zh": "含脚本",
+      "text": "SCRIPTS"
+    },
+    "ModManager.PageTexts.Lines.gmWorkshop": {
+      "en": "Workshop",
+      "zh": "创意工坊",
+      "text": "Workshop"
+    },
+    "ModManager.PageTexts.Lines.gmLocal": {
+      "en": "Local mod",
+      "zh": "本地 Mod",
+      "text": "Mod local"
+    },
+    "ModManager.PageTexts.Lines.gmUpdated": {
+      "en": "Updated {0}",
+      "zh": "更新于 {0}",
+      "text": "Mis à jour {0}"
+    },
+    "ModManager.PageTexts.Lines.gmTurnOn": {
+      "en": "Turn on",
+      "zh": "开启",
+      "text": "Activer"
+    },
+    "ModManager.PageTexts.Lines.gmTurnOff": {
+      "en": "Turn off",
+      "zh": "关闭",
+      "text": "Désactiver"
+    },
+    "ModManager.PageTexts.Lines.gmLines.confirmed": {
+      "en": "Confirmed, runs after a restart",
+      "zh": "已确认，重启游戏后运行",
+      "text": "Confirmé, se lance après un redémarrage"
+    },
+    "ModManager.PageTexts.Lines.gmLines.reEnabled": {
+      "en": "Turned back on, takes effect after a restart",
+      "zh": "已重新启用，重启游戏后生效",
+      "text": "Réactivé, s'applique après un redémarrage"
+    },
+    "ModManager.PageTexts.Lines.gmLines.slow": {
+      "en": "Its scripts ran too slowly, so the game turned this mod off",
+      "zh": "脚本运行太慢，游戏已关掉这个 Mod",
+      "text": "Ses scripts étaient trop lents, donc le jeu a désactivé ce mod"
+    },
+    "ModManager.PageTexts.Lines.gmLines.systemOff": {
+      "en": "Turned off the last time it ran",
+      "zh": "上次运行时被停用",
+      "text": "Désactivé lors de son dernier lancement"
+    },
+    "ModManager.PageTexts.Lines.gmLines.stopped": {
+      "en": "The game paused all script mods",
+      "zh": "游戏暂停了全部脚本 Mod",
+      "text": "Le jeu a mis en pause tous les mods à scripts"
+    },
+    "ModManager.PageTexts.Lines.gmLines.blocked": {
+      "en": "Blocked by the game, unsubscribe from it",
+      "zh": "已被游戏屏蔽，建议取消订阅",
+      "text": "Bloqué par le jeu, désabonnez-vous"
+    },
+    "ModManager.PageTexts.Lines.gmLines.dep": {
+      "en": "Needs {0}",
+      "zh": "需要「{0}」才能使用",
+      "text": "Requiert {0}"
+    },
+    "ModManager.PageTexts.Lines.gmLines.cycle": {
+      "en": "Needs a mod that needs it back, not loaded",
+      "zh": "和其它 Mod 互相依赖，没有加载",
+      "text": "A besoin d'un mod qui a besoin de lui, non chargé"
+    },
+    "ModManager.PageTexts.Lines.gmLines.damaged": {
+      "en": "Files damaged, not loaded",
+      "zh": "文件损坏，没有加载",
+      "text": "Fichiers endommagés, non chargé"
+    },
+    "ModManager.PageTexts.Lines.gmLines.newer": {
+      "en": "Needs a newer version of the game",
+      "zh": "需要更新版本的游戏",
+      "text": "Requiert une version plus récente du jeu"
+    },
+    "ModManager.PageTexts.Lines.gmLines.limits": {
+      "en": "Over the game's size limits for a mod, not loaded",
+      "zh": "超出单个 Mod 的大小限制，没有加载",
+      "text": "Dépasse les limites de taille du jeu pour un mod, non chargé"
+    },
+    "ModManager.PageTexts.Lines.gmLines.enabledLimit": {
+      "en": "Too many mods turned on, this one didn't load",
+      "zh": "启用的 Mod 太多，这个没有加载",
+      "text": "Trop de mods activés, celui-ci ne s'est pas chargé"
+    },
+    "ModManager.PageTexts.Lines.gmLines.idShortage": {
+      "en": "Ran out of ids, not loaded",
+      "zh": "编号不够分，没有加载",
+      "text": "Plus d'id disponibles, non chargé"
+    },
+    "ModManager.PageTexts.Lines.gmLines.publisherUnknown": {
+      "en": "Couldn't find the publisher, start the game online and confirm then",
+      "zh": "查不到发布者，联网启动后再确认",
+      "text": "Éditeur introuvable, lancez le jeu en ligne puis confirmez"
+    },
+    "ModManager.PageTexts.Lines.gmLines.scriptNew": {
+      "en": "Has scripts, loads after you confirm",
+      "zh": "含脚本，确认后才会加载",
+      "text": "Contient des scripts, se charge après confirmation"
+    },
+    "ModManager.PageTexts.Lines.gmLines.scriptAgain": {
+      "en": "Its scripts changed, confirm again",
+      "zh": "脚本有变化，需要你再次确认",
+      "text": "Ses scripts ont changé, confirmez à nouveau"
+    },
+    "ModManager.PageTexts.Lines.gmLines.overridden": {
+      "en": "Duplicate copy, not used",
+      "zh": "重复的副本，没有使用",
+      "text": "Copie en double, non utilisée"
+    },
+    "ModManager.PageTexts.Lines.gmLines.runtime": {
+      "en": "Its scripts were stopped this session",
+      "zh": "脚本这一局被停用了",
+      "text": "Ses scripts ont été arrêtés pendant cette session"
+    },
+    "ModManager.PageTexts.Lines.gmLines.simplified": {
+      "en": "Some looks were simplified",
+      "zh": "部分外观被简化了",
+      "text": "Certaines apparences ont été simplifiées"
+    },
+    "ModManager.PageTexts.Lines.gmLines.noBlurb": {
+      "en": "The author wrote no summary",
+      "zh": "作者没有写简介",
+      "text": "L'auteur n'a écrit aucun résumé"
+    },
+    "ModManager.PageTexts.Lines.gmHelps.confirmed.0": {
+      "en": "Confirmed",
+      "zh": "已确认",
+      "text": "Confirmé"
+    },
+    "ModManager.PageTexts.Lines.gmHelps.confirmed.1": {
+      "en": "Its scripts start running after you restart the game.",
+      "zh": "重启游戏后脚本开始运行。",
+      "text": "Ses scripts commencent à tourner après le redémarrage du jeu."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.reEnabled.0": {
+      "en": "Turned back on",
+      "zh": "已重新启用",
+      "text": "Réactivé"
+    },
+    "ModManager.PageTexts.Lines.gmHelps.reEnabled.1": {
+      "en": "Takes effect after you restart the game.",
+      "zh": "重启游戏后生效。",
+      "text": "S'applique après le redémarrage du jeu."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.slow.1": {
+      "en": "Last time, this mod's scripts ran too slowly and held the game back, so the game turned the mod off. Turn it back on and restart the game to use it again. It may make the game stutter.",
+      "zh": "这个 Mod 的脚本上次运行太慢、拖累了游戏，游戏已把这个 Mod 关掉。重新启用后重启游戏生效；重新启用可能导致卡顿。",
+      "text": "La dernière fois, les scripts de ce mod étaient trop lents et ralentissaient le jeu, donc le jeu a désactivé le mod. Réactivez-le et redémarrez le jeu pour l'utiliser à nouveau. Le jeu peut saccader."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.systemOff.1": {
+      "en": "The game turned this mod's scripts off the last time it ran. The reason is below. Turn it back on and restart the game to use it again.",
+      "zh": "这个 Mod 的脚本上次运行时被停用，原因见下。重新启用后重启游戏生效。",
+      "text": "Le jeu a désactivé les scripts de ce mod lors de son dernier lancement. La raison est ci-dessous. Réactivez-le et redémarrez le jeu pour l'utiliser à nouveau."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.stopped.1": {
+      "en": "The game paused every script mod, so this one won't load for now.",
+      "zh": "游戏暂停了全部脚本 Mod，这个 Mod 暂时不会加载。",
+      "text": "Le jeu a mis en pause tous les mods à scripts, donc celui-ci ne se chargera pas pour l'instant."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.blocked.0": {
+      "en": "The game blocked this mod",
+      "zh": "这个 Mod 已被游戏屏蔽",
+      "text": "Le jeu a bloqué ce mod"
+    },
+    "ModManager.PageTexts.Lines.gmHelps.blocked.1": {
+      "en": "It is known to cause problems, so it won't load. Unsubscribe from it on the Workshop.",
+      "zh": "它已知会导致问题，不会加载。建议在创意工坊取消订阅。",
+      "text": "Il est connu pour causer des problèmes, donc il ne se chargera pas. Désabonnez-vous sur le Workshop."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.depOff.1": {
+      "en": "This mod works together with {0}, but {0} isn't loaded right now. Turn it on or fix its problem first, then restart the game.",
+      "zh": "这个 Mod 要和「{0}」一起用，但「{0}」现在没有加载。请先启用它或解决它的问题，然后重启游戏。",
+      "text": "Ce mod fonctionne avec {0}, mais {0} n'est pas chargé pour l'instant. Activez-le ou réglez son problème d'abord, puis redémarrez le jeu."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.depMissing.1": {
+      "en": "This mod works together with {0}. Subscribe to it first, then restart the game.",
+      "zh": "这个 Mod 要和「{0}」一起用。请先订阅它，然后重启游戏。",
+      "text": "Ce mod fonctionne avec {0}. Abonnez-vous-y d'abord, puis redémarrez le jeu."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.cycle.1": {
+      "en": "This mod and a mod it needs each need the other, so the game can't tell which to load first. Contact the author.",
+      "zh": "这个 Mod 和它依赖的 Mod 互相依赖，游戏无法决定先加载谁。请联系作者。",
+      "text": "Ce mod et un mod dont il a besoin ont chacun besoin de l'autre, donc le jeu ne sait pas lequel charger en premier. Contactez l'auteur."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.damagedLocal.1": {
+      "en": "Download this mod again and replace its files in the Mods folder. If that doesn't help, contact the author.",
+      "zh": "请重新下载这个 Mod，替换 Mods 文件夹里的文件；仍不行请联系作者。",
+      "text": "Téléchargez ce mod à nouveau et remplacez ses fichiers dans le dossier Mods. Si ça ne règle rien, contactez l'auteur."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.damagedWorkshop.1": {
+      "en": "Unsubscribe from it on the Workshop, then subscribe again. If that doesn't help, contact the author.",
+      "zh": "请在创意工坊取消订阅后重新订阅；仍不行请联系作者。",
+      "text": "Désabonnez-vous sur le Workshop, puis réabonnez-vous. Si ça ne règle rien, contactez l'auteur."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.newer.1": {
+      "en": "Update the game to the latest version. If it's already the latest, this mod was made for a test build. Wait for the game update, or contact the author.",
+      "zh": "请把游戏更新到最新版本。如果已经是最新版本，说明这个 Mod 是给测试版做的，请等游戏更新，或联系作者。",
+      "text": "Mettez le jeu à jour vers la dernière version. S'il est déjà à jour, ce mod a été fait pour une version de test. Attendez la mise à jour du jeu, ou contactez l'auteur."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.limits.0": {
+      "en": "This mod is too big, not loaded",
+      "zh": "这个 Mod 太大了，没有加载",
+      "text": "Ce mod est trop gros, non chargé"
+    },
+    "ModManager.PageTexts.Lines.gmHelps.limits.1": {
+      "en": "Its file size or the amount of content in it is over the game's limit for one mod. Contact the author.",
+      "zh": "它的文件大小或内容数量超出了游戏对单个 Mod 的限制。请联系作者。",
+      "text": "La taille de ses fichiers ou la quantité de contenu dépasse la limite du jeu pour un mod. Contactez l'auteur."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.enabledLimit.0": {
+      "en": "Too many mods turned on",
+      "zh": "启用的 Mod 太多了",
+      "text": "Trop de mods activés"
+    },
+    "ModManager.PageTexts.Lines.gmHelps.enabledLimit.1": {
+      "en": "More mods are turned on than the game allows, and this one is past the limit, so it didn't load. Turn off some you don't use, or move this one up, then restart the game.",
+      "zh": "同时启用的 Mod 超过了上限，排在后面的这个没有加载。关掉一些不用的 Mod，或把它往前排，然后重启游戏。",
+      "text": "Plus de mods sont activés que le jeu n'en accepte, et celui-ci est au-delà de la limite, donc il ne s'est pas chargé. Désactivez-en que vous n'utilisez pas, ou montez celui-ci, puis redémarrez le jeu."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.idShortage.1": {
+      "en": "The game ran out of ids to give mod content, so this mod didn't load. Turn off some mods you don't use and restart the game.",
+      "zh": "游戏能分配给 Mod 内容的编号用完了，这个 Mod 没有加载。关掉一些不用的 Mod 后重启游戏。",
+      "text": "Le jeu n'a plus d'id à donner au contenu des mods, donc ce mod ne s'est pas chargé. Désactivez des mods que vous n'utilisez pas et redémarrez le jeu."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.consent.0.noPublisher": {
+      "en": "Couldn't find the publisher",
+      "zh": "查不到发布者",
+      "text": "Éditeur introuvable"
+    },
+    "ModManager.PageTexts.Lines.gmHelps.consent.0.new": {
+      "en": "You need to confirm before it loads",
+      "zh": "启用前需要你确认",
+      "text": "Vous devez confirmer avant qu'il se charge"
+    },
+    "ModManager.PageTexts.Lines.gmHelps.consent.1.noPublisher": {
+      "en": "The game couldn't look up who published this mod. Start the game while you are online, then confirm it.",
+      "zh": "游戏查不到这个 Mod 的发布者。请联网启动游戏，然后再确认。",
+      "text": "Le jeu n'a pas pu savoir qui a publié ce mod. Lancez le jeu en étant en ligne, puis confirmez."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.consent.1.other": {
+      "en": "Confirm, then restart the game for its scripts to run. Without a confirm, this mod won't load.",
+      "zh": "确认后重启游戏，脚本才会运行；不确认的话这个 Mod 不会加载。",
+      "text": "Confirmez, puis redémarrez le jeu pour que ses scripts tournent. Sans confirmation, ce mod ne se chargera pas."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.overridden.0": {
+      "en": "Duplicate copy",
+      "zh": "重复的副本",
+      "text": "Copie en double"
+    },
+    "ModManager.PageTexts.Lines.gmHelps.overridden.1": {
+      "en": "You have two copies of this mod installed. The game uses the other one, so this one is not used. To use this one, turn the other off or move it out.",
+      "zh": "你同时装了这个 Mod 的两份，游戏正在使用另一份，这一份没有使用。想用这一份，请把另一份关掉或移走。",
+      "text": "Vous avez deux copies de ce mod installées. Le jeu utilise l'autre, donc celle-ci n'est pas utilisée. Pour utiliser celle-ci, désactivez l'autre ou retirez-la."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.other.1": {
+      "en": "This mod didn't load.",
+      "zh": "这个 Mod 没能加载。",
+      "text": "Ce mod ne s'est pas chargé."
+    },
+    "ModManager.PageTexts.Lines.gmHelps.runtime.1": {
+      "en": "This session, this mod's scripts ran into a problem and the game stopped them. Turn them back on and restart the game to use them again. It may make the game stutter.",
+      "zh": "这一局里这个 Mod 的脚本运行出了问题，游戏已停用它的脚本。重新启用后重启游戏生效；重新启用可能导致卡顿。",
+      "text": "Pendant cette session, les scripts de ce mod ont eu un problème et le jeu les a arrêtés. Réactivez-les et redémarrez le jeu pour les utiliser à nouveau. Le jeu peut saccader."
+    },
+    "ModManager.PageTexts.Lines.gmChanges.new": {
+      "en": "First time turned on",
+      "zh": "第一次启用",
+      "text": "Activé pour la première fois"
+    },
+    "ModManager.PageTexts.Lines.gmChanges.again": {
+      "en": "The game lost the record that you confirmed it, so confirm it again",
+      "zh": "确认记录已丢失，需要重新确认",
+      "text": "Le jeu a perdu la trace de votre confirmation, confirmez à nouveau"
+    },
+    "ModManager.PageTexts.Lines.gmChanges.scripts": {
+      "en": "The scripts changed since you last confirmed",
+      "zh": "脚本自上次确认后有改动",
+      "text": "Les scripts ont changé depuis votre dernière confirmation"
+    },
+    "ModManager.PageTexts.Lines.gmChanges.publisher": {
+      "en": "The publisher is not the one you confirmed",
+      "zh": "发布者与上次确认时不同",
+      "text": "L'éditeur n'est pas celui que vous avez confirmé"
+    },
+    "ModManager.PageTexts.Lines.gmChanges.source": {
+      "en": "It comes from a different place than when you confirmed",
+      "zh": "来源与上次确认时不同",
+      "text": "Il vient d'un autre endroit que lors de votre confirmation"
+    },
+    "ModManager.PageTexts.Lines.gmChanges.dependencies": {
+      "en": "A mod it needs now comes from a different place",
+      "zh": "依赖的 Mod 换了来源",
+      "text": "Un mod dont il a besoin vient maintenant d'un autre endroit"
+    },
+    "ModManager.PageTexts.Lines.gmChanges.rules": {
+      "en": "The game's rules got stricter, and this mod no longer passes them",
+      "zh": "游戏规则收紧后，这个 Mod 没通过检查",
+      "text": "Les règles du jeu sont devenues plus strictes, et ce mod ne les respecte plus"
+    },
+    "ModManager.PageTexts.Lines.gmChanges.takeover": {
+      "en": "A local copy took over from the Workshop item you confirmed",
+      "zh": "本地副本接管了上次确认的创意工坊条目",
+      "text": "Une copie locale a pris la place de l'objet du Workshop que vous avez confirmé"
+    },
+    "ModManager.PageTexts.Lines.gmReEnable": {
+      "en": "TURN BACK ON",
+      "zh": "重新启用",
+      "text": "RÉACTIVER"
+    },
+    "ModManager.PageTexts.Lines.gmConfirm": {
+      "en": "CONFIRM",
+      "zh": "确认启用",
+      "text": "CONFIRMER"
+    },
+    "ModManager.PageTexts.Lines.gmGoTo": {
+      "en": "GO TO {0}",
+      "zh": "查看「{0}」",
+      "text": "ALLER À {0}"
+    },
+    "ModManager.PageTexts.Lines.gmDepSteam": {
+      "en": "VIEW {0} IN STEAM",
+      "zh": "在 Steam 中查看「{0}」",
+      "text": "VOIR {0} DANS STEAM"
+    },
+    "ModManager.PageTexts.Lines.gmConfirmTitle": {
+      "en": "Turn on a mod with scripts",
+      "zh": "启用含脚本的 Mod",
+      "text": "Activer un mod à scripts"
+    },
+    "ModManager.PageTexts.Lines.gmConfirmBody": {
+      "en": "This mod has scripts that someone other than the game's makers wrote. They can only use what the game lets mods use. After you confirm, restart the game for them to run.",
+      "zh": "这个 Mod 含第三方编写的脚本，只能调用游戏提供的接口。确认后重启游戏生效。",
+      "text": "Ce mod a des scripts écrits par quelqu'un d'autre que les créateurs du jeu. Ils ne peuvent utiliser que ce que le jeu permet aux mods. Après confirmation, redémarrez le jeu pour qu'ils tournent."
+    },
+    "ModManager.PageTexts.Lines.gmConfirmRisk": {
+      "en": "Script mods run code their author wrote. The game limits what that code can do, but only turn on script mods from authors you trust.",
+      "zh": "脚本 Mod 会运行作者写的程序。游戏限制了它能做的事，但建议只启用你信任的作者的脚本 Mod。",
+      "text": "Les mods à scripts font tourner du code écrit par leur auteur. Le jeu limite ce que ce code peut faire, mais n'activez que les mods à scripts d'auteurs en qui vous avez confiance."
+    },
+    "ModManager.PageTexts.Lines.gmScriptFiles": {
+      "en": "Script files",
+      "zh": "脚本文件",
+      "text": "Fichiers de scripts"
+    },
+    "ModManager.PageTexts.Lines.gmScriptApi": {
+      "en": "API version",
+      "zh": "接口版本",
+      "text": "Version de l'API"
+    },
+    "ModManager.PageTexts.Lines.gmPublisher": {
+      "en": "Publisher (Steam)",
+      "zh": "发布者 (Steam)",
+      "text": "Éditeur (Steam)"
+    },
+    "ModManager.PageTexts.Lines.gmWhyConfirm": {
+      "en": "Why you need to confirm it",
+      "zh": "需要确认的原因",
+      "text": "Pourquoi vous devez confirmer"
+    },
+    "ModManager.PageTexts.Lines.wsTitle": {
+      "en": "BepInEx mods from the Workshop",
+      "zh": "创意工坊里的 BepInEx 模组",
+      "text": "Mods BepInEx du Workshop"
+    },
+    "ModManager.PageTexts.Lines.wsIntro": {
+      "en": "Workshop items that hold BepInEx mods are copied into BepInEx/plugins, and they load the next time you start the game. Unsubscribe on the Workshop to take one out again.",
+      "zh": "含有 BepInEx 模组的创意工坊条目会被复制到 BepInEx/plugins，下次启动游戏时加载。想去掉的话，在创意工坊取消订阅即可。",
+      "text": "Les objets du Workshop qui contiennent des mods BepInEx sont copiés dans BepInEx/plugins, et ils se chargent au prochain lancement du jeu. Désabonnez-vous sur le Workshop pour en retirer un."
+    },
+    "ModManager.PageTexts.Lines.wsStatus.waiting": {
+      "en": "Waiting for the game to finish loading its mods.",
+      "zh": "正在等游戏加载完它的 Mod。",
+      "text": "En attente de la fin du chargement des mods par le jeu."
+    },
+    "ModManager.PageTexts.Lines.wsStatus.off": {
+      "en": "Turned off in the Mod Manager's settings, under Workshop.",
+      "zh": "已在模组管理器的设置里关闭（Workshop 分组）。",
+      "text": "Désactivé dans les paramètres du Gestionnaire de mods, sous Workshop."
+    },
+    "ModManager.PageTexts.Lines.wsStatus.safeMode": {
+      "en": "The game started in safe mode, so Workshop mods aren't checked this time.",
+      "zh": "游戏以安全模式启动，这次不检查创意工坊模组。",
+      "text": "Le jeu a démarré en mode sans échec, donc les mods du Workshop ne sont pas vérifiés cette fois."
+    },
+    "ModManager.PageTexts.Lines.wsStatus.noSteam": {
+      "en": "Steam isn't running, so the Workshop can't be checked.",
+      "zh": "Steam 没有运行，无法检查创意工坊。",
+      "text": "Steam n'est pas lancé, donc le Workshop ne peut pas être vérifié."
+    },
+    "ModManager.PageTexts.Lines.wsStatus.looking": {
+      "en": "Checking your Workshop items.",
+      "zh": "正在检查你的创意工坊条目。",
+      "text": "Vérification de vos objets du Workshop."
+    },
+    "ModManager.PageTexts.Lines.wsErrorTitle": {
+      "en": "Something went wrong while checking the Workshop.",
+      "zh": "检查创意工坊时出错了。",
+      "text": "Un problème est survenu pendant la vérification du Workshop."
+    },
+    "ModManager.PageTexts.Lines.wsInstallAgain": {
+      "en": "INSTALL AGAIN",
+      "zh": "重新安装",
+      "text": "RÉINSTALLER"
+    },
+    "ModManager.PageTexts.Lines.wsNone": {
+      "en": "None of your Workshop items holds a BepInEx mod.",
+      "zh": "你的创意工坊条目里没有 BepInEx 模组。",
+      "text": "Aucun de vos objets du Workshop ne contient de mod BepInEx."
+    },
+    "ModManager.PageTexts.Lines.wsStates.held": {
+      "en": "NOT UPDATED",
+      "zh": "未更新",
+      "text": "NON MIS À JOUR"
+    },
+    "ModManager.PageTexts.Lines.wsStates.removed": {
+      "en": "REMOVED",
+      "zh": "已移除",
+      "text": "RETIRÉ"
+    },
+    "ModManager.PageTexts.Lines.wsStates.noPlugin": {
+      "en": "NOT A PLUGIN",
+      "zh": "不是插件",
+      "text": "PAS UN PLUGIN"
+    },
+    "ModManager.PageTexts.Lines.wsStates.skipped": {
+      "en": "SKIPPED",
+      "zh": "已跳过",
+      "text": "IGNORÉ"
+    },
+    "ModManager.PageTexts.Lines.wsExplain.installed": {
+      "en": "Copied into BepInEx/plugins. It loads when the game starts.",
+      "zh": "已复制到 BepInEx/plugins，游戏启动时加载。",
+      "text": "Copié dans BepInEx/plugins. Il se charge au lancement du jeu."
+    },
+    "ModManager.PageTexts.Lines.wsExplain.held": {
+      "en": "The Workshop has a newer version, but it wasn't copied, so the one you have stays.",
+      "zh": "创意工坊上有更新的版本，但没有复制过来，所以保留你现有的版本。",
+      "text": "Le Workshop a une version plus récente, mais elle n'a pas été copiée, donc celle que vous avez reste."
+    },
+    "ModManager.PageTexts.Lines.wsExplain.removed": {
+      "en": "Its files were deleted from BepInEx/plugins, so it stays out until you install it again.",
+      "zh": "它的文件已从 BepInEx/plugins 删除，在你重新安装之前不会放回去。",
+      "text": "Ses fichiers ont été supprimés de BepInEx/plugins, donc il reste retiré jusqu'à ce que vous le réinstalliez."
+    },
+    "ModManager.PageTexts.Lines.wsExplain.noPlugin": {
+      "en": "Has DLLs, but none is a BepInEx plugin, so nothing was copied.",
+      "zh": "含有 DLL，但都不是 BepInEx 插件，所以没有复制。",
+      "text": "Il a des DLL, mais aucune n'est un plugin BepInEx, donc rien n'a été copié."
+    },
+    "ModManager.PageTexts.Lines.wsExplain.refused": {
+      "en": "Its files couldn't be read or weren't safe to copy, so nothing was copied.",
+      "zh": "它的文件被拒绝了，所以没有复制。",
+      "text": "Ses fichiers n'ont pas pu être lus ou n'étaient pas sûrs à copier, donc rien n'a été copié."
+    },
+    "ModManager.PageTexts.Lines.wsExplain.conflict": {
+      "en": "You already have this mod from somewhere else, so it wasn't copied.",
+      "zh": "你已经从别处装了这个模组，所以没有复制。",
+      "text": "Vous avez déjà ce mod depuis un autre endroit, donc il n'a pas été copié."
+    },
+    "ModManager.PageTexts.Lines.wsExplain.blocked": {
+      "en": "The game blocked this Workshop item, so it wasn't copied.",
+      "zh": "游戏屏蔽了这个创意工坊条目，所以没有复制。",
+      "text": "Le jeu a bloqué cet objet du Workshop, donc il n'a pas été copié."
+    },
+    "ModManager.PageTexts.Lines.wsPowers": {
+      "en": "Its code can {0}. Mods can have good reasons for this. Unsubscribe if you don't trust where it comes from.",
+      "zh": "它的代码可以{0}。模组这样做可能有正当理由。如果不信任它的来源，请取消订阅。",
+      "text": "Son code peut {0}. Les mods peuvent avoir de bonnes raisons pour ça. Désabonnez-vous si vous ne faites pas confiance à sa source."
+    },
+    "ModManager.PageTexts.Lines.riskPill.likely": {
+      "en": "{0} LIKELY TO CLASH",
+      "zh": "{0} 很可能冲突",
+      "text": "CONFLIT PROBABLE : {0}"
+    },
+    "ModManager.PageTexts.Lines.riskPill.may": {
+      "en": "{0} MAY CLASH",
+      "zh": "{0} 可能冲突",
+      "text": "CONFLIT POSSIBLE : {0}"
+    },
+    "ModManager.PageTexts.Lines.riskPill.harmless": {
+      "en": "{0} PROBABLY HARMLESS",
+      "zh": "{0} 大概无害",
+      "text": "SANS DOUTE SANS DANGER : {0}"
+    },
+    "ModManager.PageTexts.Lines.nameWithNote": {
+      "en": "{0} ({1})",
+      "zh": "{0}（{1}）",
+      "text": "{0} ({1})"
+    },
+    "ModManager.PageTexts.Lines.labeled": {
+      "en": "{0}: {1}",
+      "zh": "{0}：{1}",
+      "text": "{0} : {1}"
+    },
+    "ModManager.PageTexts.Lines.listComma": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "ModManager.PageTexts.Lines.listAnd": {
+      "en": "{0} and {1}",
+      "zh": "{0}和{1}",
+      "text": "{0} et {1}"
+    },
+    "ModManager.PageTexts.Lines.twoSentences": {
+      "en": "{0} {1}",
+      "zh": "{0}{1}",
+      "text": "{0} {1}"
+    },
+    "ModManager.PageTexts.Counts.settingCount.One": {
+      "en": "{0} setting",
+      "zh": "{0} 项设置",
+      "text": "{0} paramètre"
+    },
+    "ModManager.PageTexts.Counts.settingCount.Many": {
+      "en": "{0} settings",
+      "zh": "{0} 项设置",
+      "text": "{0} paramètres",
+      "counts": {
+        "one": "{0} paramètre",
+        "other": "{0} paramètres"
+      }
+    },
+    "ModManager.PageTexts.Counts.match.One": {
+      "en": "{0} MATCH",
+      "zh": "{0} 项匹配",
+      "text": "{0} RÉSULTAT"
+    },
+    "ModManager.PageTexts.Counts.match.Many": {
+      "en": "{0} MATCHES",
+      "zh": "{0} 项匹配",
+      "text": "{0} RÉSULTATS",
+      "counts": {
+        "one": "{0} RÉSULTAT",
+        "other": "{0} RÉSULTATS"
+      }
+    },
+    "ModManager.PageTexts.Counts.footerSome.One": {
+      "en": "{0} setting changed this session, and it is saved.",
+      "zh": "本次修改了 {0} 项设置，已保存。",
+      "text": "{0} paramètre changé pendant cette session, et il est enregistré."
+    },
+    "ModManager.PageTexts.Counts.footerSome.Many": {
+      "en": "{0} settings changed this session, and all of them are saved.",
+      "zh": "本次修改了 {0} 项设置，已保存。",
+      "text": "{0} paramètres changés pendant cette session, et tous sont enregistrés.",
+      "counts": {
+        "one": "{0} paramètre changé pendant cette session, et il est enregistré.",
+        "other": "{0} paramètres changés pendant cette session, et tous sont enregistrés."
+      }
+    },
+    "ModManager.PageTexts.Counts.footerRestart.One": {
+      "en": "{0} mod turns on or off at the next start.",
+      "zh": "{0} 个模组将在下次启动时开启或关闭。",
+      "text": "{0} mod s'active ou se désactive au prochain lancement."
+    },
+    "ModManager.PageTexts.Counts.footerRestart.Many": {
+      "en": "{0} mods turn on or off at the next start.",
+      "zh": "{0} 个模组将在下次启动时开启或关闭。",
+      "text": "{0} mods s'activent ou se désactivent au prochain lancement.",
+      "counts": {
+        "one": "{0} mod s'active ou se désactive au prochain lancement.",
+        "other": "{0} mods s'activent ou se désactivent au prochain lancement."
+      }
+    },
+    "ModManager.PageTexts.Counts.footerUpdates.One": {
+      "en": "{0} mod has an update.",
+      "zh": "{0} 个模组有更新。",
+      "text": "{0} mod a une mise à jour."
+    },
+    "ModManager.PageTexts.Counts.footerUpdates.Many": {
+      "en": "{0} mods have an update.",
+      "zh": "{0} 个模组有更新。",
+      "text": "{0} mods ont une mise à jour.",
+      "counts": {
+        "one": "{0} mod a une mise à jour.",
+        "other": "{0} mods ont une mise à jour."
+      }
+    },
+    "ModManager.PageTexts.Counts.seenTimes.One": {
+      "en": "{0} time",
+      "zh": "{0} 次",
+      "text": "{0} fois"
+    },
+    "ModManager.PageTexts.Counts.seenTimes.Many": {
+      "en": "{0} times",
+      "zh": "{0} 次",
+      "text": "{0} fois",
+      "counts": {
+        "one": "{0} fois",
+        "other": "{0} fois"
+      }
+    },
+    "ModManager.PageTexts.Counts.sharedCount.One": {
+      "en": "{0} shared",
+      "zh": "共用 {0} 处",
+      "text": "{0} en commun"
+    },
+    "ModManager.PageTexts.Counts.heldBroken.One": {
+      "en": "{0} update is known not to work (marked HELD), so the Mod Manager will not install it. Open it to see why.",
+      "zh": "{0} 个更新已知无法正常工作（标为「已暂缓」），模组管理器不会安装。打开查看原因。",
+      "text": "{0} mise à jour est connue pour ne pas marcher (marquée RETENUE), donc le Gestionnaire de mods ne l'installera pas. Ouvrez-la pour voir pourquoi."
+    },
+    "ModManager.PageTexts.Counts.heldBroken.Many": {
+      "en": "{0} updates are known not to work (marked HELD), so the Mod Manager will not install them. Open one to see why.",
+      "zh": "{0} 个更新已知无法正常工作（标为「已暂缓」），模组管理器不会安装。打开查看原因。",
+      "text": "{0} mises à jour sont connues pour ne pas marcher (marquées RETENUE), donc le Gestionnaire de mods ne les installera pas. Ouvrez-en une pour voir pourquoi.",
+      "counts": {
+        "one": "{0} mise à jour est connue pour ne pas marcher (marquée RETENUE), donc le Gestionnaire de mods ne l'installera pas. Ouvrez-la pour voir pourquoi.",
+        "other": "{0} mises à jour sont connues pour ne pas marcher (marquées RETENUE), donc le Gestionnaire de mods ne les installera pas. Ouvrez-en une pour voir pourquoi."
+      }
+    },
+    "ModManager.PageTexts.Counts.fitBody.One": {
+      "en": "This game version is missing {0} of the {1} parts of the game code the mod uses. Whatever the mod does with that part won't work until the mod is updated:",
+      "zh": "它用到的 {1} 处游戏代码中，有 {0} 处在此游戏版本中已不存在。在模组更新之前，用到它们的功能会失败：",
+      "text": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :"
+    },
+    "ModManager.PageTexts.Counts.fitBody.Many": {
+      "en": "This game version is missing {0} of the {1} parts of the game code the mod uses. Whatever the mod does with them won't work until the mod is updated:",
+      "zh": "它用到的 {1} 处游戏代码中，有 {0} 处在此游戏版本中已不存在。在模组更新之前，用到它们的功能会失败：",
+      "text": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :",
+      "counts": {
+        "one": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :",
+        "other": "Il manque à cette version du jeu {0} des {1} parties du code du jeu que le mod utilise. Ce que le mod fait avec ce code ne marchera pas tant que le mod n'est pas mis à jour :"
+      }
+    },
+    "ModManager.PageTexts.Counts.heldAsking.One": {
+      "en": "{0} update is marked ASK because it can do things the installed version cannot. Open it to see the details, and click INSTALL ANYWAY if you trust where it comes from.",
+      "zh": "{0} 个更新标为「待确认」，因为新版本能做到当前版本做不到的事。打开查看详情，信任它的来源时点「仍然安装」。",
+      "text": "{0} mise à jour est marquée À CONFIRMER parce qu'elle peut faire des choses que la version installée ne peut pas. Ouvrez-la pour voir les détails, et cliquez sur INSTALLER QUAND MÊME si vous faites confiance à sa source."
+    },
+    "ModManager.PageTexts.Counts.heldAsking.Many": {
+      "en": "{0} updates are marked ASK because they can do things the installed version cannot. Open one to see the details, and click INSTALL ANYWAY if you trust where it comes from.",
+      "zh": "{0} 个更新标为「待确认」，因为新版本能做到当前版本做不到的事。打开查看详情，信任它的来源时点「仍然安装」。",
+      "text": "{0} mises à jour sont marquées À CONFIRMER parce qu'elles peuvent faire des choses que la version installée ne peut pas. Ouvrez-en une pour voir les détails, et cliquez sur INSTALLER QUAND MÊME si vous faites confiance à leur source.",
+      "counts": {
+        "one": "{0} mise à jour est marquée À CONFIRMER parce qu'elle peut faire des choses que la version installée ne peut pas. Ouvrez-la pour voir les détails, et cliquez sur INSTALLER QUAND MÊME si vous faites confiance à sa source.",
+        "other": "{0} mises à jour sont marquées À CONFIRMER parce qu'elles peuvent faire des choses que la version installée ne peut pas. Ouvrez-en une pour voir les détails, et cliquez sur INSTALLER QUAND MÊME si vous faites confiance à leur source."
+      }
+    },
+    "ModManager.PageTexts.Counts.heldRefused.One": {
+      "en": "The Mod Manager will not install {0} update (marked REFUSED). Open it to see why.",
+      "zh": "模组管理器不会安装 {0} 个更新（标为「已拒绝」）。打开查看原因。",
+      "text": "Le Gestionnaire de mods n'installera pas {0} mise à jour (marquée REFUSÉE). Ouvrez-la pour voir pourquoi."
+    },
+    "ModManager.PageTexts.Counts.heldRefused.Many": {
+      "en": "The Mod Manager will not install {0} updates (marked REFUSED). Open one to see why.",
+      "zh": "模组管理器不会安装 {0} 个更新（标为「已拒绝」）。打开查看原因。",
+      "text": "Le Gestionnaire de mods n'installera pas {0} mises à jour (marquées REFUSÉE). Ouvrez-en une pour voir pourquoi.",
+      "counts": {
+        "one": "Le Gestionnaire de mods n'installera pas {0} mise à jour (marquée REFUSÉE). Ouvrez-la pour voir pourquoi.",
+        "other": "Le Gestionnaire de mods n'installera pas {0} mises à jour (marquées REFUSÉE). Ouvrez-en une pour voir pourquoi."
+      }
+    },
+    "ModManager.PageTexts.Counts.capKinds.One": {
+      "en": "{1} / {0} item",
+      "zh": "{1} / {0} 种",
+      "text": "{1} / {0} objet"
+    },
+    "ModManager.PageTexts.Counts.capKinds.Many": {
+      "en": "{1} / {0} items",
+      "zh": "{1} / {0} 种",
+      "text": "{1} / {0} objets",
+      "counts": {
+        "one": "{1} / {0} objet",
+        "other": "{1} / {0} objets"
+      }
+    },
+    "ModManager.PageTexts.Counts.listFull.One": {
+      "en": "{0} item already. Remove it first.",
+      "zh": "已经有 {0} 种物品，请先移除它。",
+      "text": "Déjà {0} objet. Retirez-le d'abord."
+    },
+    "ModManager.PageTexts.Counts.listFull.Many": {
+      "en": "{0} items already. Remove one first.",
+      "zh": "已经有 {0} 种物品，请先移除一种。",
+      "text": "Déjà {0} objets. Retirez-en un d'abord.",
+      "counts": {
+        "one": "Déjà {0} objet. Retirez-le d'abord.",
+        "other": "Déjà {0} objets. Retirez-en un d'abord."
+      }
+    },
+    "ModManager.PageTexts.Counts.emptyConfirm.One": {
+      "en": "Delete {0} mod for good? This cannot be undone.",
+      "zh": "永久删除 {0} 个模组？此操作无法撤销。",
+      "text": "Supprimer {0} mod pour de bon ? C'est irréversible."
+    },
+    "ModManager.PageTexts.Counts.emptyConfirm.Many": {
+      "en": "Delete {0} mods for good? This cannot be undone.",
+      "zh": "永久删除 {0} 个模组？此操作无法撤销。",
+      "text": "Supprimer {0} mods pour de bon ? C'est irréversible.",
+      "counts": {
+        "one": "Supprimer {0} mod pour de bon ? C'est irréversible.",
+        "other": "Supprimer {0} mods pour de bon ? C'est irréversible."
+      }
+    },
+    "ModManager.PageTexts.Counts.healthSum.err.One": {
+      "en": "{0} problem",
+      "zh": "{0} 个问题",
+      "text": "{0} problème"
+    },
+    "ModManager.PageTexts.Counts.healthSum.err.Many": {
+      "en": "{0} problems",
+      "zh": "{0} 个问题",
+      "text": "{0} problèmes",
+      "counts": {
+        "one": "{0} problème",
+        "other": "{0} problèmes"
+      }
+    },
+    "ModManager.PageTexts.Counts.healthSum.warn.One": {
+      "en": "{0} warning",
+      "zh": "{0} 个警告",
+      "text": "{0} avertissement"
+    },
+    "ModManager.PageTexts.Counts.healthSum.warn.Many": {
+      "en": "{0} warnings",
+      "zh": "{0} 个警告",
+      "text": "{0} avertissements",
+      "counts": {
+        "one": "{0} avertissement",
+        "other": "{0} avertissements"
+      }
+    },
+    "ModManager.PageTexts.Counts.healthSum.info.One": {
+      "en": "{0} note",
+      "zh": "{0} 条提示",
+      "text": "{0} remarque"
+    },
+    "ModManager.PageTexts.Counts.healthSum.info.Many": {
+      "en": "{0} notes",
+      "zh": "{0} 条提示",
+      "text": "{0} remarques",
+      "counts": {
+        "one": "{0} remarque",
+        "other": "{0} remarques"
+      }
+    },
+    "ModManager.PageTexts.Counts.bwEndorsed.One": {
+      "en": "{0} endorsement",
+      "zh": "{0} 个点赞",
+      "text": "{0} recommandation"
+    },
+    "ModManager.PageTexts.Counts.bwEndorsed.Many": {
+      "en": "{0} endorsements",
+      "zh": "{0} 个点赞",
+      "text": "{0} recommandations",
+      "counts": {
+        "one": "{0} recommandation",
+        "other": "{0} recommandations"
+      }
+    },
+    "ModManager.PageTexts.Counts.bwDownloads.One": {
+      "en": "{0} download",
+      "zh": "{0} 次下载",
+      "text": "{0} téléchargement"
+    },
+    "ModManager.PageTexts.Counts.bwDownloads.Many": {
+      "en": "{0} downloads",
+      "zh": "{0} 次下载",
+      "text": "{0} téléchargements",
+      "counts": {
+        "one": "{0} téléchargement",
+        "other": "{0} téléchargements"
+      }
+    },
+    "ModManager.PageTexts.Counts.pfMods.One": {
+      "en": "{0} mod",
+      "zh": "{0} 个模组",
+      "text": "{0} mod"
+    },
+    "ModManager.PageTexts.Counts.pfMods.Many": {
+      "en": "{0} mods",
+      "zh": "{0} 个模组",
+      "text": "{0} mods",
+      "counts": {
+        "one": "{0} mod",
+        "other": "{0} mods"
+      }
+    },
+    "ModManager.PageTexts.Counts.pfOnCount.One": {
+      "en": "{0} on",
+      "zh": "{0} 个开启",
+      "text": "activés : {0}"
+    },
+    "ModManager.PageTexts.Counts.pfSettings.One": {
+      "en": "{0} changed setting",
+      "zh": "{0} 项已改设置",
+      "text": "{0} paramètre modifié"
+    },
+    "ModManager.PageTexts.Counts.pfSettings.Many": {
+      "en": "{0} changed settings",
+      "zh": "{0} 项已改设置",
+      "text": "{0} paramètres modifiés",
+      "counts": {
+        "one": "{0} paramètre modifié",
+        "other": "{0} paramètres modifiés"
+      }
+    },
+    "ModManager.PageTexts.Counts.pfWaitRow.One": {
+      "en": "{1}: {0} setting. Use the profile again after the next start.",
+      "zh": "{1}：{0} 项设置。下次启动后请再使用一次此配置方案。",
+      "text": "{1} : {0} paramètre. Utilisez à nouveau le profil après le prochain lancement."
+    },
+    "ModManager.PageTexts.Counts.pfWaitRow.Many": {
+      "en": "{1}: {0} settings. Use the profile again after the next start.",
+      "zh": "{1}：{0} 项设置。下次启动后请再使用一次此配置方案。",
+      "text": "{1} : {0} paramètres. Utilisez à nouveau le profil après le prochain lancement.",
+      "counts": {
+        "one": "{1} : {0} paramètre. Utilisez à nouveau le profil après le prochain lancement.",
+        "other": "{1} : {0} paramètres. Utilisez à nouveau le profil après le prochain lancement."
+      }
+    },
+    "ModManager.PageTexts.Counts.safeSet.One": {
+      "en": "The next start runs with {0} mod off. The start after that turns it back on.",
+      "zh": "下次启动时会关闭 {0} 个模组，再下一次启动时会重新开启它。",
+      "text": "Le prochain lancement se fait avec {0} mod désactivé. Le lancement d'après le réactive."
+    },
+    "ModManager.PageTexts.Counts.safeSet.Many": {
+      "en": "The next start runs with {0} mods off. The start after that turns them back on.",
+      "zh": "下次启动时会关闭 {0} 个模组，再下一次启动时会重新开启它们。",
+      "text": "Le prochain lancement se fait avec {0} mods désactivés. Le lancement d'après les réactive.",
+      "counts": {
+        "one": "Le prochain lancement se fait avec {0} mod désactivé. Le lancement d'après le réactive.",
+        "other": "Le prochain lancement se fait avec {0} mods désactivés. Le lancement d'après les réactive."
+      }
+    },
+    "ModManager.PageTexts.Counts.safeNow.One": {
+      "en": "This start runs with {0} mod off, and it is already back on for the next start. If the problem is gone now, a mod causes it, and FIND THE PROBLEM MOD on HEALTH can find which one.",
+      "zh": "这次启动关闭了 {0} 个模组，它在下次启动时已经会重新开启。如果现在问题消失了，就说明是某个模组导致的，「健康」里的「查找问题模组」可以找出是哪一个。",
+      "text": "Ce lancement se fait avec {0} mod désactivé, et il est déjà réactivé pour le prochain lancement. Si le problème a disparu, un mod en est la cause, et TROUVER LE MOD FAUTIF dans DIAGNOSTIC peut trouver lequel."
+    },
+    "ModManager.PageTexts.Counts.safeNow.Many": {
+      "en": "This start runs with {0} mods off, and they are already back on for the next start. If the problem is gone now, a mod causes it, and FIND THE PROBLEM MOD on HEALTH can find which one.",
+      "zh": "这次启动关闭了 {0} 个模组，它们在下次启动时已经会重新开启。如果现在问题消失了，就说明是某个模组导致的，「健康」里的「查找问题模组」可以找出是哪一个。",
+      "text": "Ce lancement se fait avec {0} mods désactivés, et ils sont déjà réactivés pour le prochain lancement. Si le problème a disparu, un mod en est la cause, et TROUVER LE MOD FAUTIF dans DIAGNOSTIC peut trouver lequel.",
+      "counts": {
+        "one": "Ce lancement se fait avec {0} mod désactivé, et il est déjà réactivé pour le prochain lancement. Si le problème a disparu, un mod en est la cause, et TROUVER LE MOD FAUTIF dans DIAGNOSTIC peut trouver lequel.",
+        "other": "Ce lancement se fait avec {0} mods désactivés, et ils sont déjà réactivés pour le prochain lancement. Si le problème a disparu, un mod en est la cause, et TROUVER LE MOD FAUTIF dans DIAGNOSTIC peut trouver lequel."
+      }
+    },
+    "ModManager.PageTexts.Counts.planSuspects.One": {
+      "en": "{0} mod could still be the problem.",
+      "zh": "还有 {0} 个模组可能是问题所在。",
+      "text": "{0} mod pourrait encore être le problème."
+    },
+    "ModManager.PageTexts.Counts.planSuspects.Many": {
+      "en": "{0} mods could still be the problem.",
+      "zh": "还有 {0} 个模组可能是问题所在。",
+      "text": "{0} mods pourraient encore être le problème.",
+      "counts": {
+        "one": "{0} mod pourrait encore être le problème.",
+        "other": "{0} mods pourraient encore être le problème."
+      }
+    },
+    "ModManager.PageTexts.Counts.planTest.One": {
+      "en": "This round turns off {0} mod that could still be the problem, to check that the problem goes away without it.",
+      "zh": "这一轮会关闭 {0} 个可能有问题的模组，看看没有它问题是否消失。",
+      "text": "Cette manche désactive {0} mod qui pourrait encore être le problème, pour vérifier que le problème disparaît sans lui."
+    },
+    "ModManager.PageTexts.Counts.planTest.Many": {
+      "en": "This round turns off all {0} mods that could still be the problem, to check that the problem goes away without them.",
+      "zh": "这一轮会关闭全部 {0} 个可能有问题的模组，看看没有它们问题是否消失。",
+      "text": "Cette manche désactive les {0} mods qui pourraient encore être le problème, pour vérifier que le problème disparaît sans eux.",
+      "counts": {
+        "one": "Cette manche désactive {0} mod qui pourrait encore être le problème, pour vérifier que le problème disparaît sans lui.",
+        "other": "Cette manche désactive les {0} mods qui pourraient encore être le problème, pour vérifier que le problème disparaît sans eux."
+      }
+    },
+    "ModManager.PageTexts.Counts.dataAllReported.One": {
+      "en": "All {1} tables ({2} rows) checked. The {0} change found was reported by the mod that made it.",
+      "zh": "已检查全部 {1} 个数据表（{2} 行）。找到的 {0} 处改动由做出改动的模组报告了。",
+      "text": "Les {1} tables ({2} lignes) ont toutes été vérifiées. Le changement trouvé ({0}) a été signalé par le mod qui l'a fait."
+    },
+    "ModManager.PageTexts.Counts.dataAllReported.Many": {
+      "en": "All {1} tables ({2} rows) checked. All {0} changes found were reported by the mods that made them.",
+      "zh": "已检查全部 {1} 个数据表（{2} 行）。找到的 {0} 处改动都由做出改动的模组报告了。",
+      "text": "Les {1} tables ({2} lignes) ont toutes été vérifiées. Les {0} changements trouvés ont tous été signalés par les mods qui les ont faits.",
+      "counts": {
+        "one": "Les {1} tables ({2} lignes) ont toutes été vérifiées. Le changement trouvé ({0}) a été signalé par le mod qui l'a fait.",
+        "other": "Les {1} tables ({2} lignes) ont toutes été vérifiées. Les {0} changements trouvés ont tous été signalés par les mods qui les ont faits."
+      }
+    },
+    "ModManager.PageTexts.Counts.dataReported.One": {
+      "en": "{0} other change was reported by the mod that made it.",
+      "zh": "另有 {0} 处改动由做出改动的模组报告了。",
+      "text": "{0} autre changement a été signalé par le mod qui l'a fait."
+    },
+    "ModManager.PageTexts.Counts.dataReported.Many": {
+      "en": "{0} other changes were reported by the mods that made them.",
+      "zh": "另有 {0} 处改动由做出改动的模组报告了。",
+      "text": "{0} autres changements ont été signalés par les mods qui les ont faits.",
+      "counts": {
+        "one": "{0} autre changement a été signalé par le mod qui l'a fait.",
+        "other": "{0} autres changements ont été signalés par les mods qui les ont faits."
+      }
+    },
+    "ModManager.PageTexts.Counts.dataCounts.changed.One": {
+      "en": "{0} value changed",
+      "zh": "{0} 个值被改动",
+      "text": "{0} valeur modifiée"
+    },
+    "ModManager.PageTexts.Counts.dataCounts.changed.Many": {
+      "en": "{0} values changed",
+      "zh": "{0} 个值被改动",
+      "text": "{0} valeurs modifiées",
+      "counts": {
+        "one": "{0} valeur modifiée",
+        "other": "{0} valeurs modifiées"
+      }
+    },
+    "ModManager.PageTexts.Counts.dataCounts.added.One": {
+      "en": "{0} row added",
+      "zh": "新增 {0} 行",
+      "text": "{0} ligne ajoutée"
+    },
+    "ModManager.PageTexts.Counts.dataCounts.added.Many": {
+      "en": "{0} rows added",
+      "zh": "新增 {0} 行",
+      "text": "{0} lignes ajoutées",
+      "counts": {
+        "one": "{0} ligne ajoutée",
+        "other": "{0} lignes ajoutées"
+      }
+    },
+    "ModManager.PageTexts.Counts.dataCounts.removed.One": {
+      "en": "{0} row removed",
+      "zh": "删除 {0} 行",
+      "text": "{0} ligne retirée"
+    },
+    "ModManager.PageTexts.Counts.dataCounts.removed.Many": {
+      "en": "{0} rows removed",
+      "zh": "删除 {0} 行",
+      "text": "{0} lignes retirées",
+      "counts": {
+        "one": "{0} ligne retirée",
+        "other": "{0} lignes retirées"
+      }
+    },
+    "ModManager.PageTexts.Counts.codeAllReported.One": {
+      "en": "{1} MB of the game's code checked. The {0} changed method was patched with Harmony or reported by the mod that changed it.",
+      "zh": "已检查 {1} MB 游戏代码。找到的 {0} 个被改动的方法是 Harmony 补丁，或由做出改动的模组报告了。",
+      "text": "{1} Mo du code du jeu vérifiés. La méthode modifiée ({0}) a été patchée avec Harmony ou signalée par le mod qui l'a changée."
+    },
+    "ModManager.PageTexts.Counts.codeAllReported.Many": {
+      "en": "{1} MB of the game's code checked. All {0} changed methods were patched with Harmony or reported by the mods that changed them.",
+      "zh": "已检查 {1} MB 游戏代码。找到的 {0} 个被改动的方法都是 Harmony 补丁，或由做出改动的模组报告了。",
+      "text": "{1} Mo du code du jeu vérifiés. Les {0} méthodes modifiées ont toutes été patchées avec Harmony ou signalées par les mods qui les ont changées.",
+      "counts": {
+        "one": "{1} Mo du code du jeu vérifiés. La méthode modifiée ({0}) a été patchée avec Harmony ou signalée par le mod qui l'a changée.",
+        "other": "{1} Mo du code du jeu vérifiés. Les {0} méthodes modifiées ont toutes été patchées avec Harmony ou signalées par les mods qui les ont changées."
+      }
+    },
+    "ModManager.PageTexts.Counts.codeReported.One": {
+      "en": "{0} other changed method was patched with Harmony or reported by the mod that changed it.",
+      "zh": "另有 {0} 个被改动的方法是 Harmony 补丁，或由做出改动的模组报告了。",
+      "text": "{0} autre méthode modifiée a été patchée avec Harmony ou signalée par le mod qui l'a changée."
+    },
+    "ModManager.PageTexts.Counts.codeReported.Many": {
+      "en": "{0} other changed methods were patched with Harmony or reported by the mods that changed them.",
+      "zh": "另有 {0} 个被改动的方法是 Harmony 补丁，或由做出改动的模组报告了。",
+      "text": "{0} autres méthodes modifiées ont été patchées avec Harmony ou signalées par les mods qui les ont changées.",
+      "counts": {
+        "one": "{0} autre méthode modifiée a été patchée avec Harmony ou signalée par le mod qui l'a changée.",
+        "other": "{0} autres méthodes modifiées ont été patchées avec Harmony ou signalées par les mods qui les ont changées."
+      }
+    },
+    "ModManager.PageTexts.Counts.codeChangeStart.One": {
+      "en": "{0} byte changed at its start.",
+      "zh": "改动了 {0} 个字节，在方法开头。",
+      "text": "{0} octet modifié à son début."
+    },
+    "ModManager.PageTexts.Counts.codeChangeStart.Many": {
+      "en": "{0} bytes changed at its start.",
+      "zh": "改动了 {0} 个字节，在方法开头。",
+      "text": "{0} octets modifiés à son début.",
+      "counts": {
+        "one": "{0} octet modifié à son début.",
+        "other": "{0} octets modifiés à son début."
+      }
+    },
+    "ModManager.PageTexts.Counts.codeChangeStartPlaces.One": {
+      "en": "{0} byte changed in {1} places at its start.",
+      "zh": "改动了 {0} 个字节，分 {1} 处，在方法开头。",
+      "text": "{0} octet modifié à {1} endroits à son début."
+    },
+    "ModManager.PageTexts.Counts.codeChangeStartPlaces.Many": {
+      "en": "{0} bytes changed in {1} places at its start.",
+      "zh": "改动了 {0} 个字节，分 {1} 处，在方法开头。",
+      "text": "{0} octets modifiés à {1} endroits à son début.",
+      "counts": {
+        "one": "{0} octet modifié à {1} endroits à son début.",
+        "other": "{0} octets modifiés à {1} endroits à son début."
+      }
+    },
+    "ModManager.PageTexts.Counts.codeChangeInto.One": {
+      "en": "{0} byte changed, starting {1} into it.",
+      "zh": "改动了 {0} 个字节，从方法开头往后{1}开始。",
+      "text": "{0} octet modifié, à {1} de son début."
+    },
+    "ModManager.PageTexts.Counts.codeChangeInto.Many": {
+      "en": "{0} bytes changed, starting {1} into it.",
+      "zh": "改动了 {0} 个字节，从方法开头往后{1}开始。",
+      "text": "{0} octets modifiés, à {1} de son début.",
+      "counts": {
+        "one": "{0} octet modifié, à {1} de son début.",
+        "other": "{0} octets modifiés, à {1} de son début."
+      }
+    },
+    "ModManager.PageTexts.Counts.codeChangeIntoPlaces.One": {
+      "en": "{0} byte changed in {2} places, starting {1} into it.",
+      "zh": "改动了 {0} 个字节，分 {2} 处，从方法开头往后{1}开始。",
+      "text": "{0} octet modifié à {2} endroits, à {1} de son début."
+    },
+    "ModManager.PageTexts.Counts.codeChangeIntoPlaces.Many": {
+      "en": "{0} bytes changed in {2} places, starting {1} into it.",
+      "zh": "改动了 {0} 个字节，分 {2} 处，从方法开头往后{1}开始。",
+      "text": "{0} octets modifiés à {2} endroits, à {1} de son début.",
+      "counts": {
+        "one": "{0} octet modifié à {2} endroits, à {1} de son début.",
+        "other": "{0} octets modifiés à {2} endroits, à {1} de son début."
+      }
+    },
+    "ModManager.PageTexts.Counts.codeOffset.One": {
+      "en": "{0} byte",
+      "zh": "第 {0} 个字节",
+      "text": "{0} octet"
+    },
+    "ModManager.PageTexts.Counts.codeOffset.Many": {
+      "en": "{0} bytes",
+      "zh": "第 {0} 个字节",
+      "text": "{0} octets",
+      "counts": {
+        "one": "{0} octet",
+        "other": "{0} octets"
+      }
+    },
+    "ModManager.PageTexts.Counts.pendTitle.One": {
+      "en": "{0} change waits for the next start.",
+      "zh": "{0} 项改动将在下次启动时生效。",
+      "text": "{0} changement attend le prochain lancement."
+    },
+    "ModManager.PageTexts.Counts.pendTitle.Many": {
+      "en": "{0} changes wait for the next start.",
+      "zh": "{0} 项改动将在下次启动时生效。",
+      "text": "{0} changements attendent le prochain lancement.",
+      "counts": {
+        "one": "{0} changement attend le prochain lancement.",
+        "other": "{0} changements attendent le prochain lancement."
+      }
+    },
+    "ModManager.PageTexts.Counts.gmNewMods.One": {
+      "en": "{0} new mod",
+      "zh": "{0} 个刚订阅的 Mod",
+      "text": "{0} nouveau mod"
+    },
+    "ModManager.PageTexts.Counts.gmNewMods.Many": {
+      "en": "{0} new mods",
+      "zh": "{0} 个刚订阅的 Mod",
+      "text": "{0} nouveaux mods",
+      "counts": {
+        "one": "{0} nouveau mod",
+        "other": "{0} nouveaux mods"
+      }
+    },
+    "ModManager.PageTexts.Counts.gmRestartSettings.One": {
+      "en": "You changed {0} setting. It takes effect after you restart the game.",
+      "zh": "你改了 {0} 处设置，重启游戏后生效。",
+      "text": "Vous avez changé {0} paramètre. Il s'applique après le redémarrage du jeu."
+    },
+    "ModManager.PageTexts.Counts.gmRestartSettings.Many": {
+      "en": "You changed {0} settings. They take effect after you restart the game.",
+      "zh": "你改了 {0} 处设置，重启游戏后生效。",
+      "text": "Vous avez changé {0} paramètres. Ils s'appliquent après le redémarrage du jeu.",
+      "counts": {
+        "one": "Vous avez changé {0} paramètre. Il s'applique après le redémarrage du jeu.",
+        "other": "Vous avez changé {0} paramètres. Ils s'appliquent après le redémarrage du jeu."
+      }
+    },
+    "ModManager.PageTexts.Counts.gmRestartNew.One": {
+      "en": "{0} mod you just subscribed to loads after you restart the game.",
+      "zh": "有 {0} 个刚订阅的 Mod，重启游戏后生效。",
+      "text": "{0} mod auquel vous venez de vous abonner se charge après le redémarrage du jeu."
+    },
+    "ModManager.PageTexts.Counts.gmRestartNew.Many": {
+      "en": "{0} mods you just subscribed to load after you restart the game.",
+      "zh": "有 {0} 个刚订阅的 Mod，重启游戏后生效。",
+      "text": "{0} mods auxquels vous venez de vous abonner se chargent après le redémarrage du jeu.",
+      "counts": {
+        "one": "{0} mod auquel vous venez de vous abonner se charge après le redémarrage du jeu.",
+        "other": "{0} mods auxquels vous venez de vous abonner se chargent après le redémarrage du jeu."
+      }
+    },
+    "ModManager.Texts.ModsButton": {
+      "en": "Mods",
+      "zh": "模组",
+      "text": "Mods"
+    },
+    "ModManager.Texts.Clauses": {
+      "en": "{0}, {1}",
+      "zh": "{0}，{1}",
+      "text": "{0}, {1}"
+    },
+    "ModManager.Texts.ModName": {
+      "en": "{0}",
+      "zh": "「{0}」",
+      "text": "{0}"
+    },
+    "ModManager.Texts.WentWrong": {
+      "en": "Something went wrong: {0}",
+      "zh": "出错了：{0}",
+      "text": "Un problème est survenu : {0}"
+    },
+    "ModManager.Texts.ValueNotSaved": {
+      "en": "Could not save this value. The log has the reason.",
+      "zh": "无法保存此值，原因见日志。",
+      "text": "Impossible d'enregistrer cette valeur. Le journal donne la raison."
+    },
+    "ModManager.Texts.ModUninstalled": {
+      "en": "This mod is uninstalled. Restore it before you change its settings.",
+      "zh": "此模组已卸载。请先恢复它，再修改它的设置。",
+      "text": "Ce mod est désinstallé. Restaurez-le avant de changer ses paramètres."
+    },
+    "ModManager.Texts.SettingReadOnly": {
+      "en": "This setting can't be changed here.",
+      "zh": "此设置不能在这里修改。",
+      "text": "Ce paramètre ne peut pas être changé ici."
+    },
+    "ModManager.Texts.OutOfRange": {
+      "en": "Out of range, set to {0}.",
+      "zh": "超出范围，已设为 {0}。",
+      "text": "Hors limites, réglé sur {0}."
+    },
+    "ModManager.Texts.MustBeOnOrOff": {
+      "en": "Must be on or off.",
+      "zh": "只能是开或关。",
+      "text": "Doit être activé ou désactivé."
+    },
+    "ModManager.Texts.MustBeNumber": {
+      "en": "Must be a number.",
+      "zh": "必须是数字。",
+      "text": "Doit être un nombre."
+    },
+    "ModManager.Texts.MustBeWhole": {
+      "en": "Must be a whole number.",
+      "zh": "必须是整数。",
+      "text": "Doit être un nombre entier."
+    },
+    "ModManager.Texts.MustBeWholeFromZero": {
+      "en": "Must be a whole number, 0 or more.",
+      "zh": "必须是不小于 0 的整数。",
+      "text": "Doit être un nombre entier, 0 ou plus."
+    },
+    "ModManager.Texts.NotAChoice": {
+      "en": "Not one of the choices.",
+      "zh": "不在可选项中。",
+      "text": "Ce n'est pas un des choix."
+    },
+    "ModManager.Texts.SingleKey": {
+      "en": "Takes a single key.",
+      "zh": "只能设置一个按键。",
+      "text": "Une seule touche."
+    },
+    "ModManager.Texts.NotAKey": {
+      "en": "Not a key name: {0}",
+      "zh": "不是有效的按键名称：{0}",
+      "text": "Pas un nom de touche : {0}"
+    },
+    "ModManager.Texts.NotAnItemId": {
+      "en": "Not an item id: {0}",
+      "zh": "不是有效的物品编号：{0}",
+      "text": "Pas un id d'objet : {0}"
+    },
+    "ModManager.Texts.NotAnItemAndAmount": {
+      "en": "Not an item and amount, such as 1203:5: {0}",
+      "zh": "不是「物品:数量」格式，例如 1203:5：{0}",
+      "text": "Pas un objet et une quantité, comme 1203:5 : {0}"
+    },
+    "ModManager.Texts.AmountFromOne": {
+      "en": "The amount must be 1 or more: {0}",
+      "zh": "数量必须不小于 1：{0}",
+      "text": "La quantité doit être de 1 ou plus : {0}"
+    },
+    "ModManager.Texts.ItemTwice": {
+      "en": "Item listed twice: {0}",
+      "zh": "物品重复：{0}",
+      "text": "Objet indiqué deux fois : {0}"
+    },
+    "ModManager.Texts.NotAnEntryAndValue": {
+      "en": "Not an entry and its value, such as 12:{0}: {1}",
+      "zh": "不是「编号:值」格式，例如 12:{0}：{1}",
+      "text": "Pas une entrée et sa valeur, comme 12:{0} : {1}"
+    },
+    "ModManager.Texts.NotAnEntryId": {
+      "en": "Not an entry id: {0}",
+      "zh": "不是有效的编号：{0}",
+      "text": "Pas un id d'entrée : {0}"
+    },
+    "ModManager.Texts.ListedTwice": {
+      "en": "Listed twice: {0}",
+      "zh": "重复：{0}",
+      "text": "Indiqué deux fois : {0}"
+    },
+    "ModManager.Texts.MustBeOneOf": {
+      "en": "Must be one of {0}: {1}",
+      "zh": "只能是 {0} 之一：{1}",
+      "text": "Doit être l'un de {0} : {1}"
+    },
+    "ModManager.Texts.ValueMustBeNumber": {
+      "en": "The value must be a number: {0}",
+      "zh": "值必须是数字：{0}",
+      "text": "La valeur doit être un nombre : {0}"
+    },
+    "ModManager.Texts.AtMostEntries.One": {
+      "en": "At most {0} entry.",
+      "zh": "最多 {0} 项。",
+      "text": "Au plus {0} entrée."
+    },
+    "ModManager.Texts.AtMostEntries.Many": {
+      "en": "At most {0} entries.",
+      "zh": "最多 {0} 项。",
+      "text": "Au plus {0} entrées.",
+      "counts": {
+        "one": "Au plus {0} entrée.",
+        "other": "Au plus {0} entrées."
+      }
+    },
+    "ModManager.Texts.AtMostItems.One": {
+      "en": "At most {0} item.",
+      "zh": "最多 {0} 种物品。",
+      "text": "Au plus {0} objet."
+    },
+    "ModManager.Texts.AtMostItems.Many": {
+      "en": "At most {0} different items.",
+      "zh": "最多 {0} 种物品。",
+      "text": "Au plus {0} objets différents.",
+      "counts": {
+        "one": "Au plus {0} objet différent.",
+        "other": "Au plus {0} objets différents."
+      }
+    },
+    "ModManager.Texts.RecipeClash": {
+      "en": "The {0} recipe already uses exactly these materials. Two recipes can't share the same materials, so this list isn't used.",
+      "zh": "「{0}」的配方已经用了完全相同的材料。两个配方不能用一样的材料，所以这个清单不会被使用。",
+      "text": "La recette « {0} » utilise déjà exactement ces matériaux. Deux recettes ne peuvent pas avoir les mêmes matériaux, donc cette liste n'est pas utilisée."
+    },
+    "ModManager.Texts.SwitchedBack": {
+      "en": "Back as it was: nothing changes at the next start.",
+      "zh": "已恢复原样：下次启动时不会有变化。",
+      "text": "Retour à l'état d'avant : rien ne change au prochain lancement."
+    },
+    "ModManager.Texts.SwitchedOn": {
+      "en": "On from the next start. Restart the game to use it.",
+      "zh": "下次启动时开启。重启游戏后即可使用。",
+      "text": "Activé au prochain lancement. Redémarrez le jeu pour l'utiliser."
+    },
+    "ModManager.Texts.SwitchedOff": {
+      "en": "Off from the next start. Its settings file is kept.",
+      "zh": "下次启动时关闭。它的设置文件会保留。",
+      "text": "Désactivé au prochain lancement. Son fichier de paramètres est gardé."
+    },
+    "ModManager.Texts.HeldByStartPlan": {
+      "en": "SAFE START or FIND THE PROBLEM MOD is moving this mod's file between starts. Press STOP at the bottom of the screen first.",
+      "zh": "「安全启动」或「查找问题模组」正在每次启动之间移动这个模组的文件。请先按界面底部的「停止」。",
+      "text": "DÉMARRAGE SÉCURISÉ ou TROUVER LE MOD FAUTIF déplace le fichier de ce mod entre les lancements. Appuyez d'abord sur ARRÊTER en bas de l'écran."
+    },
+    "ModManager.Texts.MoveTargetTaken": {
+      "en": "Nothing was moved: a file is already at {0}. Remove one of the two copies first.",
+      "zh": "没有移动任何文件：{0} 已有一个文件。请先删除其中一份。",
+      "text": "Rien n'a été déplacé : un fichier existe déjà à {0}. Retirez d'abord une des deux copies."
+    },
+    "ModManager.Texts.MoveFailed": {
+      "en": "Could not move its DLL, so nothing changed: {0}",
+      "zh": "无法移动它的 DLL，所以没有任何变化：{0}",
+      "text": "Impossible de déplacer sa DLL, donc rien n'a changé : {0}"
+    },
+    "ModManager.Texts.CannotSwitch": {
+      "en": "This mod cannot be turned on or off here.",
+      "zh": "无法在这里开启或关闭这个模组。",
+      "text": "Ce mod ne peut pas être activé ou désactivé ici."
+    },
+    "ModManager.Texts.NeedsOn": {
+      "en": "On from the next start: {0}.",
+      "zh": "下次启动时开启：{0}。",
+      "text": "Activé au prochain lancement : {0}."
+    },
+    "ModManager.Texts.NeedsFailed": {
+      "en": "Could not turn on: {0}.",
+      "zh": "无法开启：{0}。",
+      "text": "Impossible d'activer : {0}."
+    },
+    "ModManager.Texts.NeedsMissing": {
+      "en": "Not installed, so install these yourself: {0}.",
+      "zh": "未安装，请自行安装：{0}。",
+      "text": "Pas installé, installez-les vous-même : {0}."
+    },
+    "ModManager.Texts.NeedsWrongVersion": {
+      "en": "Wrong version, so install one that fits: {0}.",
+      "zh": "版本不符，请安装符合要求的版本：{0}。",
+      "text": "Mauvaise version, installez-en une qui convient : {0}."
+    },
+    "ModManager.Texts.NeedsAllOn": {
+      "en": "Everything it needs is already on.",
+      "zh": "它需要的模组都已开启。",
+      "text": "Tout ce dont il a besoin est déjà activé."
+    },
+    "ModManager.Texts.UninstalledWithSettings": {
+      "en": "Uninstalled from the next start: its DLL is in the trash, and so is its settings file. RESTORE puts it back.",
+      "zh": "下次启动时卸载：它的 DLL 已移到回收站，它的设置文件也是。「恢复」可以把它放回去。",
+      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille, et son fichier de paramètres aussi. RESTAURER le remet."
+    },
+    "ModManager.Texts.UninstalledKeptSettings": {
+      "en": "Uninstalled from the next start: its DLL is in the trash. Its settings file is kept. RESTORE puts it back.",
+      "zh": "下次启动时卸载：它的 DLL 已移到回收站。它的设置文件会保留。「恢复」可以把它放回去。",
+      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille. Son fichier de paramètres est gardé. RESTAURER le remet."
+    },
+    "ModManager.Texts.UninstalledNoSettings": {
+      "en": "Uninstalled from the next start: its DLL is in the trash. RESTORE puts it back.",
+      "zh": "下次启动时卸载：它的 DLL 已移到回收站。「恢复」可以把它放回去。",
+      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille. RESTAURER le remet."
+    },
+    "ModManager.Texts.UninstallPartial": {
+      "en": "Uninstalled from the next start: its DLL is in the trash, but its settings file could not be moved, so it stayed in the config folder. RESTORE puts the DLL back.",
+      "zh": "下次启动时卸载：它的 DLL 已移到回收站，但它的设置文件无法移动，所以留在了配置文件夹里。「恢复」可以把 DLL 放回去。",
+      "text": "Désinstallé au prochain lancement : sa DLL est dans la corbeille, mais son fichier de paramètres n'a pas pu être déplacé, donc il est resté dans le dossier config. RESTAURER remet la DLL."
+    },
+    "ModManager.Texts.CannotUninstall": {
+      "en": "This mod cannot be uninstalled here.",
+      "zh": "无法在这里卸载这个模组。",
+      "text": "Ce mod ne peut pas être désinstallé ici."
+    },
+    "ModManager.Texts.UninstallFailed": {
+      "en": "Could not move its files to the trash, so nothing changed: {0}",
+      "zh": "无法把它的文件移到回收站，所以没有任何变化：{0}",
+      "text": "Impossible de déplacer ses fichiers dans la corbeille, donc rien n'a changé : {0}"
+    },
+    "ModManager.Texts.RestoredAsBefore": {
+      "en": "{0} is back in the plugins folder, as if it had never been uninstalled.",
+      "zh": "{0} 已放回插件文件夹，就像从未卸载过一样。",
+      "text": "{0} est de retour dans le dossier plugins, comme s'il n'avait jamais été désinstallé."
+    },
+    "ModManager.Texts.RestoredOff": {
+      "en": "{0} is back, still turned off.",
+      "zh": "{0} 已放回，仍是关闭状态。",
+      "text": "{0} est de retour, toujours désactivé."
+    },
+    "ModManager.Texts.RestoredForNextStart": {
+      "en": "{0} is back in the plugins folder. It starts at the next game start.",
+      "zh": "{0} 已放回插件文件夹，下次启动游戏时会运行。",
+      "text": "{0} est de retour dans le dossier plugins. Il démarre au prochain lancement du jeu."
+    },
+    "ModManager.Texts.RestoredOffForNextStart": {
+      "en": "{0} is back, still turned off. It shows in the list from the next game start.",
+      "zh": "{0} 已放回，仍是关闭状态。下次启动游戏后会出现在列表里。",
+      "text": "{0} est de retour, toujours désactivé. Il apparaît dans la liste à partir du prochain lancement du jeu."
+    },
+    "ModManager.Texts.NotInTrash": {
+      "en": "That mod is no longer in the trash.",
+      "zh": "这个模组已经不在回收站里了。",
+      "text": "Ce mod n'est plus dans la corbeille."
+    },
+    "ModManager.Texts.RestoreTaken": {
+      "en": "Nothing was restored: a file is already at {0}. Remove one of the two copies first.",
+      "zh": "没有恢复任何文件：{0} 已有一个文件。请先删除其中一份。",
+      "text": "Rien n'a été restauré : un fichier existe déjà à {0}. Retirez d'abord une des deux copies."
+    },
+    "ModManager.Texts.RestoreFailed": {
+      "en": "Could not restore it, so nothing changed: {0}",
+      "zh": "无法恢复它，所以没有任何变化：{0}",
+      "text": "Impossible de le restaurer, donc rien n'a changé : {0}"
+    },
+    "ModManager.Texts.RestorePartial": {
+      "en": "Only some of its files came back, and the rest are still in the trash. Try RESTORE again once no program has them open: {0}",
+      "zh": "只有部分文件放回了，其余的还在回收站里。等没有程序打开它们时再点「恢复」：{0}",
+      "text": "Seule une partie de ses fichiers est revenue, le reste est encore dans la corbeille. Réessayez RESTAURER quand plus aucun programme ne les a ouverts : {0}"
+    },
+    "ModManager.Texts.EmptiedDeleted.One": {
+      "en": "Deleted {0} mod for good.",
+      "zh": "已永久删除 {0} 个模组。",
+      "text": "{0} mod supprimé pour de bon."
+    },
+    "ModManager.Texts.EmptiedDeleted.Many": {
+      "en": "Deleted {0} mods for good.",
+      "zh": "已永久删除 {0} 个模组。",
+      "text": "{0} mods supprimés pour de bon.",
+      "counts": {
+        "one": "{0} mod supprimé pour de bon.",
+        "other": "{0} mods supprimés pour de bon."
+      }
+    },
+    "ModManager.Texts.EmptiedKept.One": {
+      "en": "{0} mod uninstalled this session stays until the next start, so you can still restore it.",
+      "zh": "这次卸载的 {0} 个模组会留到下次启动，所以仍可以恢复。",
+      "text": "{0} mod désinstallé pendant cette session reste jusqu'au prochain lancement, donc vous pouvez encore le restaurer."
+    },
+    "ModManager.Texts.EmptiedKept.Many": {
+      "en": "{0} mods uninstalled this session stay until the next start, so you can still restore them.",
+      "zh": "这次卸载的 {0} 个模组会留到下次启动，所以仍可以恢复。",
+      "text": "{0} mods désinstallés pendant cette session restent jusqu'au prochain lancement, donc vous pouvez encore les restaurer.",
+      "counts": {
+        "one": "{0} mod désinstallé pendant cette session reste jusqu'au prochain lancement, donc vous pouvez encore le restaurer.",
+        "other": "{0} mods désinstallés pendant cette session restent jusqu'au prochain lancement, donc vous pouvez encore les restaurer."
+      }
+    },
+    "ModManager.Texts.EmptiedFailed": {
+      "en": "Could not delete: {0}.",
+      "zh": "无法删除：{0}。",
+      "text": "Impossible de supprimer : {0}."
+    },
+    "ModManager.Texts.BrowseUndoFailed": {
+      "en": "Could not take it out: {0}.",
+      "zh": "无法移除：{0}。",
+      "text": "Impossible de le retirer : {0}."
+    },
+    "ModManager.Texts.RollbackUndoFailed": {
+      "en": "Could not go back to {0}: {1}. The rollback still stands.",
+      "zh": "无法回到 {0}：{1}。退回仍然有效。",
+      "text": "Impossible de revenir à {0} : {1}. Le retour en arrière reste en place."
+    },
+    "ModManager.Texts.UpdatesTitle": {
+      "en": "Mod updates",
+      "zh": "模组更新",
+      "text": "Mises à jour des mods"
+    },
+    "ModManager.Texts.UpdatesFound.One": {
+      "en": "{0} mod has an update. Click to see it.",
+      "zh": "{0} 个模组有更新。点击查看。",
+      "text": "{0} mod a une mise à jour. Cliquez pour la voir."
+    },
+    "ModManager.Texts.UpdatesFound.Many": {
+      "en": "{0} mods have updates. Click to see them.",
+      "zh": "{0} 个模组有更新。点击查看。",
+      "text": "{0} mods ont des mises à jour. Cliquez pour les voir.",
+      "counts": {
+        "one": "{0} mod a une mise à jour. Cliquez pour la voir.",
+        "other": "{0} mods ont des mises à jour. Cliquez pour les voir."
+      }
+    },
+    "ModManager.Texts.WorkshopTitle": {
+      "en": "Workshop mods",
+      "zh": "创意工坊模组",
+      "text": "Mods du Workshop"
+    },
+    "ModManager.Texts.WorkshopInstalled": {
+      "en": "Installed {0} from the Workshop.",
+      "zh": "已从创意工坊安装{0}。",
+      "text": "{0} installé depuis le Workshop."
+    },
+    "ModManager.Texts.WorkshopUpdated": {
+      "en": "Updated {0}.",
+      "zh": "已更新{0}。",
+      "text": "{0} mis à jour."
+    },
+    "ModManager.Texts.WorkshopRestart": {
+      "en": "Restart the game to load the new files.",
+      "zh": "重启游戏后载入新文件。",
+      "text": "Redémarrez le jeu pour charger les nouveaux fichiers."
+    },
+    "ModManager.Texts.WorkshopRemoved": {
+      "en": "Took out {0}.",
+      "zh": "已移除{0}。",
+      "text": "{0} retiré."
+    },
+    "ModManager.Texts.WorkshopSkipped": {
+      "en": "Could not install {0}. Click to see why.",
+      "zh": "无法安装{0}。点击查看原因。",
+      "text": "Impossible d'installer {0}. Cliquez pour voir pourquoi."
+    },
+    "ModManager.Texts.AndMore.One": {
+      "en": "{1}, {2} and {0} more",
+      "zh": "{1}、{2}和另外 {0} 个模组",
+      "text": "{1}, {2} et {0} de plus"
+    },
+    "ModManager.Texts.ProfileEmpty": {
+      "en": "Paste a profile code or a mod list first.",
+      "zh": "请先粘贴配置方案代码或模组列表。",
+      "text": "Collez d'abord un code de profil ou une liste de mods."
+    },
+    "ModManager.Texts.ProfileNotACode": {
+      "en": "This is not a profile code or a list from COPY MOD LIST.",
+      "zh": "这不是配置方案代码，也不是「复制模组列表」复制的列表。",
+      "text": "Ce n'est ni un code de profil ni une liste de COPIER LA LISTE DES MODS."
+    },
+    "ModManager.Texts.ProfileBroken": {
+      "en": "The code is cut off or changed. Copy it again from where it was shared.",
+      "zh": "代码不完整或已被改动。请从分享处重新复制。",
+      "text": "Le code est coupé ou modifié. Copiez-le à nouveau depuis l'endroit où il a été partagé."
+    },
+    "ModManager.Texts.ProfileFarTooBig": {
+      "en": "This is far bigger than any profile, so it was not read.",
+      "zh": "内容远大于任何配置方案，因此没有读取。",
+      "text": "C'est bien plus gros que n'importe quel profil, donc ça n'a pas été lu."
+    },
+    "ModManager.Texts.ProfilesFull": {
+      "en": "There are {0} profiles already. Delete one first.",
+      "zh": "已有 {0} 个配置方案，请先删除一个。",
+      "text": "Il y a déjà {0} profils. Supprimez-en un d'abord."
+    },
+    "ModManager.Texts.ProfileSaved": {
+      "en": "Saved the profile \"{0}\".",
+      "zh": "已保存配置方案「{0}」。",
+      "text": "Profil « {0} » enregistré."
+    },
+    "ModManager.Texts.ProfileReplaced": {
+      "en": "Replaced the profile \"{0}\".",
+      "zh": "已替换配置方案「{0}」。",
+      "text": "Profil « {0} » remplacé."
+    },
+    "ModManager.Texts.ProfileDeleted": {
+      "en": "Deleted the profile \"{0}\".",
+      "zh": "已删除配置方案「{0}」。",
+      "text": "Profil « {0} » supprimé."
+    },
+    "ModManager.Texts.ProfilesUnreadable": {
+      "en": "Could not read your saved profiles. Close any program that has profiles.txt open and try again.",
+      "zh": "无法读取已保存的配置方案。请关闭打开了 profiles.txt 的程序后重试。",
+      "text": "Impossible de lire vos profils enregistrés. Fermez tout programme qui a profiles.txt ouvert et réessayez."
+    },
+    "ModManager.Texts.ProfilesNotRead": {
+      "en": "Could not read the saved profiles, so nothing was changed. Close any program that has profiles.txt open and try again.",
+      "zh": "无法读取已保存的配置方案，因此没有做任何更改。请关闭打开了 profiles.txt 的程序后重试。",
+      "text": "Impossible de lire les profils enregistrés, donc rien n'a été changé. Fermez tout programme qui a profiles.txt ouvert et réessayez."
+    },
+    "ModManager.Texts.ProfilesNotSaved": {
+      "en": "Could not save the profiles. The log says why.",
+      "zh": "无法保存配置方案，原因见日志。",
+      "text": "Impossible d'enregistrer les profils. Le journal donne la raison."
+    },
+    "ModManager.Texts.ProfileTooBig": {
+      "en": "This setup is too big for a profile, so it was not saved.",
+      "zh": "这套配置太大，无法存为配置方案，因此没有保存。",
+      "text": "Cette configuration est trop grosse pour un profil, donc elle n'a pas été enregistrée."
+    },
+    "ModManager.Texts.ProfileUsed": {
+      "en": "Used \"{0}\": {1}.",
+      "zh": "已使用「{0}」：{1}。",
+      "text": "« {0} » utilisé : {1}."
+    },
+    "ModManager.Texts.UsedSwitched.One": {
+      "en": "{0} mod turned on or off from the next start",
+      "zh": "{0} 个模组从下次启动起开启或关闭",
+      "text": "{0} mod activé ou désactivé au prochain lancement"
+    },
+    "ModManager.Texts.UsedSwitched.Many": {
+      "en": "{0} mods turned on or off from the next start",
+      "zh": "{0} 个模组从下次启动起开启或关闭",
+      "text": "{0} mods activés ou désactivés au prochain lancement",
+      "counts": {
+        "one": "{0} mod activé ou désactivé au prochain lancement",
+        "other": "{0} mods activés ou désactivés au prochain lancement"
+      }
+    },
+    "ModManager.Texts.UsedInstalling.One": {
+      "en": "{0} mod installing for the next start",
+      "zh": "{0} 个模组正在安装，下次启动生效",
+      "text": "{0} mod en cours d'installation pour le prochain lancement"
+    },
+    "ModManager.Texts.UsedInstalling.Many": {
+      "en": "{0} mods installing for the next start",
+      "zh": "{0} 个模组正在安装，下次启动生效",
+      "text": "{0} mods en cours d'installation pour le prochain lancement",
+      "counts": {
+        "one": "{0} mod en cours d'installation pour le prochain lancement",
+        "other": "{0} mods en cours d'installation pour le prochain lancement"
+      }
+    },
+    "ModManager.Texts.UsedSettings.One": {
+      "en": "{0} setting changed now",
+      "zh": "{0} 项设置已更改",
+      "text": "{0} paramètre changé maintenant"
+    },
+    "ModManager.Texts.UsedSettings.Many": {
+      "en": "{0} settings changed now",
+      "zh": "{0} 项设置已更改",
+      "text": "{0} paramètres changés maintenant",
+      "counts": {
+        "one": "{0} paramètre changé maintenant",
+        "other": "{0} paramètres changés maintenant"
+      }
+    },
+    "ModManager.Texts.UsedNothing": {
+      "en": "nothing needed changing",
+      "zh": "无需更改",
+      "text": "rien n'avait besoin de changer"
+    },
+    "ModManager.Texts.UsedFailed": {
+      "en": "Could not change: {0}.",
+      "zh": "无法更改：{0}。",
+      "text": "Impossible de changer : {0}."
+    },
+    "ModManager.Texts.GameModNoSwitch": {
+      "en": "This mod can't be turned on or off.",
+      "zh": "这个 Mod 不能开关。",
+      "text": "Ce mod ne peut pas être activé ou désactivé."
+    },
+    "ModManager.Texts.GameCannotConfirm": {
+      "en": "The game can't confirm this mod's scripts right now.",
+      "zh": "游戏现在无法确认这个 Mod 的脚本。",
+      "text": "Le jeu ne peut pas confirmer les scripts de ce mod pour l'instant."
+    },
+    "ModManager.Texts.GameCannotReEnable": {
+      "en": "The game won't turn this mod's scripts back on right now.",
+      "zh": "游戏现在无法重新启用这个 Mod 的脚本。",
+      "text": "Le jeu ne réactivera pas les scripts de ce mod pour l'instant."
+    },
+    "ModManager.Texts.NoWorkshop": {
+      "en": "Steam Workshop isn't available.",
+      "zh": "Steam 创意工坊现在用不了。",
+      "text": "Le Workshop Steam n'est pas disponible."
+    },
+    "ModManager.Texts.FolderNotOpened": {
+      "en": "The folder didn't open: {0}",
+      "zh": "文件夹打不开：{0}",
+      "text": "Le dossier ne s'est pas ouvert : {0}"
+    },
+    "ModManager.Texts.NoRestart": {
+      "en": "The game can't restart itself. Quit, then start it again from Steam.",
+      "zh": "游戏无法自动重启。请退出游戏，然后从 Steam 重新打开。",
+      "text": "Le jeu ne peut pas redémarrer tout seul. Quittez, puis relancez-le depuis Steam."
+    },
+    "ModManager.Texts.GameSettingsLocked": {
+      "en": "The game can't save its mod settings right now.",
+      "zh": "游戏现在无法保存 Mod 设置。",
+      "text": "Le jeu ne peut pas enregistrer les réglages des mods pour l'instant."
+    },
+    "ModManager.Texts.GameModGone": {
+      "en": "That mod isn't in the game's list any more.",
+      "zh": "游戏的列表里已经没有这个 Mod 了。",
+      "text": "Ce mod n'est plus dans la liste du jeu."
+    },
+    "ModManager.Texts.GameNotSaved": {
+      "en": "The game didn't save it.",
+      "zh": "游戏没有保存。",
+      "text": "Le jeu ne l'a pas enregistré."
+    },
+    "ModManager.Texts.GameNotSavedBecause": {
+      "en": "The game didn't save it: {0}",
+      "zh": "游戏没有保存：{0}",
+      "text": "Le jeu ne l'a pas enregistré : {0}"
+    },
+    "ModManager.Texts.GameScriptsOff": {
+      "en": "The game has script mods turned off.",
+      "zh": "游戏关掉了脚本 Mod。",
+      "text": "Le jeu a désactivé les mods à scripts."
+    },
+    "ModManager.Texts.GameScriptsHeld": {
+      "en": "The game is holding this mod's scripts back.",
+      "zh": "游戏暂时不让这个 Mod 的脚本运行。",
+      "text": "Le jeu retient les scripts de ce mod."
+    },
+    "ModManager.about.Name": {
+      "en": "Mod Manager",
+      "zh": "模组管理器",
+      "text": "Gestionnaire de mods"
+    },
+    "ModManager.about.Description": {
+      "en": "Lists every installed mod, turns mods on or off, and changes their settings in-game.",
+      "zh": "列出所有已安装的模组，可开启或关闭模组，并在游戏内修改它们的设置。",
+      "text": "Liste tous les mods installés, les active ou les désactive, et change leurs paramètres en jeu."
+    },
+    "ModManager.config.Interface.UiScale": {
+      "en": "How big Mod Manager's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Mod Manager 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Taille des fenêtres, panneaux et messages du Gestionnaire de mods, en pourcentage, de 75 à 200. Mettez 0 pour utiliser le réglage UiScale d'Exiled's Toolkit."
+    },
+    "ModManager.config.Menu.OpenKey": {
+      "en": "The key that opens and closes the Mods screen. No key is set by default, since the Mods button in the Esc menu and on the title screen opens it. Set a key here to open it from the keyboard too. The key does nothing while you type in a text box.",
+      "zh": "打开和关闭「模组」界面的按键。默认不绑定，因为点击 Esc 菜单和标题画面中的「模组」按钮即可打开。在此设置按键后也可以用键盘打开。在输入框里打字时该按键不起作用。",
+      "text": "La touche qui ouvre et ferme l'écran Mods. Aucune touche par défaut, car le bouton Mods du menu Échap et de l'écran titre l'ouvre. Choisissez une touche ici pour l'ouvrir aussi au clavier. La touche ne fait rien pendant que vous tapez dans un champ de texte."
+    },
+    "ModManager.config.Updates.CheckForUpdates": {
+      "en": "Each time the game starts, look for mod updates and for what is known about your mods. GitHub is asked about mods that name a GitHub repository, the Survival Log Wiki (sldb.core-directive.com) for its list of mods and known problems, and Nexus Mods, at most once a day, for the newest version of each of the game's mods there. No account or key is needed, and none of your files, settings or saves are sent. Default: on.",
+      "zh": "每次启动游戏时，检查模组更新以及已知的模组信息。会向 GitHub 查询标明了 GitHub 仓库的模组，向 Survival Log 维基（sldb.core-directive.com）获取模组列表和已知问题，并且每天最多一次向 Nexus Mods 查询本游戏各模组的最新版本。不需要账号或密钥，也不会发送你的任何文件、设置或存档。默认开启。",
+      "text": "À chaque lancement du jeu, cherche les mises à jour des mods et ce qu'on sait de vos mods. GitHub est interrogé pour les mods qui indiquent un dépôt GitHub, le Survival Log Wiki (sldb.core-directive.com) pour sa liste de mods et de problèmes connus, et Nexus Mods, au plus une fois par jour, pour la dernière version de chaque mod du jeu. Aucun compte ni clé n'est nécessaire, et aucun de vos fichiers, paramètres ou sauvegardes n'est envoyé. Par défaut : activé."
+    },
+    "ModManager.config.Updates.WikiDownloads": {
+      "en": "Download mods and their updates from the Survival Log Wiki's copies (sldb.core-directive.com) first, instead of only from the author's GitHub releases. Each copy must match the wiki's list. When this is off, the Mod Manager downloads only from GitHub, and a mod that only the wiki has can't be installed from BROWSE. Either way, a download that is the exact file the wiki lists installs without asking first. The wiki's list of mods and known problems is still read while CheckForUpdates is on. Default: off.",
+      "zh": "优先从 Survival Log 维基（sldb.core-directive.com）保存的副本下载模组和更新，而不是只从作者的 GitHub 发布下载。每个副本都必须与维基的列表一致。关闭时，模组管理器只从 GitHub 下载，只有维基提供下载的模组无法在「浏览」中安装。无论是否开启，与维基列出的文件完全相同的下载都会直接安装，不会先询问。只要「CheckForUpdates」开启，仍会读取维基的模组列表和已知问题。默认关闭。",
+      "text": "Télécharge d'abord les mods et leurs mises à jour depuis les copies du Survival Log Wiki (sldb.core-directive.com), au lieu de seulement depuis les versions GitHub de l'auteur. Chaque copie doit correspondre à la liste du wiki. Quand c'est désactivé, le Gestionnaire de mods ne télécharge que depuis GitHub, et un mod que seul le wiki a ne peut pas être installé depuis PARCOURIR. Dans les deux cas, un téléchargement qui est exactement le fichier de la liste du wiki s'installe sans demander. La liste des mods et des problèmes connus du wiki est toujours lue tant que CheckForUpdates est activé. Par défaut : désactivé."
+    },
+    "ModManager.config.Updates.ShowToast": {
+      "en": "After the update check at the start, show one message saying how many mods have updates. Click it to see them. Default: on.",
+      "zh": "启动时检查更新后，显示一条消息，说明有多少个模组有更新。点击即可查看。默认开启。",
+      "text": "Après la vérification des mises à jour au lancement, affiche un message qui dit combien de mods ont une mise à jour. Cliquez dessus pour les voir. Par défaut : activé."
+    },
+    "ModManager.config.Workshop.AutoInstall": {
+      "en": "Install the BepInEx mods you subscribe to on the Steam Workshop. Once the game has loaded its mods, and each time Steam downloads or updates an item, the Mod Manager copies the item's plugin files into BepInEx/plugins, and they load the next time you start the game. When you unsubscribe from an item, its files come out again. If you already have the same mod from somewhere else, the Workshop copy is skipped. Turning this off stops new copies, and the mods already copied stay installed, even if you unsubscribe from them. Default: on.",
+      "zh": "安装你在 Steam 创意工坊订阅的 BepInEx 模组。游戏加载完 Mod 后，以及每次 Steam 下载或更新条目时，模组管理器会把条目的插件文件复制到 BepInEx/plugins，下次启动游戏时加载。取消订阅后，它的文件会被移走。如果你已经从别处安装了同一个模组，就跳过创意工坊的副本。关闭后不再复制，已经复制的模组仍然保留，取消订阅也不会移走。默认开启。",
+      "text": "Installe les mods BepInEx auxquels vous êtes abonné sur le Workshop Steam. Une fois que le jeu a chargé ses mods, et chaque fois que Steam télécharge ou met à jour un objet, le Gestionnaire de mods copie les fichiers de plugin de l'objet dans BepInEx/plugins, et ils se chargent au prochain lancement du jeu. Quand vous vous désabonnez d'un objet, ses fichiers sont retirés. Si vous avez déjà le même mod depuis un autre endroit, la copie du Workshop est ignorée. Le désactiver arrête les nouvelles copies, et les mods déjà copiés restent installés, même si vous vous désabonnez. Par défaut : activé."
+    }
+  }
+}

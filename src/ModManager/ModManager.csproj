@@ -4,7 +4,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>ModManager</AssemblyName>
     <RootNamespace>ModManager</RootNamespace>
-    <Version>0.22.2</Version>
+    <Version>0.22.3</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -48,6 +48,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="page.js" LogicalName="ModManager.page.js" />
+    <EmbeddedResource Include="translations\*.json" LogicalName="ModManager.translations.%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>
