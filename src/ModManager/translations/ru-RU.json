@@ -4160,9 +4160,9 @@
       "text": "Размер окон, панелей и сообщений Менеджера модов в процентах, от 75 до 200. Поставьте 0, чтобы брать настройку UiScale из Exiled's Toolkit."
     },
     "ModManager.config.Menu.OpenKey": {
-      "en": "The key that opens and closes the Mods screen. No key is set by default, since the Mods button in the Esc menu and on the title screen opens it. Set a key here to open it from the keyboard too. The key does nothing while you type in a text box.",
-      "zh": "打开和关闭「模组」界面的按键。默认不绑定，因为点击 Esc 菜单和标题画面中的「模组」按钮即可打开。在此设置按键后也可以用键盘打开。在输入框里打字时该按键不起作用。",
-      "text": "Клавиша, которая открывает и закрывает экран модов. По умолчанию клавиши нет, потому что экран открывает кнопка Моды в меню Esc и на титульном экране. Задайте клавишу, чтобы открывать его и с клавиатуры. Пока вы печатаете в текстовом поле, клавиша не работает."
+      "en": "The key that opens and closes the Mods screen. No key is set by default, since the Mods button in the Esc menu and on the title screen opens it. Set a key here to open it from the keyboard too. Write one key name, such as F1, Insert, BackQuote (the ` key) or Alpha1 (the 1 key). The key does nothing while you type in a text box.",
+      "zh": "打开和关闭「模组」界面的按键。默认不绑定，因为点击 Esc 菜单和标题画面中的「模组」按钮即可打开。在此设置按键后也可以用键盘打开。请填写一个按键名称，例如 F1、Insert、BackQuote（` 键）或 Alpha1（数字 1 键）。在输入框里打字时该按键不起作用。",
+      "text": "Клавиша, которая открывает и закрывает экран модов. По умолчанию клавиши нет, потому что экран открывает кнопка Моды в меню Esc и на титульном экране. Задайте клавишу, чтобы открывать его и с клавиатуры. Укажите одно название клавиши, например F1, Insert, BackQuote (клавиша `) или Alpha1 (клавиша 1). Пока вы печатаете в текстовом поле, клавиша не работает."
     },
     "ModManager.config.Updates.CheckForUpdates": {
       "en": "Each time the game starts, look for mod updates and for what is known about your mods. GitHub is asked about mods that name a GitHub repository, the Survival Log Wiki (sldb.core-directive.com) for its list of mods and known problems, and Nexus Mods, at most once a day, for the newest version of each of the game's mods there. No account or key is needed, and none of your files, settings or saves are sent. Default: on.",

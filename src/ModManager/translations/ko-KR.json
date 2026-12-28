@@ -4013,9 +4013,9 @@
       "text": "모드 관리자의 창, 패널, 메시지 크기(퍼센트, 75에서 200까지). 0으로 두면 Exiled's Toolkit의 UiScale 설정을 씁니다."
     },
     "ModManager.config.Menu.OpenKey": {
-      "en": "The key that opens and closes the Mods screen. No key is set by default, since the Mods button in the Esc menu and on the title screen opens it. Set a key here to open it from the keyboard too. The key does nothing while you type in a text box.",
-      "zh": "打开和关闭「模组」界面的按键。默认不绑定，因为点击 Esc 菜单和标题画面中的「模组」按钮即可打开。在此设置按键后也可以用键盘打开。在输入框里打字时该按键不起作用。",
-      "text": "모드 화면을 열고 닫는 키. Esc 메뉴와 타이틀 화면의 모드 버튼으로 열 수 있어서 기본으로는 키가 없습니다. 키보드로도 열고 싶다면 여기서 키를 정하세요. 텍스트 상자에 입력하는 동안에는 키가 작동하지 않습니다."
+      "en": "The key that opens and closes the Mods screen. No key is set by default, since the Mods button in the Esc menu and on the title screen opens it. Set a key here to open it from the keyboard too. Write one key name, such as F1, Insert, BackQuote (the ` key) or Alpha1 (the 1 key). The key does nothing while you type in a text box.",
+      "zh": "打开和关闭「模组」界面的按键。默认不绑定，因为点击 Esc 菜单和标题画面中的「模组」按钮即可打开。在此设置按键后也可以用键盘打开。请填写一个按键名称，例如 F1、Insert、BackQuote（` 键）或 Alpha1（数字 1 键）。在输入框里打字时该按键不起作用。",
+      "text": "모드 화면을 열고 닫는 키. Esc 메뉴와 타이틀 화면의 모드 버튼으로 열 수 있어서 기본으로는 키가 없습니다. 키보드로도 열고 싶다면 여기서 키를 정하세요. 키 이름을 하나 적으세요. 예를 들면 F1, Insert, BackQuote(` 키), Alpha1(1 키)입니다. 텍스트 상자에 입력하는 동안에는 키가 작동하지 않습니다."
     },
     "ModManager.config.Updates.CheckForUpdates": {
       "en": "Each time the game starts, look for mod updates and for what is known about your mods. GitHub is asked about mods that name a GitHub repository, the Survival Log Wiki (sldb.core-directive.com) for its list of mods and known problems, and Nexus Mods, at most once a day, for the newest version of each of the game's mods there. No account or key is needed, and none of your files, settings or saves are sent. Default: on.",

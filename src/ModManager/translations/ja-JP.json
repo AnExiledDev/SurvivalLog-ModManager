@@ -4013,9 +4013,9 @@
       "text": "MODマネージャーのウィンドウ、パネル、メッセージの大きさ(パーセント、75から200)。0にするとExiled's ToolkitのUiScale設定を使います。"
     },
     "ModManager.config.Menu.OpenKey": {
-      "en": "The key that opens and closes the Mods screen. No key is set by default, since the Mods button in the Esc menu and on the title screen opens it. Set a key here to open it from the keyboard too. The key does nothing while you type in a text box.",
-      "zh": "打开和关闭「模组」界面的按键。默认不绑定，因为点击 Esc 菜单和标题画面中的「模组」按钮即可打开。在此设置按键后也可以用键盘打开。在输入框里打字时该按键不起作用。",
-      "text": "MOD画面を開け閉めするキー。EscメニューとタイトルのMODボタンで開けるので、初期値ではキーはありません。キーボードからも開きたいなら、ここでキーを決めてください。テキストボックスに入力している間、キーは効きません。"
+      "en": "The key that opens and closes the Mods screen. No key is set by default, since the Mods button in the Esc menu and on the title screen opens it. Set a key here to open it from the keyboard too. Write one key name, such as F1, Insert, BackQuote (the ` key) or Alpha1 (the 1 key). The key does nothing while you type in a text box.",
+      "zh": "打开和关闭「模组」界面的按键。默认不绑定，因为点击 Esc 菜单和标题画面中的「模组」按钮即可打开。在此设置按键后也可以用键盘打开。请填写一个按键名称，例如 F1、Insert、BackQuote（` 键）或 Alpha1（数字 1 键）。在输入框里打字时该按键不起作用。",
+      "text": "MOD画面を開け閉めするキー。EscメニューとタイトルのMODボタンで開けるので、初期値ではキーはありません。キーボードからも開きたいなら、ここでキーを決めてください。キーの名前を1つ書いてください。たとえば F1、Insert、BackQuote（` キー）、Alpha1（1 キー）です。テキストボックスに入力している間、キーは効きません。"
     },
     "ModManager.config.Updates.CheckForUpdates": {
       "en": "Each time the game starts, look for mod updates and for what is known about your mods. GitHub is asked about mods that name a GitHub repository, the Survival Log Wiki (sldb.core-directive.com) for its list of mods and known problems, and Nexus Mods, at most once a day, for the newest version of each of the game's mods there. No account or key is needed, and none of your files, settings or saves are sent. Default: on.",

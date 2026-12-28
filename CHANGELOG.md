@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.4
+
+- Made for Survival Log 1.2.25264.
+- Fixed: a key typed into the config file for `OpenKey` went back to None each time the game started unless it was the exact key name. Names like Esc, Enter, Del, PgUp, Ctrl, Num1, a single digit or letter, and a key in quotes now work, and the file is changed to the exact name.
+- When `OpenKey` still can't be read, such as a combination like Ctrl+M, the log says what was typed and what to write instead.
+- If the Mod Manager fails to start, the log now says that the Mods button and the key are off and why. Before, it only said so when Exiled's Toolkit was too old, and named the wrong version.
+
 ## 0.22.3
 
 - Made for Survival Log 1.2.24806.
