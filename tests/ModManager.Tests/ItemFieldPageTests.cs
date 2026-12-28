@@ -446,7 +446,7 @@ public class ItemFieldPageTests
         function stepper(row, slot) {
           var card = { dataset: { slot: String(slot) }, closest: function (s) { return s === '[data-row]' ? { dataset: { row: String(row) } } : null; } };
           var box = { closest: function (s) { return s === '.slot[data-slot]' ? card : null; } };
-          return el('SPAN', [], {}, { '.mf .slot[data-slot] .stp': box, '.mf .slot[data-slot]': card });
+          return el('SPAN', [], {}, { '.mf .slot[data-slot] .count-stp': box, '.mf .slot[data-slot]': card });
         }
         """;
 

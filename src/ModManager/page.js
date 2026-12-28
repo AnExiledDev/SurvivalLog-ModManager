@@ -593,11 +593,11 @@
 #slmm .tile .noimg { width: 60px; height: 60px; font-size: 20px; }
 #slmm .slot.plain .tile, #slmm .slot.add .tile, #slmm .slot.auto .tile { cursor: default; }
 #slmm .qty { position: absolute; right: 2px; bottom: 0; padding: 0 6px; border-radius: 6px; background: #0e0b09; color: #ffc933; font-size: 12px; font-weight: bold; }
-#slmm .nm { display: -webkit-box; min-height: 32px; margin-top: 3px; color: #ece6da; font-size: 12px; line-height: 1.3; text-align: center; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-#slmm .stp { display: flex; align-items: center; gap: 2px; margin-top: 4px; border-radius: 7px; background: #0e0b09; }
-#slmm .stp span { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 7px; background: #40372d; color: #ece6da; cursor: pointer; }
-#slmm .stp span:hover { background: #5a4d3e; }
-#slmm .stp input { width: 44px; border: 0; background: transparent; color: #f4efe6; font: inherit; text-align: center; outline: none; }
+#slmm .slot .nm { display: -webkit-box; min-height: 32px; margin-top: 3px; color: #ece6da; font-size: 12px; line-height: 1.3; text-align: center; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+#slmm .count-stp { display: flex; align-items: center; gap: 2px; margin-top: 4px; border-radius: 7px; background: #0e0b09; }
+#slmm .count-stp span { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 7px; background: #40372d; color: #ece6da; cursor: pointer; }
+#slmm .count-stp span:hover { background: #5a4d3e; }
+#slmm .count-stp input { width: 44px; border: 0; background: transparent; color: #f4efe6; font: inherit; text-align: center; outline: none; }
 #slmm .sx, #slmm .sw { position: absolute; top: 4px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #40372d; color: #ece6da; font-size: 12px; cursor: pointer; }
 #slmm .sx { right: 4px; }
 #slmm .sx:hover { background: #7a2c22; }
@@ -710,7 +710,7 @@
 #slmm .el-seg span { padding: 6px 12px; color: #a9a196; cursor: pointer; }
 #slmm .el-seg span:hover { color: #ece6da; }
 #slmm .el-seg span.on { background: #ffc933; color: #17130f; font-weight: bold; }
-#slmm .el-row .stp { flex: none; margin-top: 0; }
+#slmm .el-row .count-stp { flex: none; margin-top: 0; }
 #slmm .el-mv { display: flex; flex: none; flex-direction: column; gap: 2px; }
 #slmm .el-mv span { display: flex; align-items: center; justify-content: center; width: 24px; height: 18px; border-radius: 5px; background: #40372d; color: #ece6da; font-size: 10px; cursor: pointer; }
 #slmm .el-mv span:hover { background: #5a4d3e; }
@@ -2724,7 +2724,7 @@
       '<span class="sx" data-act="dropItem" data-index="' + i + '" title="' + esc(word('remove')) + '">&#x2715;</span>' +
       '<div class="tile" data-act="swap" data-index="' + i + '">' + icon(item) + (counts ? '<span class="qty' + pop + '">&times;' + esc(e.count) + '</span>' : '') + '</div>' +
       '<div class="nm">' + esc(item ? itemText(item) : '#' + e.id) + '</div>' +
-      (counts ? '<div class="stp"><span data-act="dec" data-index="' + i + '">&minus;</span><input data-input="count" data-index="' + i + '" value="' + esc(e.count) + '" inputmode="' + (isDecimal(s) ? 'decimal' : 'numeric') + '"><span data-act="inc" data-index="' + i + '">+</span></div>' : '') +
+      (counts ? '<div class="count-stp"><span data-act="dec" data-index="' + i + '">&minus;</span><input data-input="count" data-index="' + i + '" value="' + esc(e.count) + '" inputmode="' + (isDecimal(s) ? 'decimal' : 'numeric') + '"><span data-act="inc" data-index="' + i + '">+</span></div>' : '') +
       '</div>';
   }
 
@@ -2770,7 +2770,7 @@
     const value = hasChoice(s)
       ? '<div class="el-seg">' + s.choices.map(c => '<span data-act="setChoice" data-index="' + i + '" data-value="' + esc(c) + '"' + (c.toLowerCase() === String(e.count).toLowerCase() ? ' class="on"' : '') + '>' + esc(valueLabel(s, c)) + '</span>').join('') + '</div>'
       : hasStepper(s)
-        ? '<div class="stp"><span data-act="dec" data-index="' + i + '">&minus;</span><input data-input="count" data-index="' + i + '" value="' + esc(e.count) + '" inputmode="decimal"><span data-act="inc" data-index="' + i + '">+</span></div>'
+        ? '<div class="count-stp"><span data-act="dec" data-index="' + i + '">&minus;</span><input data-input="count" data-index="' + i + '" value="' + esc(e.count) + '" inputmode="decimal"><span data-act="inc" data-index="' + i + '">+</span></div>'
         : '';
 
     return '<div class="el-row' + pop + (entry ? '' : ' lost') + (entry && entry.have ? ' has' : '') + '" data-slot="' + i + '">' + move + entryText(entry, name, entry ? '' : word('notListed')) + haveTag(entry) + value +
@@ -3141,7 +3141,7 @@
     const isFull = isList(s) && p.slot === null && at < 0 && !!s.maxKinds && list.length >= s.maxKinds;
     const isIn = isList(s) && !hasValue(s) && p.slot === null && at >= 0;
     const verb = s.kind === 'item' ? 'pickOne' : p.slot !== null ? 'pickSwap' : isIn ? 'pickIn' : at >= 0 ? 'pickSet' : 'pickAdd';
-    const stepper = hasStepper(s) ? '<div class="stp"><span data-act="pkDec">&minus;</span><input data-input="pkCount" value="' + esc(p.count) + '" inputmode="numeric"><span data-act="pkInc">+</span></div>' : '';
+    const stepper = hasStepper(s) ? '<div class="count-stp"><span data-act="pkDec">&minus;</span><input data-input="pkCount" value="' + esc(p.count) + '" inputmode="numeric"><span data-act="pkInc">+</span></div>' : '';
     const full = isFull ? '<div class="mf-status bad"><i>!</i>' + esc(wordCount('listFull', s.maxKinds)) + '</div>' : '';
     const go = '<div class="go' + (isFull || isIn ? ' off' : '') + '" data-act="pkGo">' + esc(word(verb)) + '</div>';
 
@@ -3740,7 +3740,7 @@
 
   // The wheel over a card's amount steps it, one a notch or ten with Shift; anywhere else on the card it scrolls the page.
   function onWheel(e) {
-    const stepper = e.target.closest('.mf .slot[data-slot] .stp') || e.target.closest('.el-row[data-slot] .stp');
+    const stepper = e.target.closest('.mf .slot[data-slot] .count-stp') || e.target.closest('.el-row[data-slot] .count-stp');
     const card = stepper ? stepper.closest('.slot[data-slot]') || stepper.closest('.el-row[data-slot]') : null;
     const row = card ? rowOf(card) : null;
     const turn = e.deltaY || e.deltaX;
