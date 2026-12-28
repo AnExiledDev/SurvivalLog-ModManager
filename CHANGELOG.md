@@ -9,7 +9,7 @@
 - The list of changes waiting for a restart starts folded. Click "Show" to open it.
 - The mod list and long pages of settings load more as you scroll, so the screen opens faster with many mods, and typing in the search box is faster too.
 - Needs Exiled's Toolkit 0.51.0 or later.
-- Made for Survival Log 1.2.25264.
+- Made for Survival Log 1.3.25706.
 
 ## 0.22.4
 
