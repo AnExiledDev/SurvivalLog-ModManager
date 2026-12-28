@@ -55,7 +55,7 @@ internal sealed class GameTables
         var isHooked = patches.Patch(typeof(GameTables), typeof(ConfigManager), nameof(ConfigManager.InitTowerWaveRewardTiers), Type.EmptyTypes, Priority.First,
             postfix: nameof(AfterLoad),
             done: "hooked the game's table load, to keep a copy of the tables",
-            consequence: "the HEALTH tab cannot check the game's tables for changes no mod reported");
+            consequence: "the Health tab cannot check the game's tables for changes no mod reported");
 
         if (!isHooked) _copy = new CopyState.Missing(NoCopyReason.Unreadable);
     }
@@ -99,7 +99,7 @@ internal sealed class GameTables
 
     /// <summary>
     /// Copies every table. The game may load its tables again, so each load takes a new copy, laid out as the first.
-    /// Never throws: a failure leaves no copy, and the HEALTH tab says the tables cannot be read.
+    /// Never throws: a failure leaves no copy, and the Health tab says the tables cannot be read.
     /// </summary>
     private void TakeCopy(IntPtr config)
     {

@@ -46,7 +46,7 @@ public static class ModReport
     private const int ShownTables = 10;
     private const int ShownMethods = 10;
 
-    /// <summary>A crash at the end of the last session, and the mods SAFE START or FIND THE PROBLEM MOD has off in this one.</summary>
+    /// <summary>A crash at the end of the last session, and the mods "Safe start" or "Find the problem mod" has off in this one.</summary>
     private static void AppendSession(StringBuilder text, ModsView view, Func<string, string> nameOf)
     {
         if (view.LastCrash is { } crash)
@@ -54,8 +54,8 @@ public static class ModReport
 
         var offForPlan = view.StartPlan switch
         {
-            PlanView.SafeNow safe => "SAFE START is running. These mods are off for it: " + Names(safe.Off, nameOf),
-            PlanView.Round { IsRunning: true } round => "FIND THE PROBLEM MOD is running round " + round.Number + ". These mods are off for it: " + Names(round.Off, nameOf),
+            PlanView.SafeNow safe => "Safe start is running. These mods are off for it: " + Names(safe.Off, nameOf),
+            PlanView.Round { IsRunning: true } round => "Find the problem mod is running round " + round.Number + ". These mods are off for it: " + Names(round.Off, nameOf),
             _ => null,
         };
 

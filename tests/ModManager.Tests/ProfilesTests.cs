@@ -241,7 +241,7 @@ public sealed class ProfilesTests
         {
             "empty" => ("", "Paste a profile code or a mod list first."),
             "spaces" => (" \n\t ", "Paste a profile code or a mod list first."),
-            "not a code" => ("my mods are great", "This is not a profile code or a list from COPY MOD LIST."),
+            "not a code" => ("my mods are great", "This is not a profile code or a list from \"Copy mod list\"."),
             "bad base64" => ("SLMM1-A", "The code is cut off or changed. Copy it again from where it was shared."),
             "bad deflate" => ("SLMM1-AAAA", "The code is cut off or changed. Copy it again from where it was shared."),
             "too long" => (new string('x', ShareCode.MaxCodeLength + 1), "This is far bigger than any profile, so it was not read."),
@@ -509,7 +509,7 @@ public sealed class ProfilesTests
         Assert.Contains("<div class=\"mname\">Night</div>", drawn);
         Assert.Contains("2 mods, 1 on, 1 changed setting", drawn);
         Assert.Contains("data-act=\"pfCopy\" data-pf=\"Night\"", drawn);
-        Assert.Contains("SAVE THIS SETUP", drawn);
+        Assert.Contains("Save this setup", drawn);
     }
 
     [Fact]
@@ -549,7 +549,7 @@ public sealed class ProfilesTests
         Assert.Contains("What &quot;Night&quot; changes", drawn);
         Assert.Contains("Turn off from the next start &middot; 1", drawn);
         Assert.Contains("data-act=\"bwNeedNexus\" data-nexus=\"4242\"", drawn);
-        Assert.Contains("Mod a: Zoom <span class=\"pf-val\">false</span>", drawn);
+        Assert.Contains("Mod a: Zoom</span> <span class=\"pf-val\">false</span> &rarr; <span class=\"pf-val to\">true</span>", drawn);
         Assert.Contains("Mod d: 3 settings. Use the profile again after the next start.", drawn);
         Assert.Contains("data-act=\"pfUse\"", drawn);
         Assert.Contains("data-act=\"pfKeep\"", drawn);

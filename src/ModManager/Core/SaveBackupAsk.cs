@@ -6,7 +6,7 @@ namespace ModManager.Core;
 /// <summary>
 /// Asks Save Backups to back up the saves before updates are installed. It is found by name, so neither mod needs the
 /// other: a public static class SaveBackups.UpdateBackup with a public static int BeforeModUpdates() that returns how
-/// many saves it is backing up. Several installs close together ask once, so a row of INSTALL UPDATE clicks does not
+/// many saves it is backing up. Several installs close together ask once, so a row of "Install update" clicks does not
 /// fill the backups with copies of the same moment.
 /// </summary>
 public sealed class SaveBackupAsk

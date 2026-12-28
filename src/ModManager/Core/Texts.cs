@@ -78,7 +78,7 @@ public static class Texts
     public static readonly Phrase AlsoStops = new("These need it and will not start either: {0}.", "以下模组需要它，也不会启动：{0}。");
 
     public static readonly Phrase HeldByStartPlan = new(
-        "SAFE START or FIND THE PROBLEM MOD is moving this mod's file between starts. Press STOP at the bottom of the screen first.",
+        "\"Safe start\" or \"Find the problem mod\" is moving this mod's file between starts. Press \"Stop\" at the bottom of the screen first.",
         "「安全启动」或「查找问题模组」正在每次启动之间移动这个模组的文件。请先按界面底部的「停止」。");
 
     public static readonly Phrase MoveTargetTaken = new("Nothing was moved: a file is already at {0}. Remove one of the two copies first.", "没有移动任何文件：{0} 已有一个文件。请先删除其中一份。");
@@ -94,19 +94,19 @@ public static class Texts
     // Uninstalling and the trash.
 
     public static readonly Phrase UninstalledWithSettings = new(
-        "Uninstalled from the next start: its DLL is in the trash, and so is its settings file. RESTORE puts it back.",
+        "Uninstalled from the next start: its DLL is in the trash, and so is its settings file. \"Restore\" puts it back.",
         "下次启动时卸载：它的 DLL 已移到回收站，它的设置文件也是。「恢复」可以把它放回去。");
 
     public static readonly Phrase UninstalledKeptSettings = new(
-        "Uninstalled from the next start: its DLL is in the trash. Its settings file is kept. RESTORE puts it back.",
+        "Uninstalled from the next start: its DLL is in the trash. Its settings file is kept. \"Restore\" puts it back.",
         "下次启动时卸载：它的 DLL 已移到回收站。它的设置文件会保留。「恢复」可以把它放回去。");
 
     public static readonly Phrase UninstalledNoSettings = new(
-        "Uninstalled from the next start: its DLL is in the trash. RESTORE puts it back.",
+        "Uninstalled from the next start: its DLL is in the trash. \"Restore\" puts it back.",
         "下次启动时卸载：它的 DLL 已移到回收站。「恢复」可以把它放回去。");
 
     public static readonly Phrase UninstallPartial = new(
-        "Uninstalled from the next start: its DLL is in the trash, but its settings file could not be moved, so it stayed in the config folder. RESTORE puts the DLL back.",
+        "Uninstalled from the next start: its DLL is in the trash, but its settings file could not be moved, so it stayed in the config folder. \"Restore\" puts the DLL back.",
         "下次启动时卸载：它的 DLL 已移到回收站，但它的设置文件无法移动，所以留在了配置文件夹里。「恢复」可以把 DLL 放回去。");
 
     public static readonly Phrase CannotUninstall = new("This mod cannot be uninstalled here.", "无法在这里卸载这个模组。");
@@ -122,7 +122,7 @@ public static class Texts
     public static readonly Phrase RestoreFailed = new("Could not restore it, so nothing changed: {0}", "无法恢复它，所以没有任何变化：{0}");
 
     public static readonly Phrase RestorePartial = new(
-        "Only some of its files came back, and the rest are still in the trash. Try RESTORE again once no program has them open: {0}",
+        "Only some of its files came back, and the rest are still in the trash. Try \"Restore\" again once no program has them open: {0}",
         "只有部分文件放回了，其余的还在回收站里。等没有程序打开它们时再点「恢复」：{0}");
 
     public static readonly Counted EmptiedDeleted = new(new("Deleted {0} mod for good.", "已永久删除 {0} 个模组。"), new("Deleted {0} mods for good.", "已永久删除 {0} 个模组。"));
@@ -157,7 +157,7 @@ public static class Texts
     // Profiles.
 
     public static readonly Phrase ProfileEmpty = new("Paste a profile code or a mod list first.", "请先粘贴配置方案代码或模组列表。");
-    public static readonly Phrase ProfileNotACode = new("This is not a profile code or a list from COPY MOD LIST.", "这不是配置方案代码，也不是「复制模组列表」复制的列表。");
+    public static readonly Phrase ProfileNotACode = new("This is not a profile code or a list from \"Copy mod list\".", "这不是配置方案代码，也不是「复制模组列表」复制的列表。");
     public static readonly Phrase ProfileBroken = new("The code is cut off or changed. Copy it again from where it was shared.", "代码不完整或已被改动。请从分享处重新复制。");
     public static readonly Phrase ProfileFarTooBig = new("This is far bigger than any profile, so it was not read.", "内容远大于任何配置方案，因此没有读取。");
 

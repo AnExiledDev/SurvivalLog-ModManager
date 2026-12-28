@@ -6,12 +6,12 @@
   "machine": true,
   "entries": {
     "ModManager.PageTexts.Lines.loaded": {
-      "en": "LOADED",
+      "en": "loaded",
       "zh": "已加载",
       "text": "読み込み済み"
     },
     "ModManager.PageTexts.Lines.settings": {
-      "en": "SETTINGS",
+      "en": "settings",
       "zh": "项设置",
       "text": "設定"
     },
@@ -26,7 +26,7 @@
       "text": "閉じる"
     },
     "ModManager.PageTexts.Lines.search": {
-      "en": "SEARCH EVERY SETTING",
+      "en": "Search every setting",
       "zh": "搜索所有设置",
       "text": "すべての設定を検索"
     },
@@ -81,12 +81,12 @@
       "text": "未読み込み"
     },
     "ModManager.PageTexts.Lines.settingsMatch": {
-      "en": "SETTINGS MATCH \"{0}\"",
+      "en": "settings match \"{0}\"",
       "zh": "项设置匹配「{0}」",
       "text": "「{0}」に一致する設定"
     },
     "ModManager.PageTexts.Lines.statusNotLoaded": {
-      "en": "NOT LOADED",
+      "en": "Not loaded",
       "zh": "未加载",
       "text": "未読み込み"
     },
@@ -100,18 +100,13 @@
       "zh": "设置读取自它的 BepInEx 配置。",
       "text": "BepInExの設定ファイルで見つかった設定です。"
     },
-    "ModManager.PageTexts.Lines.foundNone": {
-      "en": "This mod has no settings to show.",
-      "zh": "这个模组没有可显示的设置。",
-      "text": "このMODには表示する設定がありません。"
-    },
     "ModManager.PageTexts.Lines.openCfg": {
-      "en": "OPEN .CFG FOLDER",
-      "zh": "打开 .CFG 文件夹",
-      "text": ".CFGフォルダーを開く"
+      "en": "Open .cfg folder",
+      "zh": "打开 .cfg 文件夹",
+      "text": ".cfgフォルダーを開く"
     },
     "ModManager.PageTexts.Lines.resetAll": {
-      "en": "RESET ALL TO DEFAULT",
+      "en": "Reset all to default",
       "zh": "全部恢复默认",
       "text": "すべて初期値に戻す"
     },
@@ -126,7 +121,7 @@
       "text": "BepInExはこのMODを見つけましたが起動しなかったため、設定を表示できません。理由はBepInExのログにあります。"
     },
     "ModManager.PageTexts.Lines.noSettingsTitle": {
-      "en": "NO SETTINGS",
+      "en": "No settings",
       "zh": "无设置",
       "text": "設定なし"
     },
@@ -136,7 +131,7 @@
       "text": "このMODには設定する項目がありません。"
     },
     "ModManager.PageTexts.Lines.mayRestart": {
-      "en": "MAY NEED RESTART",
+      "en": "May need restart",
       "zh": "可能需要重启",
       "text": "再起動が必要な場合あり"
     },
@@ -146,7 +141,7 @@
       "text": "{0}に戻す"
     },
     "ModManager.PageTexts.Lines.pressKey": {
-      "en": "PRESS A KEY",
+      "en": "Press a key",
       "zh": "请按一个键",
       "text": "キーを押してください"
     },
@@ -181,12 +176,12 @@
       "text": "ここでの変更はすべてのワールドに適用されます。"
     },
     "ModManager.PageTexts.Lines.useGlobal": {
-      "en": "USE GLOBAL",
+      "en": "Use global",
       "zh": "使用全局",
       "text": "共通の値を使う"
     },
     "ModManager.PageTexts.Lines.keepWorld": {
-      "en": "THIS WORLD ONLY",
+      "en": "This world only",
       "zh": "仅限这个存档",
       "text": "このワールドのみ"
     },
@@ -211,17 +206,17 @@
       "text": "オフ"
     },
     "ModManager.PageTexts.Lines.statusOff": {
-      "en": "OFF",
+      "en": "Off",
       "zh": "已关闭",
       "text": "オフ"
     },
     "ModManager.PageTexts.Lines.statusRequired": {
-      "en": "REQUIRED",
+      "en": "Required",
       "zh": "必需",
       "text": "必須"
     },
     "ModManager.PageTexts.Lines.pipRestart": {
-      "en": "RESTART",
+      "en": "Restart",
       "zh": "重启",
       "text": "再起動"
     },
@@ -260,23 +255,18 @@
       "zh": "作者 {0}",
       "text": "作者：{0}"
     },
-    "ModManager.PageTexts.Lines.neededBy": {
-      "en": "Needed by {0}",
-      "zh": "被以下模组需要：{0}",
-      "text": "{0}に必要"
-    },
     "ModManager.PageTexts.Lines.linkNexus": {
-      "en": "NEXUS",
-      "zh": "NEXUS",
-      "text": "NEXUS"
+      "en": "Nexus",
+      "zh": "Nexus",
+      "text": "Nexus"
     },
     "ModManager.PageTexts.Lines.linkGithub": {
-      "en": "GITHUB",
-      "zh": "GITHUB",
-      "text": "GITHUB"
+      "en": "GitHub",
+      "zh": "GitHub",
+      "text": "GitHub"
     },
     "ModManager.PageTexts.Lines.linkWebsite": {
-      "en": "WEBSITE",
+      "en": "Website",
       "zh": "网站",
       "text": "ウェブサイト"
     },
@@ -321,12 +311,12 @@
       "text": "アップデート"
     },
     "ModManager.PageTexts.Lines.pipUpdate": {
-      "en": "UPDATE",
+      "en": "Update",
       "zh": "更新",
       "text": "アップデート"
     },
     "ModManager.PageTexts.Lines.getUpdate": {
-      "en": "GET UPDATE",
+      "en": "Get update",
       "zh": "获取更新",
       "text": "アップデートを入手"
     },
@@ -366,7 +356,7 @@
       "text": "最新リリース {0}"
     },
     "ModManager.PageTexts.Lines.whatsNew": {
-      "en": "WHAT'S NEW",
+      "en": "What's new",
       "zh": "更新内容",
       "text": "更新内容"
     },
@@ -391,7 +381,7 @@
       "text": "リリースノートを読み込めませんでした。リリースページにあります。"
     },
     "ModManager.PageTexts.Lines.linkIssues": {
-      "en": "REPORT A PROBLEM",
+      "en": "Report a problem",
       "zh": "反馈问题",
       "text": "問題を報告"
     },
@@ -401,12 +391,12 @@
       "text": "ライブラリ"
     },
     "ModManager.PageTexts.Lines.library": {
-      "en": "LIBRARY",
+      "en": "Library",
       "zh": "前置库",
       "text": "ライブラリ"
     },
     "ModManager.PageTexts.Lines.needsRestart": {
-      "en": "NEEDS RESTART",
+      "en": "Needs restart",
       "zh": "需要重启",
       "text": "再起動が必要"
     },
@@ -451,7 +441,7 @@
       "text": "ツール"
     },
     "ModManager.PageTexts.Lines.pipUntested": {
-      "en": "VERSION",
+      "en": "Version",
       "zh": "版本",
       "text": "バージョン"
     },
@@ -486,27 +476,27 @@
       "text": "{0}で動くことは確認済みで、このゲームは{1}です。このセッションでエラーを記録しました。"
     },
     "ModManager.PageTexts.Lines.relNeeds": {
-      "en": "NEEDS",
+      "en": "Needs",
       "zh": "需要",
       "text": "必要"
     },
     "ModManager.PageTexts.Lines.relWorksWith": {
-      "en": "WORKS WITH (OPTIONAL)",
+      "en": "Works with (optional)",
       "zh": "可配合（可选）",
       "text": "連携 (任意)"
     },
     "ModManager.PageTexts.Lines.relNot": {
-      "en": "DOES NOT WORK WITH",
+      "en": "Does not work with",
       "zh": "不兼容",
       "text": "併用不可"
     },
     "ModManager.PageTexts.Lines.relNeededBy": {
-      "en": "NEEDED BY",
+      "en": "Needed by",
       "zh": "被这些模组需要",
       "text": "これを必要とするMOD"
     },
     "ModManager.PageTexts.Lines.relUsedBy": {
-      "en": "USED BY (OPTIONAL)",
+      "en": "Used by (optional)",
       "zh": "可被这些模组使用（可选）",
       "text": "これを使うMOD (任意)"
     },
@@ -514,11 +504,6 @@
       "en": "{0}, needs {1}",
       "zh": "{0}，需要 {1}",
       "text": "{0}、{1}が必要"
-    },
-    "ModManager.PageTexts.Lines.relStopsThem": {
-      "en": "Needs this mod, so it will not start while this one is off",
-      "zh": "它需要本模组，本模组关闭时它不会启动",
-      "text": "このMODが必要なため、これがオフの間は起動しません"
     },
     "ModManager.PageTexts.Lines.relStatus.missing": {
       "en": "not installed",
@@ -561,17 +546,17 @@
       "text": "エラー"
     },
     "ModManager.PageTexts.Lines.pipError": {
-      "en": "ERROR",
+      "en": "Error",
       "zh": "错误",
       "text": "エラー"
     },
     "ModManager.PageTexts.Lines.pipWarning": {
-      "en": "WARNING",
+      "en": "Warning",
       "zh": "警告",
       "text": "警告"
     },
     "ModManager.PageTexts.Lines.errorsIntro": {
-      "en": "Warnings and errors this mod logged this session, newest first. COPY MOD LIST at the bottom puts them in a bug report, which helps the mod's author find the cause.",
+      "en": "Warnings and errors this mod logged this session, newest first. \"Copy mod list\" at the bottom puts them in a bug report, which helps the mod's author find the cause.",
       "zh": "本模组在这次游戏中记录的警告和错误，最新的在前。底部的「复制模组列表」会把它们放进问题反馈，帮模组作者找到原因。",
       "text": "このMODがこのセッションで記録した警告とエラーで、新しい順です。下の「MODリストをコピー」でバグ報告に入れられ、MODの作者が原因を探す助けになります。"
     },
@@ -591,7 +576,7 @@
       "text": "BepInExとゲームのエラー"
     },
     "ModManager.PageTexts.Lines.otherErrorsIntro": {
-      "en": "Warnings and errors this session that no mod could be matched to: from BepInEx, the game itself, or a mod that logged without its name. COPY MOD LIST at the bottom puts them in a bug report.",
+      "en": "Warnings and errors this session that no mod could be matched to: from BepInEx, the game itself, or a mod that logged without its name. \"Copy mod list\" at the bottom puts them in a bug report.",
       "zh": "这次游戏中无法对应到某个模组的警告和错误：来自 BepInEx、游戏本身，或没有写明名字的模组。底部的「复制模组列表」会把它们放进问题反馈。",
       "text": "このセッションの警告とエラーのうち、どのMODのものか分からなかったものです：BepInEx、ゲーム本体、または名前を付けずに記録したMODから出ています。下の「MODリストをコピー」でバグ報告に入れられます。"
     },
@@ -611,7 +596,7 @@
       "text": "更新履歴は空です。"
     },
     "ModManager.PageTexts.Lines.changelogFailed": {
-      "en": "Could not load the changelog. The CHANGELOG link above opens it in your browser.",
+      "en": "Could not load the changelog. The \"Changelog\" link above opens it in your browser.",
       "zh": "无法加载更新日志。上方的「更新日志」链接可以在浏览器中打开它。",
       "text": "更新履歴を読み込めませんでした。上の「更新履歴」リンクでブラウザーで開けます。"
     },
@@ -621,17 +606,17 @@
       "text": "このMODと同じゲームのコードをパッチしているほかのMODです。MOD同士がうまく動かない時にどこを見ればいいか分かりますが、問題があるという意味ではありません。両方オンの時におかしくなるなら、片方をオフにしてみてください。"
     },
     "ModManager.PageTexts.Lines.risk.likely": {
-      "en": "LIKELY TO CLASH",
+      "en": "Likely to clash",
       "zh": "很可能冲突",
       "text": "競合の可能性が高い"
     },
     "ModManager.PageTexts.Lines.risk.may": {
-      "en": "MAY CLASH",
+      "en": "May clash",
       "zh": "可能冲突",
       "text": "競合の可能性あり"
     },
     "ModManager.PageTexts.Lines.risk.harmless": {
-      "en": "PROBABLY HARMLESS",
+      "en": "Probably harmless",
       "zh": "大概无害",
       "text": "たぶん問題なし"
     },
@@ -861,17 +846,17 @@
       "text": "併用できない次のMODがオンなので起動しません：{0}。"
     },
     "ModManager.PageTexts.Lines.turnOnNeeds": {
-      "en": "TURN ON WHAT IT NEEDS",
+      "en": "Turn on what it needs",
       "zh": "开启它需要的模组",
       "text": "必要なMODをオンにする"
     },
     "ModManager.PageTexts.Lines.installUpdate": {
-      "en": "INSTALL UPDATE",
+      "en": "Install update",
       "zh": "安装更新",
       "text": "アップデートをインストール"
     },
     "ModManager.PageTexts.Lines.tryAgain": {
-      "en": "TRY AGAIN",
+      "en": "Try again",
       "zh": "重试",
       "text": "再試行"
     },
@@ -891,32 +876,32 @@
       "text": "アップデートをインストールできませんでした：{0}。"
     },
     "ModManager.PageTexts.Lines.installRefused": {
-      "en": "The Mod Manager will not install this update: {0}. GET UPDATE still lets you install it by hand.",
+      "en": "The Mod Manager will not install this update: {0}. \"Get update\" still lets you install it by hand.",
       "zh": "模组管理器不会安装此更新：{0}。仍可通过「获取更新」手动安装。",
       "text": "MODマネージャーはこのアップデートをインストールしません：{0}。「アップデートを入手」から手動でインストールできます。"
     },
     "ModManager.PageTexts.Lines.installAll": {
-      "en": "INSTALL ALL UPDATES ({0})",
+      "en": "Install all updates ({0})",
       "zh": "安装全部更新（{0}）",
       "text": "すべてのアップデートをインストール ({0})"
     },
     "ModManager.PageTexts.Lines.pipAsk": {
-      "en": "ASK",
+      "en": "Ask",
       "zh": "待确认",
       "text": "要確認"
     },
     "ModManager.PageTexts.Lines.pipRefused": {
-      "en": "REFUSED",
+      "en": "Refused",
       "zh": "已拒绝",
       "text": "拒否"
     },
     "ModManager.PageTexts.Lines.pipHeld": {
-      "en": "HELD",
+      "en": "Held",
       "zh": "已暂缓",
       "text": "保留"
     },
     "ModManager.PageTexts.Lines.pipBroken": {
-      "en": "BROKEN",
+      "en": "Broken",
       "zh": "已知故障",
       "text": "不具合"
     },
@@ -946,7 +931,7 @@
       "text": "Nexusでは最新"
     },
     "ModManager.PageTexts.Lines.pipOutdated": {
-      "en": "OUTDATED",
+      "en": "Outdated",
       "zh": "可能过时",
       "text": "旧版"
     },
@@ -971,7 +956,7 @@
       "text": "バージョン{0}はインストール済みのバージョンにできないことができます：{1}。MODにはそうする正当な理由があることもあります。入手元を信頼できる場合だけインストールしてください。"
     },
     "ModManager.PageTexts.Lines.installAnyway": {
-      "en": "INSTALL ANYWAY",
+      "en": "Install anyway",
       "zh": "仍然安装",
       "text": "それでもインストール"
     },
@@ -1026,7 +1011,7 @@
       "text": "前回のアップデートで{0}が置き換えられました。このバージョンで問題があれば、そちらに戻せます。"
     },
     "ModManager.PageTexts.Lines.rollbackButton": {
-      "en": "ROLL BACK TO {0}",
+      "en": "Roll back to {0}",
       "zh": "退回到 {0}",
       "text": "{0}に戻す"
     },
@@ -1046,12 +1031,12 @@
       "text": "詳細"
     },
     "ModManager.PageTexts.Lines.hotkeys": {
-      "en": "HOTKEYS",
+      "en": "Hotkeys",
       "zh": "快捷键",
       "text": "ホットキー"
     },
     "ModManager.PageTexts.Lines.linkChangelog": {
-      "en": "CHANGELOG",
+      "en": "Changelog",
       "zh": "更新日志",
       "text": "更新履歴"
     },
@@ -1061,12 +1046,12 @@
       "text": "外す"
     },
     "ModManager.PageTexts.Lines.addItem": {
-      "en": "ADD ITEM",
+      "en": "Add item",
       "zh": "添加物品",
       "text": "アイテムを追加"
     },
     "ModManager.PageTexts.Lines.setByHand": {
-      "en": "SET BY HAND",
+      "en": "Set by hand",
       "zh": "手动设置",
       "text": "手動で設定"
     },
@@ -1126,7 +1111,7 @@
       "text": "解体すると作るコストより多く戻ってくる({0}対{1})ので、建てて解体し直すと得をします。"
     },
     "ModManager.PageTexts.Lines.atBench": {
-      "en": "AT THE WORKBENCH",
+      "en": "At the workbench",
       "zh": "工作台",
       "text": "作業台で"
     },
@@ -1186,12 +1171,12 @@
       "text": "{0} / {1} 使用"
     },
     "ModManager.PageTexts.Lines.addEntry": {
-      "en": "ADD",
+      "en": "Add",
       "zh": "添加",
       "text": "追加"
     },
     "ModManager.PageTexts.Lines.titleAddEntry": {
-      "en": "ADD TO THE LIST",
+      "en": "Add to the list",
       "zh": "加入清单",
       "text": "リストに追加"
     },
@@ -1236,7 +1221,7 @@
       "text": "リストに{0}件"
     },
     "ModManager.PageTexts.Lines.added": {
-      "en": "ADDED",
+      "en": "Added",
       "zh": "已添加",
       "text": "追加済み"
     },
@@ -1261,37 +1246,37 @@
       "text": "MODはまだここの選択肢を出していません。セーブを読み込むと出します。"
     },
     "ModManager.PageTexts.Lines.pickSet": {
-      "en": "SET COUNT",
+      "en": "Set count",
       "zh": "设置数量",
       "text": "個数を設定"
     },
     "ModManager.PageTexts.Lines.pickSwap": {
-      "en": "SWAP IN",
+      "en": "Swap in",
       "zh": "替换",
       "text": "入れ替え"
     },
     "ModManager.PageTexts.Lines.pickOne": {
-      "en": "PICK",
+      "en": "Pick",
       "zh": "选择",
       "text": "選ぶ"
     },
     "ModManager.PageTexts.Lines.pickIn": {
-      "en": "IN THE LIST",
+      "en": "In the list",
       "zh": "已在清单中",
       "text": "リスト内"
     },
     "ModManager.PageTexts.Lines.titleAdd": {
-      "en": "ADD AN ITEM",
+      "en": "Add an item",
       "zh": "添加物品",
       "text": "アイテムを追加"
     },
     "ModManager.PageTexts.Lines.titleSwap": {
-      "en": "SWAP {0}",
+      "en": "Swap {0}",
       "zh": "替换 {0}",
       "text": "{0}を入れ替え"
     },
     "ModManager.PageTexts.Lines.titleOne": {
-      "en": "PICK AN ITEM",
+      "en": "Pick an item",
       "zh": "选择物品",
       "text": "アイテムを選ぶ"
     },
@@ -1346,17 +1331,17 @@
       "text": "{1}件中{0}件を表示。続きはスクロールするか検索してください。"
     },
     "ModManager.PageTexts.Lines.copyList": {
-      "en": "COPY MOD LIST",
+      "en": "Copy mod list",
       "zh": "复制模组列表",
       "text": "MODリストをコピー"
     },
     "ModManager.PageTexts.Lines.copied": {
-      "en": "COPIED",
+      "en": "Copied",
       "zh": "已复制",
       "text": "コピーしました"
     },
     "ModManager.PageTexts.Lines.copyFailed": {
-      "en": "COULD NOT COPY",
+      "en": "Could not copy",
       "zh": "无法复制",
       "text": "コピーできません"
     },
@@ -1366,22 +1351,22 @@
       "text": "すべてのMODとそのバージョンと状態、競合、どのMODも報告していないゲームの変更、このセッションのエラーをコピーします。バグ報告に貼り付けてください。"
     },
     "ModManager.PageTexts.Lines.uninstall": {
-      "en": "UNINSTALL",
+      "en": "Uninstall",
       "zh": "卸载",
       "text": "アンインストール"
     },
     "ModManager.PageTexts.Lines.restore": {
-      "en": "RESTORE",
+      "en": "Restore",
       "zh": "恢复",
       "text": "元に戻す"
     },
     "ModManager.PageTexts.Lines.cancel": {
-      "en": "CANCEL",
+      "en": "Cancel",
       "zh": "取消",
       "text": "キャンセル"
     },
     "ModManager.PageTexts.Lines.pipUninstalled": {
-      "en": "UNINSTALLED",
+      "en": "Uninstalled",
       "zh": "已卸载",
       "text": "アンインストール済み"
     },
@@ -1396,7 +1381,7 @@
       "text": "{0}をアンインストールしますか？"
     },
     "ModManager.PageTexts.Lines.uninstallBody": {
-      "en": "Its DLL moves to the trash now, and the game keeps running it until you quit. RESTORE on the TRASH page puts it back.",
+      "en": "Its DLL moves to the trash now, and the game keeps running it until you quit. \"Restore\" on the \"Trash\" page puts it back.",
       "zh": "它的 DLL 现在会移到回收站，在你退出游戏之前游戏会继续运行它。在「回收站」页面点「恢复」可以把它放回去。",
       "text": "DLLは今すぐゴミ箱に移り、ゲームは終了するまでそれを動かし続けます。「ゴミ箱」ページの「元に戻す」で戻せます。"
     },
@@ -1416,9 +1401,9 @@
       "text": "このMODは、MODなしでもセーブを読み込めるように準備できますが、動いている間だけです。先にそうするには、MODをオンにしてゲームを再起動し、「Uninstall Prep」設定を使ってください。"
     },
     "ModManager.PageTexts.Lines.prepTurnOn": {
-      "en": "TURN ON UNINSTALL PREP",
-      "zh": "开启 UNINSTALL PREP",
-      "text": "UNINSTALL PREPをオンにする"
+      "en": "Turn on Uninstall Prep",
+      "zh": "开启 Uninstall Prep",
+      "text": "Uninstall Prepをオンにする"
     },
     "ModManager.PageTexts.Lines.removeSettings": {
       "en": "Also remove its settings file",
@@ -1431,12 +1416,12 @@
       "text": "アンインストールしました。"
     },
     "ModManager.PageTexts.Lines.uninstalledBody": {
-      "en": "Its DLL is in the trash, so it will not start again. It keeps running until you quit the game. RESTORE puts it back.",
+      "en": "Its DLL is in the trash, so it will not start again. It keeps running until you quit the game. \"Restore\" puts it back.",
       "zh": "它的 DLL 在回收站中，所以不会再启动。在你退出游戏之前它会继续运行。「恢复」可以把它放回去。",
       "text": "DLLはゴミ箱にあるので、もう起動しません。ゲームを終了するまでは動き続けます。「元に戻す」で戻せます。"
     },
     "ModManager.PageTexts.Lines.pageTrash": {
-      "en": "TRASH",
+      "en": "Trash",
       "zh": "回收站",
       "text": "ゴミ箱"
     },
@@ -1446,7 +1431,7 @@
       "text": "アンインストールしたMOD"
     },
     "ModManager.PageTexts.Lines.trashIntro": {
-      "en": "Mods you uninstalled, with their settings file when you chose to remove it too. RESTORE puts a mod back where it was. EMPTY TRASH deletes them for good, except the ones uninstalled this session, which the game is still running.",
+      "en": "Mods you uninstalled, with their settings file when you chose to remove it too. \"Restore\" puts a mod back where it was. \"Empty trash\" deletes them for good, except the ones uninstalled this session, which the game is still running.",
       "zh": "你卸载的模组，以及你选择一起移除的设置文件。「恢复」会把模组放回原处。「清空回收站」会永久删除它们，但这次卸载的除外，因为游戏仍在运行它们。",
       "text": "アンインストールしたMODと、一緒に削除すると選んだ設定ファイルです。「元に戻す」でMODを元の場所に戻せます。「ゴミ箱を空にする」で完全に削除しますが、このセッションでアンインストールしたものはゲームがまだ動かしているので残ります。"
     },
@@ -1456,12 +1441,12 @@
       "text": "ゴミ箱は空です。"
     },
     "ModManager.PageTexts.Lines.emptyTrash": {
-      "en": "EMPTY TRASH",
+      "en": "Empty trash",
       "zh": "清空回收站",
       "text": "ゴミ箱を空にする"
     },
     "ModManager.PageTexts.Lines.emptyYes": {
-      "en": "DELETE FOR GOOD",
+      "en": "Delete for good",
       "zh": "永久删除",
       "text": "完全に削除"
     },
@@ -1476,12 +1461,12 @@
       "text": "このセッション"
     },
     "ModManager.PageTexts.Lines.pageMods": {
-      "en": "MODS",
+      "en": "Mods",
       "zh": "模组",
       "text": "MOD"
     },
     "ModManager.PageTexts.Lines.pageHealth": {
-      "en": "HEALTH",
+      "en": "Health",
       "zh": "健康",
       "text": "診断"
     },
@@ -1501,7 +1486,7 @@
       "text": "問題は見つかりませんでした：インストールの確認に問題はなく、どのMODとも結び付かないエラーも記録されていません。"
     },
     "ModManager.PageTexts.Lines.pageBrowse": {
-      "en": "BROWSE",
+      "en": "Browse",
       "zh": "浏览",
       "text": "探す"
     },
@@ -1516,7 +1501,7 @@
       "text": "Nexus Modsにあるこのゲームの全MODです。MODマネージャー対応のものはここからインストールでき、MOD一覧でアップデートを受け取れます。それ以外はNexusから手動でダウンロードしてください。"
     },
     "ModManager.PageTexts.Lines.browseOff": {
-      "en": "BROWSE needs the update checks, which are off. Turn on \"Check for updates\" in the Mod Manager's settings to see the mods.",
+      "en": "\"Browse\" needs the update checks, which are off. Turn on \"Check for updates\" in the Mod Manager's settings to see the mods.",
       "zh": "浏览需要开启更新检查，而它现在是关闭的。在模组管理器的设置中开启「Check for updates」即可查看模组。",
       "text": "「探す」には、今オフになっているアップデート確認が必要です。MODを見るには、MODマネージャーの設定で「Check for updates」をオンにしてください。"
     },
@@ -1531,57 +1516,57 @@
       "text": "MODを検索"
     },
     "ModManager.PageTexts.Lines.bwAll": {
-      "en": "ALL",
+      "en": "All",
       "zh": "全部",
       "text": "すべて"
     },
     "ModManager.PageTexts.Lines.bwInstallable": {
-      "en": "ONE-CLICK INSTALL",
+      "en": "One-click install",
       "zh": "一键安装",
       "text": "ワンクリックでインストール"
     },
     "ModManager.PageTexts.Lines.bwManual": {
-      "en": "MANUAL DOWNLOAD",
+      "en": "Manual download",
       "zh": "手动下载",
       "text": "手動ダウンロード"
     },
     "ModManager.PageTexts.Lines.bwInstalledF": {
-      "en": "INSTALLED",
+      "en": "Installed",
       "zh": "已安装",
       "text": "インストール済み"
     },
     "ModManager.PageTexts.Lines.bwSortEndorsed": {
-      "en": "MOST ENDORSED",
+      "en": "Most endorsed",
       "zh": "最多点赞",
       "text": "推薦が多い順"
     },
     "ModManager.PageTexts.Lines.bwSortDownloads": {
-      "en": "MOST DOWNLOADED",
+      "en": "Most downloaded",
       "zh": "最多下载",
       "text": "ダウンロードが多い順"
     },
     "ModManager.PageTexts.Lines.bwSortUpdated": {
-      "en": "RECENTLY UPDATED",
+      "en": "Recently updated",
       "zh": "最近更新",
       "text": "最近の更新順"
     },
     "ModManager.PageTexts.Lines.bwSortName": {
-      "en": "NAME",
+      "en": "Name",
       "zh": "名称",
       "text": "名前"
     },
     "ModManager.PageTexts.Lines.bwInstall": {
-      "en": "INSTALL",
+      "en": "Install",
       "zh": "安装",
       "text": "インストール"
     },
     "ModManager.PageTexts.Lines.bwOpenNexus": {
-      "en": "OPEN ON NEXUS",
-      "zh": "在 NEXUS 打开",
-      "text": "NEXUSで開く"
+      "en": "Open on Nexus",
+      "zh": "在 Nexus 打开",
+      "text": "Nexusで開く"
     },
     "ModManager.PageTexts.Lines.bwAsk": {
-      "en": "ASK THE AUTHOR",
+      "en": "Ask the author",
       "zh": "请作者支持",
       "text": "作者に頼む"
     },
@@ -1591,17 +1576,17 @@
       "text": "MODマネージャー非対応"
     },
     "ModManager.PageTexts.Lines.bwShameMore": {
-      "en": "MORE",
+      "en": "More",
       "zh": "展开",
       "text": "もっと見る"
     },
     "ModManager.PageTexts.Lines.bwShameLess": {
-      "en": "LESS",
+      "en": "Less",
       "zh": "收起",
       "text": "閉じる"
     },
     "ModManager.PageTexts.Lines.bwShameBody": {
-      "en": "Manual download. Its author has not set it up for the Mod Manager yet, so you download it from Nexus, unpack it yourself and install its updates by hand too. ASK THE AUTHOR copies a short request and opens the mod's posts on Nexus, where you can paste it.",
+      "en": "Manual download. Its author has not set it up for the Mod Manager yet, so you download it from Nexus, unpack it yourself and install its updates by hand too. \"Ask the author\" copies a short request and opens the mod's posts on Nexus, where you can paste it.",
       "zh": "需要手动下载。作者还没有为模组管理器做好设置，所以你得从 Nexus 下载并手动解压，更新也要手动安装。「请作者支持」会复制一段简短的请求，并打开该模组在 Nexus 上的帖子页面，你可以把请求粘贴到那里。",
       "text": "手動ダウンロード。作者がまだMODマネージャーに対応させていないため、Nexusからダウンロードして自分で展開し、アップデートも手動でインストールします。「作者に頼む」で短いお願いの文がコピーされ、NexusのMODの投稿ページが開くので、そこに貼り付けてください。"
     },
@@ -1621,7 +1606,7 @@
       "text": "MODマネージャー対応MODのwikiの一覧を読めなかったため、ここからは何もインストールできず、手動ダウンロードの印が付いたMODもありません。MODマネージャーは次のアップデート確認の時にもう一度問い合わせます。"
     },
     "ModManager.PageTexts.Lines.bwUnknown": {
-      "en": "SUPPORT NOT KNOWN",
+      "en": "Support not known",
       "zh": "是否支持未知",
       "text": "対応状況不明"
     },
@@ -1666,7 +1651,7 @@
       "text": "インストール済み、次回のゲーム起動から動作"
     },
     "ModManager.PageTexts.Lines.pageProfiles": {
-      "en": "PROFILES",
+      "en": "Profiles",
       "zh": "配置方案",
       "text": "プロファイル"
     },
@@ -1676,7 +1661,7 @@
       "text": "プロファイル"
     },
     "ModManager.PageTexts.Lines.pfIntro": {
-      "en": "A profile is a setup you can go back to: which mods are on and which are off, and every setting you changed. Mods turn on and off from the next start; settings change at once. COPY CODE gives a short code to share, and anyone with the Mod Manager can paste it here to get the same setup, with the mods it needs installed from BROWSE.",
+      "en": "A profile is a setup you can go back to: which mods are on and which are off, and every setting you changed. Mods turn on and off from the next start; settings change at once. \"Copy code\" gives a short code to share, and anyone with the Mod Manager can paste it here to get the same setup, with the mods it needs installed from \"Browse\".",
       "zh": "配置方案是一套可以随时换回去的配置：哪些模组开启、哪些关闭，以及你改过的每项设置。模组的开关从下次启动起生效，设置立即生效。「复制代码」会生成一段可分享的短代码，任何使用模组管理器的人都可以把它粘贴到这里，得到同样的配置，所需的模组从「浏览」安装。",
       "text": "プロファイルは後で戻れる構成です：どのMODがオンでどれがオフか、そして変えたすべての設定。MODのオン・オフは次回の起動から、設定はすぐに変わります。「コードをコピー」で共有用の短いコードができ、MODマネージャーがあれば誰でもここに貼り付けて同じ構成にできます。必要なMODは「探す」からインストールされます。"
     },
@@ -1686,7 +1671,7 @@
       "text": "この構成に名前を付ける"
     },
     "ModManager.PageTexts.Lines.pfSave": {
-      "en": "SAVE THIS SETUP",
+      "en": "Save this setup",
       "zh": "保存当前配置",
       "text": "この構成を保存"
     },
@@ -1701,22 +1686,22 @@
       "text": "{0}、{1}、{2}"
     },
     "ModManager.PageTexts.Lines.pfShow": {
-      "en": "SEE CHANGES",
+      "en": "See changes",
       "zh": "查看变化",
       "text": "変更を見る"
     },
     "ModManager.PageTexts.Lines.pfCopy": {
-      "en": "COPY CODE",
+      "en": "Copy code",
       "zh": "复制代码",
       "text": "コードをコピー"
     },
     "ModManager.PageTexts.Lines.pfDelete": {
-      "en": "DELETE",
+      "en": "Delete",
       "zh": "删除",
       "text": "削除"
     },
     "ModManager.PageTexts.Lines.pfDeleteYes": {
-      "en": "DELETE PROFILE",
+      "en": "Delete profile",
       "zh": "删除配置方案",
       "text": "プロファイルを削除"
     },
@@ -1731,7 +1716,7 @@
       "text": "コードを貼り付け"
     },
     "ModManager.PageTexts.Lines.pfPasteHint": {
-      "en": "A profile code someone shared, or a list from COPY MOD LIST.",
+      "en": "A profile code someone shared, or a list from \"Copy mod list\".",
       "zh": "别人分享的配置方案代码，或「复制模组列表」复制的列表。",
       "text": "誰かが共有したプロファイルのコード、または「MODリストをコピー」で作ったリスト。"
     },
@@ -1761,7 +1746,7 @@
       "text": "次回の起動からオフ"
     },
     "ModManager.PageTexts.Lines.pfInstall": {
-      "en": "Install from BROWSE",
+      "en": "Install from \"Browse\"",
       "zh": "从「浏览」安装",
       "text": "「探す」からインストール"
     },
@@ -1796,17 +1781,17 @@
       "text": "ここではオフにできない"
     },
     "ModManager.PageTexts.Lines.pfUse": {
-      "en": "USE THIS SETUP",
+      "en": "Use this setup",
       "zh": "使用此配置",
       "text": "この構成を使う"
     },
     "ModManager.PageTexts.Lines.pfKeep": {
-      "en": "SAVE AS PROFILE",
+      "en": "Save as profile",
       "zh": "保存为配置方案",
       "text": "プロファイルとして保存"
     },
     "ModManager.PageTexts.Lines.pfClose": {
-      "en": "CLOSE",
+      "en": "Close",
       "zh": "关闭",
       "text": "閉じる"
     },
@@ -1816,27 +1801,22 @@
       "text": "BepInExとMODのインストールのされ方の問題です。この画面を開くたびにゲームフォルダーを調べて見つけます。"
     },
     "ModManager.PageTexts.Lines.discord": {
-      "en": "JOIN THE MODDING DISCORD",
+      "en": "Join the modding Discord",
       "zh": "加入模组 Discord",
       "text": "MOD制作のDiscordに参加"
     },
-    "ModManager.PageTexts.Lines.discordTip": {
-      "en": "The unofficial modding Discord for Survival Log. Opens in your browser.",
-      "zh": "Survival Log 非官方模组 Discord，会在浏览器中打开。",
-      "text": "Survival Logの非公式MOD制作Discordです。ブラウザーで開きます。"
-    },
     "ModManager.PageTexts.Lines.safeStart": {
-      "en": "SAFE START",
+      "en": "Safe start",
       "zh": "安全启动",
       "text": "セーフスタート"
     },
     "ModManager.PageTexts.Lines.findProblem": {
-      "en": "FIND THE PROBLEM MOD",
+      "en": "Find the problem mod",
       "zh": "查找问题模组",
       "text": "問題のMODを探す"
     },
     "ModManager.PageTexts.Lines.planStop": {
-      "en": "STOP",
+      "en": "Stop",
       "zh": "停止",
       "text": "中止"
     },
@@ -1846,12 +1826,12 @@
       "text": "OK"
     },
     "ModManager.PageTexts.Lines.planFine": {
-      "en": "NO PROBLEM",
+      "en": "No problem",
       "zh": "没有问题",
       "text": "問題なし"
     },
     "ModManager.PageTexts.Lines.planBroken": {
-      "en": "STILL BROKEN",
+      "en": "Still broken",
       "zh": "还是有问题",
       "text": "まだ直らない"
     },
@@ -1861,7 +1841,7 @@
       "text": "問題の原因のMODを探す"
     },
     "ModManager.PageTexts.Lines.toolsIntro": {
-      "en": "If the game crashes or something stops working and you don't know which mod causes it, these turn mods off for you. Both need the game started again. Mods the Mod Manager can't turn off stay on, and STOP at the bottom of the screen puts everything back.",
+      "en": "If the game crashes or something stops working and you don't know which mod causes it, these turn mods off for you. Both need the game started again. Mods the Mod Manager can't turn off stay on, and \"Stop\" at the bottom of the screen puts everything back.",
       "zh": "如果游戏崩溃或某个功能失灵，又不知道是哪个模组导致的，这两个按钮可以帮你关闭模组。两者都需要重新启动游戏。模组管理器无法关闭的模组会保持开启，按界面底部的「停止」可以把一切恢复原样。",
       "text": "ゲームがクラッシュしたり何かが動かなくなったりして、どのMODが原因か分からない時は、これがMODを代わりにオフにします。どちらもゲームの再起動が必要です。MODマネージャーがオフにできないMODはオンのままで、画面下の「中止」で全部元に戻ります。"
     },
@@ -1876,12 +1856,12 @@
       "text": "起動するたびにMODの約半分をオフにし、問題がまだ出るかを答えます。クラッシュした場合は答えなくても「まだ直らない」として数えます。MODが20個なら起動5、6回で済みます。"
     },
     "ModManager.PageTexts.Lines.toolsBusySafe": {
-      "en": "SAFE START is set up. Its buttons are at the bottom of the screen.",
+      "en": "\"Safe start\" is set up. Its buttons are at the bottom of the screen.",
       "zh": "「安全启动」已准备好。它的按钮在界面底部。",
       "text": "セーフスタートの準備ができています。ボタンは画面の下にあります。"
     },
     "ModManager.PageTexts.Lines.toolsBusyFind": {
-      "en": "FIND THE PROBLEM MOD is running. Its buttons are at the bottom of the screen.",
+      "en": "\"Find the problem mod\" is running. Its buttons are at the bottom of the screen.",
       "zh": "「查找问题模组」正在进行。它的按钮在界面底部。",
       "text": "「問題のMODを探す」を実行中です。ボタンは画面の下にあります。"
     },
@@ -1906,12 +1886,12 @@
       "text": "前回、ゲームが正常に終了しませんでした。クラッシュしたか、タスクマネージャーなど別の方法で閉じられた可能性があります。"
     },
     "ModManager.PageTexts.Lines.crashMods": {
-      "en": "The newest errors before it ended came from {0}. If it happens again, try turning those off first, or use FIND THE PROBLEM MOD below.",
+      "en": "The newest errors before it ended came from {0}. If it happens again, try turning those off first, or use \"Find the problem mod\" below.",
       "zh": "结束前最新的错误来自 {0}。如果再次发生，可以先试着关闭这些模组，或者使用下面的「查找问题模组」。",
       "text": "終了する前の最新のエラーは{0}から出ています。また起きたら、まずそれらをオフにしてみるか、下の「問題のMODを探す」を使ってください。"
     },
     "ModManager.PageTexts.Lines.crashNoMods": {
-      "en": "No mod logged an error before it ended. If it keeps happening, FIND THE PROBLEM MOD below can find the mod that causes it.",
+      "en": "No mod logged an error before it ended. If it keeps happening, \"Find the problem mod\" below can find the mod that causes it.",
       "zh": "结束前没有模组记录错误。如果经常这样，下面的「查找问题模组」可以找出导致问题的模组。",
       "text": "終了する前にエラーを記録したMODはありません。何度も起きるなら、下の「問題のMODを探す」で原因のMODを見つけられます。"
     },
@@ -1921,7 +1901,7 @@
       "text": "オフ：{0}。"
     },
     "ModManager.PageTexts.Lines.planTitle": {
-      "en": "FIND THE PROBLEM MOD: ROUND {0}",
+      "en": "Find the problem mod: round {0}",
       "zh": "查找问题模组：第 {0} 轮",
       "text": "問題のMODを探す：ラウンド{0}"
     },
@@ -1971,8 +1951,8 @@
       "text": "次のMODはそれらを必要とするので、これらもオフのままです：{0}。"
     },
     "ModManager.PageTexts.Lines.foundRest": {
-      "en": "Every other mod is back on from the next start. To use a mod again, turn it on in MODS.",
-      "zh": "其他模组从下次启动起都会重新开启。想再用某个模组，在「MODS」里开启它即可。",
+      "en": "Every other mod is back on from the next start. To use a mod again, turn it on in \"Mods\".",
+      "zh": "其他模组从下次启动起都会重新开启。想再用某个模组，在「模组」里开启它即可。",
       "text": "ほかのMODは次回の起動からすべてオンに戻ります。MODをまた使うには「MOD」ページでオンにしてください。"
     },
     "ModManager.PageTexts.Lines.notFound": {
@@ -2051,7 +2031,7 @@
       "text": "{0} {1}：変更あり"
     },
     "ModManager.PageTexts.Lines.dataAgain": {
-      "en": "CHECK AGAIN",
+      "en": "Check again",
       "zh": "重新检查",
       "text": "もう一度確認"
     },
@@ -2161,22 +2141,22 @@
       "text": "この名前のMODはインストールされていないので、削除したMODの残りである可能性が高いです。何もしないので、BepInEx/configから削除してかまいません："
     },
     "ModManager.PageTexts.Lines.pendShow": {
-      "en": "SHOW",
+      "en": "Show",
       "zh": "展开",
       "text": "表示"
     },
     "ModManager.PageTexts.Lines.pendHide": {
-      "en": "HIDE",
+      "en": "Hide",
       "zh": "收起",
       "text": "隠す"
     },
     "ModManager.PageTexts.Lines.undo": {
-      "en": "UNDO",
+      "en": "Undo",
       "zh": "撤销",
       "text": "元に戻す"
     },
     "ModManager.PageTexts.Lines.quitGame": {
-      "en": "QUIT GAME",
+      "en": "Quit game",
       "zh": "退出游戏",
       "text": "ゲームを終了"
     },
@@ -2236,12 +2216,12 @@
       "text": "ウィンドウを閉じた時と同じように、ゲームが進行をセーブします。変更を使うにはもう一度起動してください。"
     },
     "ModManager.PageTexts.Lines.quitYes": {
-      "en": "QUIT NOW",
+      "en": "Quit now",
       "zh": "立即退出",
       "text": "今すぐ終了"
     },
     "ModManager.PageTexts.Lines.pageWorkshop": {
-      "en": "WORKSHOP",
+      "en": "Workshop",
       "zh": "创意工坊",
       "text": "ワークショップ"
     },
@@ -2271,14 +2251,14 @@
       "text": "ゲームが自分で読み込むMODです：購読したワークショップのアイテムと、ゲームのModsフォルダー内のフォルダー。ゲームのMOD画面と同じ一覧なので、ここでの変更はそちらにも反映されます。"
     },
     "ModManager.PageTexts.Lines.gmFolder": {
-      "en": "OPEN THE MODS FOLDER",
+      "en": "Open the Mods folder",
       "zh": "打开 Mods 文件夹",
-      "text": "MODSフォルダーを開く"
+      "text": "Modsフォルダーを開く"
     },
     "ModManager.PageTexts.Lines.gmSteam": {
-      "en": "VIEW IN STEAM",
+      "en": "View in Steam",
       "zh": "在 Steam 中查看",
-      "text": "STEAMで見る"
+      "text": "Steamで見る"
     },
     "ModManager.PageTexts.Lines.gmOn": {
       "en": "On",
@@ -2346,7 +2326,7 @@
       "text": "MODの変更はゲームを再起動すると反映されます。"
     },
     "ModManager.PageTexts.Lines.gmRestartBtn": {
-      "en": "RESTART GAME",
+      "en": "Restart game",
       "zh": "重启游戏",
       "text": "ゲームを再起動"
     },
@@ -2356,7 +2336,7 @@
       "text": "今ゲームを再起動しますか？"
     },
     "ModManager.PageTexts.Lines.gmRestartYes": {
-      "en": "RESTART NOW",
+      "en": "Restart now",
       "zh": "立即重启",
       "text": "今すぐ再起動"
     },
@@ -2371,27 +2351,27 @@
       "text": "ゲームが閉じて、ウィンドウを閉じた時と同じように進行をセーブします。変更を使うにはSteamからもう一度起動してください。"
     },
     "ModManager.PageTexts.Lines.gmBadges.wait": {
-      "en": "NEEDS YOUR CONFIRM",
+      "en": "Needs your confirm",
       "zh": "等待你确认",
       "text": "確認が必要"
     },
     "ModManager.PageTexts.Lines.gmBadges.blocked": {
-      "en": "BLOCKED",
+      "en": "Blocked",
       "zh": "已屏蔽",
       "text": "ブロック"
     },
     "ModManager.PageTexts.Lines.gmBadges.overridden": {
-      "en": "DUPLICATE",
+      "en": "Duplicate",
       "zh": "重复",
       "text": "重複"
     },
     "ModManager.PageTexts.Lines.gmBadges.pending": {
-      "en": "AFTER RESTART",
+      "en": "After restart",
       "zh": "重启后生效",
       "text": "再起動後"
     },
     "ModManager.PageTexts.Lines.gmBadges.script": {
-      "en": "SCRIPTS",
+      "en": "Scripts",
       "zh": "含脚本",
       "text": "スクリプト"
     },
@@ -2701,24 +2681,24 @@
       "text": "確認したワークショップのアイテムの代わりに、ローカルのコピーが使われています"
     },
     "ModManager.PageTexts.Lines.gmReEnable": {
-      "en": "TURN BACK ON",
+      "en": "Turn back on",
       "zh": "重新启用",
       "text": "オンに戻す"
     },
     "ModManager.PageTexts.Lines.gmConfirm": {
-      "en": "CONFIRM",
+      "en": "Confirm",
       "zh": "确认启用",
       "text": "確認する"
     },
     "ModManager.PageTexts.Lines.gmGoTo": {
-      "en": "GO TO {0}",
+      "en": "Go to {0}",
       "zh": "查看「{0}」",
       "text": "{0}へ移動"
     },
     "ModManager.PageTexts.Lines.gmDepSteam": {
-      "en": "VIEW {0} IN STEAM",
+      "en": "View {0} in Steam",
       "zh": "在 Steam 中查看「{0}」",
-      "text": "STEAMで{0}を見る"
+      "text": "Steamで{0}を見る"
     },
     "ModManager.PageTexts.Lines.gmConfirmTitle": {
       "en": "Turn on a mod with scripts",
@@ -2796,7 +2776,7 @@
       "text": "ワークショップの確認中に問題が起きました。"
     },
     "ModManager.PageTexts.Lines.wsInstallAgain": {
-      "en": "INSTALL AGAIN",
+      "en": "Install again",
       "zh": "重新安装",
       "text": "もう一度インストール"
     },
@@ -2806,22 +2786,22 @@
       "text": "ワークショップのアイテムにBepInEx MODを含むものはありません。"
     },
     "ModManager.PageTexts.Lines.wsStates.held": {
-      "en": "NOT UPDATED",
+      "en": "Not updated",
       "zh": "未更新",
       "text": "未更新"
     },
     "ModManager.PageTexts.Lines.wsStates.removed": {
-      "en": "REMOVED",
+      "en": "Removed",
       "zh": "已移除",
       "text": "削除済み"
     },
     "ModManager.PageTexts.Lines.wsStates.noPlugin": {
-      "en": "NOT A PLUGIN",
+      "en": "Not a plugin",
       "zh": "不是插件",
       "text": "プラグインではない"
     },
     "ModManager.PageTexts.Lines.wsStates.skipped": {
-      "en": "SKIPPED",
+      "en": "Skipped",
       "zh": "已跳过",
       "text": "スキップ"
     },
@@ -2866,17 +2846,17 @@
       "text": "そのコードは次のことができます：{0}。MODにはそうする正当な理由があることもあります。入手元を信頼できなければ購読を解除してください。"
     },
     "ModManager.PageTexts.Lines.riskPill.likely": {
-      "en": "{0} LIKELY TO CLASH",
+      "en": "{0} likely to clash",
       "zh": "{0} 很可能冲突",
       "text": "{0}件 競合の可能性大"
     },
     "ModManager.PageTexts.Lines.riskPill.may": {
-      "en": "{0} MAY CLASH",
+      "en": "{0} may clash",
       "zh": "{0} 可能冲突",
       "text": "{0}件 競合の可能性あり"
     },
     "ModManager.PageTexts.Lines.riskPill.harmless": {
-      "en": "{0} PROBABLY HARMLESS",
+      "en": "{0} probably harmless",
       "zh": "{0} 大概无害",
       "text": "{0}件 たぶん問題なし"
     },
@@ -2905,6 +2885,11 @@
       "zh": "{0}{1}",
       "text": "{0}{1}"
     },
+    "ModManager.PageTexts.Lines.reset": {
+      "en": "Reset",
+      "zh": "重置",
+      "text": "リセット"
+    },
     "ModManager.PageTexts.Counts.settingCount.One": {
       "en": "{0} setting",
       "zh": "{0} 项设置",
@@ -2919,12 +2904,12 @@
       }
     },
     "ModManager.PageTexts.Counts.match.One": {
-      "en": "{0} MATCH",
+      "en": "{0} match",
       "zh": "{0} 项匹配",
       "text": "{0}件一致"
     },
     "ModManager.PageTexts.Counts.match.Many": {
-      "en": "{0} MATCHES",
+      "en": "{0} matches",
       "zh": "{0} 项匹配",
       "text": "{0}件一致",
       "counts": {
@@ -2989,12 +2974,12 @@
       "text": "{0}件共有"
     },
     "ModManager.PageTexts.Counts.heldBroken.One": {
-      "en": "{0} update is known not to work (marked HELD), so the Mod Manager will not install it. Open it to see why.",
+      "en": "{0} update is known not to work (marked \"Held\"), so the Mod Manager will not install it. Open it to see why.",
       "zh": "{0} 个更新已知无法正常工作（标为「已暂缓」），模组管理器不会安装。打开查看原因。",
       "text": "{0}件のアップデートは動かないことが分かっているため(「保留」の印)、MODマネージャーはインストールしません。開くと理由が分かります。"
     },
     "ModManager.PageTexts.Counts.heldBroken.Many": {
-      "en": "{0} updates are known not to work (marked HELD), so the Mod Manager will not install them. Open one to see why.",
+      "en": "{0} updates are known not to work (marked \"Held\"), so the Mod Manager will not install them. Open one to see why.",
       "zh": "{0} 个更新已知无法正常工作（标为「已暂缓」），模组管理器不会安装。打开查看原因。",
       "text": "{0}件のアップデートは動かないことが分かっているため(「保留」の印)、MODマネージャーはインストールしません。どれかを開くと理由が分かります。",
       "counts": {
@@ -3015,12 +3000,12 @@
       }
     },
     "ModManager.PageTexts.Counts.heldAsking.One": {
-      "en": "{0} update is marked ASK because it can do things the installed version cannot. Open it to see the details, and click INSTALL ANYWAY if you trust where it comes from.",
+      "en": "{0} update is marked \"Ask\" because it can do things the installed version cannot. Open it to see the details, and click \"Install anyway\" if you trust where it comes from.",
       "zh": "{0} 个更新标为「待确认」，因为新版本能做到当前版本做不到的事。打开查看详情，信任它的来源时点「仍然安装」。",
       "text": "{0}件のアップデートは、インストール済みのバージョンにできないことができるため「要確認」の印が付いています。開いて詳しく見て、入手元を信頼できるなら「それでもインストール」を押してください。"
     },
     "ModManager.PageTexts.Counts.heldAsking.Many": {
-      "en": "{0} updates are marked ASK because they can do things the installed version cannot. Open one to see the details, and click INSTALL ANYWAY if you trust where it comes from.",
+      "en": "{0} updates are marked \"Ask\" because they can do things the installed version cannot. Open one to see the details, and click \"Install anyway\" if you trust where it comes from.",
       "zh": "{0} 个更新标为「待确认」，因为新版本能做到当前版本做不到的事。打开查看详情，信任它的来源时点「仍然安装」。",
       "text": "{0}件のアップデートは、インストール済みのバージョンにできないことができるため「要確認」の印が付いています。どれかを開いて詳しく見て、入手元を信頼できるなら「それでもインストール」を押してください。",
       "counts": {
@@ -3028,12 +3013,12 @@
       }
     },
     "ModManager.PageTexts.Counts.heldRefused.One": {
-      "en": "The Mod Manager will not install {0} update (marked REFUSED). Open it to see why.",
+      "en": "The Mod Manager will not install {0} update (marked \"Refused\"). Open it to see why.",
       "zh": "模组管理器不会安装 {0} 个更新（标为「已拒绝」）。打开查看原因。",
       "text": "MODマネージャーは{0}件のアップデートをインストールしません(「拒否」の印)。開くと理由が分かります。"
     },
     "ModManager.PageTexts.Counts.heldRefused.Many": {
-      "en": "The Mod Manager will not install {0} updates (marked REFUSED). Open one to see why.",
+      "en": "The Mod Manager will not install {0} updates (marked \"Refused\"). Open one to see why.",
       "zh": "模组管理器不会安装 {0} 个更新（标为「已拒绝」）。打开查看原因。",
       "text": "MODマネージャーは{0}件のアップデートをインストールしません(「拒否」の印)。どれかを開くと理由が分かります。",
       "counts": {
@@ -3202,12 +3187,12 @@
       }
     },
     "ModManager.PageTexts.Counts.safeNow.One": {
-      "en": "This start runs with {0} mod off, and it is already back on for the next start. If the problem is gone now, a mod causes it, and FIND THE PROBLEM MOD on HEALTH can find which one.",
+      "en": "This start runs with {0} mod off, and it is already back on for the next start. If the problem is gone now, a mod causes it, and \"Find the problem mod\" on \"Health\" can find which one.",
       "zh": "这次启动关闭了 {0} 个模组，它在下次启动时已经会重新开启。如果现在问题消失了，就说明是某个模组导致的，「健康」里的「查找问题模组」可以找出是哪一个。",
       "text": "今回の起動は{0}個のMODをオフにして動いていて、次回の起動ではもうオンに戻っています。今問題が消えているならMODが原因で、診断の「問題のMODを探す」でどれか探せます。"
     },
     "ModManager.PageTexts.Counts.safeNow.Many": {
-      "en": "This start runs with {0} mods off, and they are already back on for the next start. If the problem is gone now, a mod causes it, and FIND THE PROBLEM MOD on HEALTH can find which one.",
+      "en": "This start runs with {0} mods off, and they are already back on for the next start. If the problem is gone now, a mod causes it, and \"Find the problem mod\" on \"Health\" can find which one.",
       "zh": "这次启动关闭了 {0} 个模组，它们在下次启动时已经会重新开启。如果现在问题消失了，就说明是某个模组导致的，「健康」里的「查找问题模组」可以找出是哪一个。",
       "text": "今回の起動は{0}個のMODをオフにして動いていて、次回の起動ではもうオンに戻っています。今問題が消えているならMODが原因で、診断の「問題のMODを探す」でどれか探せます。",
       "counts": {
@@ -3615,7 +3600,7 @@
       "text": "次回の起動からオフ。設定ファイルは残します。"
     },
     "ModManager.Texts.HeldByStartPlan": {
-      "en": "SAFE START or FIND THE PROBLEM MOD is moving this mod's file between starts. Press STOP at the bottom of the screen first.",
+      "en": "\"Safe start\" or \"Find the problem mod\" is moving this mod's file between starts. Press \"Stop\" at the bottom of the screen first.",
       "zh": "「安全启动」或「查找问题模组」正在每次启动之间移动这个模组的文件。请先按界面底部的「停止」。",
       "text": "「セーフスタート」か「問題のMODを探す」が、起動の合間にこのMODのファイルを動かしています。先に画面下の「中止」を押してください。"
     },
@@ -3660,22 +3645,22 @@
       "text": "必要なものはすべてオンになっています。"
     },
     "ModManager.Texts.UninstalledWithSettings": {
-      "en": "Uninstalled from the next start: its DLL is in the trash, and so is its settings file. RESTORE puts it back.",
+      "en": "Uninstalled from the next start: its DLL is in the trash, and so is its settings file. \"Restore\" puts it back.",
       "zh": "下次启动时卸载：它的 DLL 已移到回收站，它的设置文件也是。「恢复」可以把它放回去。",
       "text": "次回の起動からアンインストール：DLLも設定ファイルもゴミ箱にあります。「元に戻す」で戻せます。"
     },
     "ModManager.Texts.UninstalledKeptSettings": {
-      "en": "Uninstalled from the next start: its DLL is in the trash. Its settings file is kept. RESTORE puts it back.",
+      "en": "Uninstalled from the next start: its DLL is in the trash. Its settings file is kept. \"Restore\" puts it back.",
       "zh": "下次启动时卸载：它的 DLL 已移到回收站。它的设置文件会保留。「恢复」可以把它放回去。",
       "text": "次回の起動からアンインストール：DLLはゴミ箱にあります。設定ファイルは残します。「元に戻す」で戻せます。"
     },
     "ModManager.Texts.UninstalledNoSettings": {
-      "en": "Uninstalled from the next start: its DLL is in the trash. RESTORE puts it back.",
+      "en": "Uninstalled from the next start: its DLL is in the trash. \"Restore\" puts it back.",
       "zh": "下次启动时卸载：它的 DLL 已移到回收站。「恢复」可以把它放回去。",
       "text": "次回の起動からアンインストール：DLLはゴミ箱にあります。「元に戻す」で戻せます。"
     },
     "ModManager.Texts.UninstallPartial": {
-      "en": "Uninstalled from the next start: its DLL is in the trash, but its settings file could not be moved, so it stayed in the config folder. RESTORE puts the DLL back.",
+      "en": "Uninstalled from the next start: its DLL is in the trash, but its settings file could not be moved, so it stayed in the config folder. \"Restore\" puts the DLL back.",
       "zh": "下次启动时卸载：它的 DLL 已移到回收站，但它的设置文件无法移动，所以留在了配置文件夹里。「恢复」可以把 DLL 放回去。",
       "text": "次回の起動からアンインストール：DLLはゴミ箱にありますが、設定ファイルは動かせなかったのでconfigフォルダーに残っています。「元に戻す」でDLLを戻せます。"
     },
@@ -3725,7 +3710,7 @@
       "text": "元に戻せなかったので、何も変わっていません：{0}"
     },
     "ModManager.Texts.RestorePartial": {
-      "en": "Only some of its files came back, and the rest are still in the trash. Try RESTORE again once no program has them open: {0}",
+      "en": "Only some of its files came back, and the rest are still in the trash. Try \"Restore\" again once no program has them open: {0}",
       "zh": "只有部分文件放回了，其余的还在回收站里。等没有程序打开它们时再点「恢复」：{0}",
       "text": "ファイルの一部だけが戻り、残りはまだゴミ箱にあります。それを開いているプログラムがなくなってから、もう一度「元に戻す」を押してください：{0}"
     },
@@ -3829,7 +3814,7 @@
       "text": "先にプロファイルのコードかMODリストを貼り付けてください。"
     },
     "ModManager.Texts.ProfileNotACode": {
-      "en": "This is not a profile code or a list from COPY MOD LIST.",
+      "en": "This is not a profile code or a list from \"Copy mod list\".",
       "zh": "这不是配置方案代码，也不是「复制模组列表」复制的列表。",
       "text": "プロファイルのコードでも「MODリストをコピー」の一覧でもありません。"
     },
@@ -4023,7 +4008,7 @@
       "text": "ゲームを起動するたびに、MODのアップデートと、MODについて分かっていることを探します。GitHubのリポジトリを書いたMODはGitHubに、MODの一覧と既知の問題はSurvival Log Wiki(sldb.core-directive.com)に、このゲームの各MODの最新バージョンは1日1回までNexus Modsに問い合わせます。アカウントやキーは不要で、ファイル、設定、セーブデータは送りません。初期値：オン。"
     },
     "ModManager.config.Updates.WikiDownloads": {
-      "en": "Download mods and their updates from the Survival Log Wiki's copies (sldb.core-directive.com) first, instead of only from the author's GitHub releases. Each copy must match the wiki's list. When this is off, the Mod Manager downloads only from GitHub, and a mod that only the wiki has can't be installed from BROWSE. Either way, a download that is the exact file the wiki lists installs without asking first. The wiki's list of mods and known problems is still read while CheckForUpdates is on. Default: off.",
+      "en": "Download mods and their updates from the Survival Log Wiki's copies (sldb.core-directive.com) first, instead of only from the author's GitHub releases. Each copy must match the wiki's list. When this is off, the Mod Manager downloads only from GitHub, and a mod that only the wiki has can't be installed from Browse. Either way, a download that is the exact file the wiki lists installs without asking first. The wiki's list of mods and known problems is still read while CheckForUpdates is on. Default: off.",
       "zh": "优先从 Survival Log 维基（sldb.core-directive.com）保存的副本下载模组和更新，而不是只从作者的 GitHub 发布下载。每个副本都必须与维基的列表一致。关闭时，模组管理器只从 GitHub 下载，只有维基提供下载的模组无法在「浏览」中安装。无论是否开启，与维基列出的文件完全相同的下载都会直接安装，不会先询问。只要「CheckForUpdates」开启，仍会读取维基的模组列表和已知问题。默认关闭。",
       "text": "作者のGitHubリリースだけでなく、Survival Log Wiki(sldb.core-directive.com)のコピーから先にMODとアップデートをダウンロードします。どのコピーもwikiの一覧と一致する必要があります。オフにすると、MODマネージャーはGitHubからだけダウンロードし、wikiにしかないMODは「探す」からインストールできません。どちらの場合も、wikiの一覧とまったく同じファイルは確認なしでインストールします。CheckForUpdatesがオンの間は、wikiのMOD一覧と既知の問題を読み続けます。初期値：オフ。"
     },

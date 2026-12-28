@@ -266,7 +266,7 @@ public sealed class GameFitTests : IDisposable
     {
         var drawn = KnownFactsTests.Drawn(KnownFactsTests.Open(Mod("g") with { Fit = Outdated }));
 
-        Assert.Contains(">OUTDATED</span>", drawn);
+        Assert.Contains(">Outdated</span>", drawn);
         Assert.Contains("<b>May not work with this game version.</b> This game version is missing 2 of the 10 parts of the game code the mod uses.", drawn);
         Assert.Contains("Game.Door::Shut<br>Game.Window", drawn);
     }
@@ -286,7 +286,7 @@ public sealed class GameFitTests : IDisposable
     {
         var drawn = KnownFactsTests.Drawn(KnownFactsTests.Open(Mod("g") with { Fit = new GameFit(10, 0, Array.Empty<string>()) }));
 
-        Assert.DoesNotContain(">OUTDATED</span>", drawn);
+        Assert.DoesNotContain(">Outdated</span>", drawn);
         Assert.DoesNotContain("May not work with this game version.", drawn);
     }
 

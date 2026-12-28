@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.23.0
+
+- New look for the Mods screen, on every page. Everything the old one did is still there, with the pages and tabs in the same order.
+- Every mod has a picture. A mod that brings no icon gets one for what it does, or for its category.
+- Buttons and marks are no longer in capital letters.
+- Long names and lines wrap instead of being cut off.
+- The list of changes waiting for a restart starts folded. Click "Show" to open it.
+- The mod list and long pages of settings load more as you scroll, so the screen opens faster with many mods, and typing in the search box is faster too.
+- Needs Exiled's Toolkit 0.51.0 or later.
+- Made for Survival Log 1.2.25264.
+
 ## 0.22.4
 
 - Made for Survival Log 1.2.25264.

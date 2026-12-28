@@ -21,7 +21,7 @@ internal sealed class ModsSession
     private const string Holder = "modmanager";
     private const string UpdatesFilter = "updates";
 
-    /// <summary>Opens the screen on WORKSHOP, for the toast that says what checking the Workshop did.</summary>
+    /// <summary>Opens the screen on Workshop, for the toast that says what checking the Workshop did.</summary>
     private const string WorkshopTab = "workshop";
 
     /// <summary>More than any real chain of mods needing mods, so a loop in what mods declare cannot run forever.</summary>
@@ -84,17 +84,17 @@ internal sealed class ModsSession
 
     private readonly SavedFile _profileFile;
 
-    /// <summary>The last check of the game's tables, shown on HEALTH, and what the compare read before it was sorted.</summary>
+    /// <summary>The last check of the game's tables, shown on Health, and what the compare read before it was sorted.</summary>
     private DataCheck _dataCheck = new DataCheck.Waiting();
 
     private TableReading? _reading;
 
-    /// <summary>The last check of the game's code for changes nothing accounts for, shown on HEALTH.</summary>
+    /// <summary>The last check of the game's code for changes nothing accounts for, shown on Health.</summary>
     private CodeCheck _codeCheck = new CodeCheck.Checking();
     private IReadOnlyList<Profile>? _profiles;
     private IReadOnlyList<string> _profilesUnread = Array.Empty<string>();
 
-    /// <summary>The profile the PROFILES page shows what it would change, and whether it was pasted in rather than saved.</summary>
+    /// <summary>The profile the Profiles page shows what it would change, and whether it was pasted in rather than saved.</summary>
     private (Profile Profile, bool IsPasted)? _profileShown;
     private BilingualText? _profileProblem;
     private BilingualText? _profileNote;
@@ -263,7 +263,7 @@ internal sealed class ModsSession
             case PageCommand.OpenNexus openNexus:
                 Open(_catalog.Mod(openNexus.Guid)?.Known.Nexus is { } nexus ? NexusApi.PageUrl(nexus.ModId) : null);
                 break;
-            // A mod SAFE START or FIND THE PROBLEM MOD is moving keeps its file until that ends, so it is not updated or rolled back either.
+            // A mod "Safe start" or "Find the problem mod" is moving keeps its file until that ends, so it is not updated or rolled back either.
             case PageCommand.Install install when _starts.IsHolding(install.Guid):
                 ShowAfter(HeldNote(install.Guid));
                 break;
@@ -589,7 +589,7 @@ internal sealed class ModsSession
         }
     }
 
-    /// <summary>Installs a mod BROWSE shows that is not installed, from the wiki's copy or its author's GitHub releases.</summary>
+    /// <summary>Installs a mod Browse shows that is not installed, from the wiki's copy or its author's GitHub releases.</summary>
     private void StartFresh(string guid)
     {
         // The wiki's index and the Nexus list are only asked for while update checks are on.
@@ -607,7 +607,7 @@ internal sealed class ModsSession
     }
 
     /// <summary>
-    /// After an install from BROWSE, installs the mods it needs that can be installed from here and were not tried yet.
+    /// After an install from Browse, installs the mods it needs that can be installed from here and were not tried yet.
     /// The ones that cannot show on its card, with their Nexus page.
     /// </summary>
     private void InstallFreshNeeds()
@@ -696,7 +696,7 @@ internal sealed class ModsSession
         if (StopsWith(isNew && Profiles().Count >= ProfileShelf.MaxProfiles ? ProfileNotes.Full : null)) return;
         if (StopsWith(WriteProfiles(ProfileShelf.Put(Profiles(), profile)))) return;
 
-        // A pasted profile once saved is shown as the saved one, so SAVE AS PROFILE does not show again.
+        // A pasted profile once saved is shown as the saved one, so "Save as profile" does not show again.
         if (_profileShown is { IsPasted: true } shown && shown.Profile == profile) _profileShown = (profile, false);
 
         _profileNote = ProfileNotes.Saved(profile.Name, isNew);
@@ -741,7 +741,7 @@ internal sealed class ModsSession
         RefreshOpen();
     }
 
-    /// <summary>Whether BROWSE could install a mod a profile has that is not installed.</summary>
+    /// <summary>Whether Browse could install a mod a profile has that is not installed.</summary>
     private bool CanInstallFresh(string guid) => _isCheckingForUpdates() && Browse.TargetOf(_updates.Index, guid, _isUsingWikiCopies()) is { } target && !_catalog.IsOffThere(target.Dll);
 
     private ProfileCheck? ShownCheck(IReadOnlyList<ModEntry> mods)
@@ -828,7 +828,7 @@ internal sealed class ModsSession
         RefreshOpen();
     }
 
-    /// <summary>UNDO for a rollback done this session; a note only when it could not be undone.</summary>
+    /// <summary>"Undo" for a rollback done this session; a note only when it could not be undone.</summary>
     private ModNote? RollForward(string guid)
     {
         var mod = _catalog.Mod(guid);
@@ -841,7 +841,7 @@ internal sealed class ModsSession
         return result is RollbackState.Failed failed ? new ModNote(guid, true, RollbackNotes.UndoFailed(version, failed.Reason)) : null;
     }
 
-    /// <summary>Redraws the screen if it is open, for example after a setting changes what BROWSE shows.</summary>
+    /// <summary>Redraws the screen if it is open, for example after a setting changes what Browse shows.</summary>
     public void Refresh() => RefreshOpen();
 
     /// <summary>The game is quitting normally.</summary>
@@ -994,7 +994,7 @@ internal sealed class ModsSession
 
     /// <summary>
     /// Starts a compare of the game's tables with the copy taken when they loaded, and of the game's code with its
-    /// file. Opening the screen keeps the last results on show until the new ones are in; CHECK AGAIN shows that it is checking.
+    /// file. Opening the screen keeps the last results on show until the new ones are in; "Check again" shows that it is checking.
     /// </summary>
     private void CheckData(bool isAsked)
     {

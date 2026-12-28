@@ -20,7 +20,7 @@ public abstract record PageCommand
     /// <summary>The probe found no page script, so it has to be installed again.</summary>
     public sealed record NoScript : PageCommand;
 
-    /// <summary>A MODS button in a game menu was clicked.</summary>
+    /// <summary>A Mods button in a game menu was clicked.</summary>
     public sealed record Open : PageCommand;
 
     public sealed record Close : PageCommand;
@@ -50,7 +50,7 @@ public abstract record PageCommand
     /// <summary>Fetch the notes of the release this mod can update to. The page asks when it first shows the update.</summary>
     public sealed record Notes(string Guid) : PageCommand;
 
-    /// <summary>Fetch the mod's changelog. The page asks when the player first opens its CHANGELOG tab.</summary>
+    /// <summary>Fetch the mod's changelog. The page asks when the player first opens its "Changelog" tab.</summary>
     public sealed record Changelog(string Guid) : PageCommand;
 
     /// <summary>Open the page of the release this mod can update to. The address comes from GitHub's own redirect.</summary>
@@ -86,13 +86,13 @@ public abstract record PageCommand
     /// <summary>Put the list of installed mods on the clipboard, for a bug report.</summary>
     public sealed record CopyList : PageCommand;
 
-    /// <summary>CHECK AGAIN on HEALTH: compare the game's tables with their copy, and its code with its file, again.</summary>
+    /// <summary>"Check again" on Health: compare the game's tables with their copy, and its code with its file, again.</summary>
     public sealed record CheckData : PageCommand;
 
-    /// <summary>SAFE START on HEALTH: the next start runs with every mod off that can be turned off.</summary>
+    /// <summary>"Safe start" on Health: the next start runs with every mod off that can be turned off.</summary>
     public sealed record SafeStart : PageCommand;
 
-    /// <summary>FIND THE PROBLEM MOD on HEALTH: turn about half the mods off each start until the one to blame is left.</summary>
+    /// <summary>"Find the problem mod" on Health: turn about half the mods off each start until the one to blame is left.</summary>
     public sealed record FindProblemMod : PageCommand;
 
     /// <summary>How the search's round went this session: still broken, or no problem.</summary>
@@ -117,19 +117,19 @@ public abstract record PageCommand
     /// <summary>Delete for good every mod in the trash that was not uninstalled this session.</summary>
     public sealed record EmptyTrash : PageCommand;
 
-    /// <summary>Install a mod that is not installed yet, from BROWSE.</summary>
+    /// <summary>Install a mod that is not installed yet, from Browse.</summary>
     public sealed record BrowseInstall(string Guid) : PageCommand;
 
-    /// <summary>Install the mod from BROWSE the player was warned about.</summary>
+    /// <summary>Install the mod from Browse the player was warned about.</summary>
     public sealed record BrowseApprove(string Guid) : PageCommand;
 
-    /// <summary>Delete the files BROWSE installed this session for the mod.</summary>
+    /// <summary>Delete the files Browse installed this session for the mod.</summary>
     public sealed record BrowseUndo(string Guid) : PageCommand;
 
     /// <summary>Copy the request for Mod Manager support and open the mod's posts on Nexus, for the player to send it.</summary>
     public sealed record AskAuthor(int NexusId) : PageCommand;
 
-    /// <summary>Open a Nexus Mods page by its number, for a mod BROWSE shows.</summary>
+    /// <summary>Open a Nexus Mods page by its number, for a mod Browse shows.</summary>
     public sealed record OpenNexusPage(int NexusId) : PageCommand;
 
     /// <summary>Save the setup as it will be at the next start as a profile of this name, replacing one of the same name.</summary>

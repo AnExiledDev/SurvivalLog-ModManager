@@ -19,7 +19,7 @@ public sealed record IndexMod(string Guid, string Name, string? Slug, int? Nexus
 
 /// <summary>
 /// A mod the wiki keeps no copy of, whose author publishes it on GitHub the way the Mod Manager installs from: a release
-/// zip holding its DLL. BROWSE installs it from there.
+/// zip holding its DLL. Browse installs it from there.
 /// </summary>
 /// <param name="GitHub">The repository, as "owner/name".</param>
 /// <param name="Dll">The mod's DLL file name.</param>

@@ -15,7 +15,7 @@ public sealed record LoggedEvent(ProblemLevel Level, string Source, string Text)
 
 /// <summary>
 /// One distinct problem seen this session. Repeats of it only raise the count. Methods are the methods its stack goes
-/// through, as "Type.Method", the way the CONFLICTS tab names a patched game method.
+/// through, as "Type.Method", the way the Conflicts tab names a patched game method.
 /// </summary>
 public sealed record Problem(ProblemLevel Level, string Source, string Message, IReadOnlyList<string> Stack, IReadOnlyList<string> Methods, int Count, int LastSeen);
 
@@ -150,7 +150,7 @@ public static class Frames
 
 /// <summary>
 /// Which mod each problem belongs to, and whether it went through a game method another mod patches too, which is
-/// evidence of a real clash rather than the CONFLICTS tab's guess.
+/// evidence of a real clash rather than the Conflicts tab's guess.
 /// </summary>
 public static class ProblemOwners
 {

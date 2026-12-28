@@ -41,7 +41,7 @@ public class KnownFactsTests
         new[] { new NexusMod(40, "Radar", "1.3", "2026-11-01", "Bob") },
         new Dictionary<int, NexusFiles>
         {
-            [40] = new("2026-11-01", new[] { new NexusFile(1, "1.2", "OLD_VERSION", Manifest), new NexusFile(2, "1.3", "MAIN", "aa/bb/cc/00000002-0000-0000-0000-000000000000") }),
+            [40] = new("2026-11-01", new[] { new NexusFile(1, "1.2", "OLD_Version", Manifest), new NexusFile(2, "1.3", "MAIN", "aa/bb/cc/00000002-0000-0000-0000-000000000000") }),
         },
         new Dictionary<string, IReadOnlyList<string>> { [Manifest] = new[] { RadarDll, NewDll } });
 
@@ -119,7 +119,7 @@ public class KnownFactsTests
         var engine = Open(mod);
         var drawn = Drawn(engine);
 
-        Assert.Contains(">HELD</span>", drawn);
+        Assert.Contains(">Held</span>", drawn);
         Assert.Contains("Version 1.1.0 is known not to work, so the Mod Manager will not install it: Crashes on load.", drawn);
         Assert.DoesNotContain("data-act=\"install\"", drawn);
         Assert.Contains("data-act=\"update\"", drawn);
@@ -129,7 +129,7 @@ public class KnownFactsTests
 
         var updates = Drawn(engine);
 
-        Assert.Contains("1 update is known not to work (marked HELD)", updates);
+        Assert.Contains("1 update is known not to work (marked &quot;Held&quot;)", updates);
         Assert.DoesNotContain("data-act=\"installAll\"", updates);
     }
 
@@ -139,7 +139,7 @@ public class KnownFactsTests
         var drawn = Drawn(Open(Mod("g", "1.0.0", new UpdateState.Available("v1.2.0", new NotesState.NotAsked()))));
 
         Assert.Contains("data-act=\"install\"", drawn);
-        Assert.DoesNotContain(">HELD</span>", drawn);
+        Assert.DoesNotContain(">Held</span>", drawn);
     }
 
     [Fact]
@@ -147,7 +147,7 @@ public class KnownFactsTests
     {
         var drawn = Drawn(Open(Mod("g", "1.1.0") with { Known = new KnownFacts { Broken = Crashes } }));
 
-        Assert.Contains(">BROKEN</span>", drawn);
+        Assert.Contains(">Broken</span>", drawn);
         Assert.Contains("<b>This version is known not to work.</b> Crashes on load.", drawn);
     }
 
@@ -157,7 +157,7 @@ public class KnownFactsTests
         var engine = Open(Mod("g", "1.2") with { Known = new KnownFacts { Nexus = new NexusNewest(40, "Radar", "1.3", true) } });
         var drawn = Drawn(engine);
 
-        Assert.Contains(">NEXUS</span>", drawn);
+        Assert.Contains(">Nexus</span>", drawn);
         Assert.Contains("<b>Version 1.3 is on Nexus Mods.</b> You have 1.2.", drawn);
         Assert.Contains("data-act=\"nexus\"", drawn);
 

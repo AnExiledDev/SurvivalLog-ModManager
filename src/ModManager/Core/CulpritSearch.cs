@@ -8,7 +8,7 @@ namespace ModManager.Core;
 /// How a game session ended. The Mod Manager writes "running" when it loads and "closed" when the game quits
 /// normally, so a start that finds "running" knows the last session crashed or was killed.
 /// </summary>
-/// <param name="Round">The FIND THE PROBLEM MOD round whose mods the session ran, so a crash counts against that round only.</param>
+/// <param name="Round">The "Find the problem mod" round whose mods the session ran, so a crash counts against that round only.</param>
 /// <param name="ErrorMods">The mods behind the newest errors of the session, by GUID, newest first.</param>
 public sealed record SessionMark(bool IsClosed, string? Round, IReadOnlyList<string> ErrorMods)
 {
@@ -62,7 +62,7 @@ public abstract record StartPlan
     public sealed record Safe(IReadOnlyList<string> Off) : StartPlan;
 
     /// <summary>
-    /// One round of FIND THE PROBLEM MOD. The kept mods and the suspects that are not off run this round. The kept
+    /// One round of "Find the problem mod". The kept mods and the suspects that are not off run this round. The kept
     /// mods together with every suspect make the game crash, so the mod to blame is a suspect.
     /// </summary>
     /// <param name="Id">The same for every round of one search, so a crash from another search never counts.</param>
@@ -127,7 +127,7 @@ public enum AtFirstFrame
 public sealed record StartRead(StartPlan? Plan, string? Loaded, string? Answers, bool HasRoundCrashed, IReadOnlyList<string>? LastCrash, bool IsPlanChanged, AtFirstFrame Then);
 
 /// <summary>
-/// SAFE START and FIND THE PROBLEM MOD. The search halves the suspects each round: a crash means the mod to blame is
+/// "Safe start" and "Find the problem mod". The search halves the suspects each round: a crash means the mod to blame is
 /// among those still on, no crash means it is among those turned off. A mod and the mods that need it are always
 /// turned off together, so every mod that should run can.
 /// </summary>
@@ -285,7 +285,7 @@ public abstract record PlanView
 
     public sealed record None : PlanView;
 
-    /// <summary>SAFE START is set up for the next start.</summary>
+    /// <summary>"Safe start" is set up for the next start.</summary>
     public sealed record SafeSet(IReadOnlyList<string> Off) : PlanView;
 
     /// <summary>This is the safe start. The mods it turned off are already back on for the next start.</summary>

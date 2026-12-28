@@ -66,7 +66,7 @@ public static class PageScript
     /// <summary>Says whether the request to a mod's author is on the clipboard, as its Nexus posts open.</summary>
     public static string Asked(bool isCopied) => Call("asked", Bool(isCopied));
 
-    /// <summary>Whether a profile's code reached the clipboard, for its COPY CODE button.</summary>
+    /// <summary>Whether a profile's code reached the clipboard, for its "Copy code" button.</summary>
     public static string ProfileCopied(string name, bool isCopied) => Call("profileCopied", Str(name) + "," + Bool(isCopied));
 
     public static string Update(ModEntry mod, SettingNote? note) => Call("update", ModJson(mod) + "," + (note == null ? "null" : NoteJson(note)));

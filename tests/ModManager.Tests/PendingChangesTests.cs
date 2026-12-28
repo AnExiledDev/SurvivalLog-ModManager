@@ -125,7 +125,7 @@ public sealed class PendingChangesTests
     public void A_mod_turned_off_this_session_is_listed_and_undo_turns_it_back_on()
     {
         var engine = Page(View(Loaded("g") with { Switch = new ModSwitch.Allowed(false, Array.Empty<string>()) }));
-        var drawn = KnownFactsTests.Drawn(engine);
+        var drawn = Listed(engine);
 
         Assert.Contains("1 change waits for the next start.", drawn);
         Assert.Contains("<span class=\"pn\">g</span><span class=\"pt\">turns off</span>", drawn);
@@ -140,7 +140,7 @@ public sealed class PendingChangesTests
     {
         var engine = Page(View(Loaded("g") with { State = new ModState.Off(), Switch = new ModSwitch.Allowed(true, Array.Empty<string>()) }));
 
-        Assert.Contains("<span class=\"pt\">turns on</span>", KnownFactsTests.Drawn(engine));
+        Assert.Contains("<span class=\"pt\">turns on</span>", Listed(engine));
 
         engine.Execute("fire('click', { target: undoAt(0) })");
 
@@ -152,7 +152,7 @@ public sealed class PendingChangesTests
     {
         var engine = Page(View(Loaded("g") with { Switch = new ModSwitch.Uninstalled("t1") }));
 
-        Assert.Contains("<span class=\"pt\">uninstalled</span>", KnownFactsTests.Drawn(engine));
+        Assert.Contains("<span class=\"pt\">uninstalled</span>", Listed(engine));
 
         engine.Execute("fire('click', { target: undoAt(0) })");
 
@@ -163,7 +163,7 @@ public sealed class PendingChangesTests
     public void A_held_switch_is_listed_without_undo()
     {
         var engine = Page(View(Loaded("g") with { Switch = new ModSwitch.Held(false), Rollback = new RollbackState.Done("1.0") }));
-        var drawn = KnownFactsTests.Drawn(engine);
+        var drawn = Listed(engine);
 
         Assert.Contains("turns off, its files change at the next start, so restart first", drawn);
         Assert.DoesNotContain("data-undo=\"0\"", drawn);
@@ -174,7 +174,7 @@ public sealed class PendingChangesTests
     {
         var engine = Page(View(Loaded("g") with { Install = new InstallState.Installed("v1.1.0"), Rollback = new RollbackState.Available("1.0") }));
 
-        Assert.Contains("update to 1.1.0 installed", KnownFactsTests.Drawn(engine));
+        Assert.Contains("update to 1.1.0 installed", Listed(engine));
 
         engine.Execute("fire('click', { target: undoAt(0) })");
 
@@ -186,7 +186,7 @@ public sealed class PendingChangesTests
     {
         var engine = Page(View(Loaded("g") with { Version = "1.2.0", Rollback = new RollbackState.Done("1.0.0") }));
 
-        Assert.Contains("rolled back to 1.0.0", KnownFactsTests.Drawn(engine));
+        Assert.Contains("rolled back to 1.0.0", Listed(engine));
 
         engine.Execute("fire('click', { target: undoAt(0) })");
 
@@ -198,7 +198,7 @@ public sealed class PendingChangesTests
     {
         var engine = Page(View(Loaded("g") with { Version = "1.2.0", Rollback = new RollbackState.Done("v1.2.0") }));
 
-        Assert.DoesNotContain("pend-hd", KnownFactsTests.Drawn(engine));
+        Assert.DoesNotContain("pend-hd", Listed(engine));
     }
 
     [Fact]
@@ -206,7 +206,7 @@ public sealed class PendingChangesTests
     {
         var engine = Page(View(Loaded("g", Zoom("g", "true", ApplyMode.Restart))));
 
-        Assert.Contains("Zoom changed, applies after a restart", KnownFactsTests.Drawn(engine));
+        Assert.Contains("Zoom changed, applies after a restart", Listed(engine));
 
         engine.Execute("fire('click', { target: undoAt(0) })");
 
@@ -216,8 +216,8 @@ public sealed class PendingChangesTests
     [Fact]
     public void A_setting_that_may_need_a_restart_is_listed_as_such_and_a_live_one_not_at_all()
     {
-        var unknown = KnownFactsTests.Drawn(Page(View(Loaded("g", Zoom("g", "true", ApplyMode.Unknown)))));
-        var live = KnownFactsTests.Drawn(Page(View(Loaded("g", Zoom("g", "true", ApplyMode.Live)))));
+        var unknown = Listed(Page(View(Loaded("g", Zoom("g", "true", ApplyMode.Unknown)))));
+        var live = Listed(Page(View(Loaded("g", Zoom("g", "true", ApplyMode.Live)))));
 
         Assert.Contains("Zoom changed, may apply only after a restart", unknown);
         Assert.DoesNotContain("pend-hd", live);
@@ -230,7 +230,7 @@ public sealed class PendingChangesTests
             Loaded("a") with { Switch = new ModSwitch.Allowed(false, Array.Empty<string>()) },
             Loaded("b", Zoom("b", "true", ApplyMode.Restart)) with { Switch = new ModSwitch.Uninstalled("t2") }));
 
-        Assert.Contains("3 changes wait for the next start.", KnownFactsTests.Drawn(engine));
+        Assert.Contains("3 changes wait for the next start.", Listed(engine));
     }
 
     [Fact]
@@ -238,7 +238,7 @@ public sealed class PendingChangesTests
     {
         var engine = Page(View(Loaded("g") with { Switch = new ModSwitch.Allowed(false, Array.Empty<string>()) }));
 
-        Assert.Contains("data-act=\"quitGame\"", KnownFactsTests.Drawn(engine));
+        Assert.Contains("data-act=\"quitGame\"", Listed(engine));
 
         var asked = DrawnAfter(engine, "fire('click', { target: act('quitGame') })");
 
@@ -268,26 +268,28 @@ public sealed class PendingChangesTests
     }
 
     [Fact]
-    public void Hide_folds_the_list_and_keeps_the_count()
+    public void The_list_starts_folded_and_Show_opens_it()
     {
         var engine = Page(View(Loaded("g") with { Switch = new ModSwitch.Allowed(false, Array.Empty<string>()) }));
+        var folded = KnownFactsTests.Drawn(engine);
 
-        var hidden = DrawnAfter(engine, "fire('click', { target: act('pendToggle') })");
+        Assert.Contains("1 change waits for the next start.", folded);
+        Assert.Contains(">Show</div>", folded);
+        Assert.DoesNotContain("pend-row", folded);
 
-        Assert.Contains("1 change waits for the next start.", hidden);
-        Assert.Contains(">SHOW</div>", hidden);
-        Assert.DoesNotContain("pend-row", hidden);
+        Assert.Contains("pend-row", DrawnAfter(engine, "fire('click', { target: act('pendToggle') })"));
 
-        var shown = DrawnAfter(engine, "fire('click', { target: act('pendToggle') })");
+        var again = DrawnAfter(engine, "fire('click', { target: act('pendToggle') })");
 
-        Assert.Contains("pend-row", shown);
+        Assert.Contains(">Show</div>", again);
+        Assert.DoesNotContain("pend-row", again);
     }
 
     [Fact]
     public void The_bar_speaks_chinese_with_the_page()
     {
         var engine = Page(View(Loaded("g", Zoom("g", "true", ApplyMode.Restart))) with { IsChinese = true });
-        var drawn = KnownFactsTests.Drawn(engine);
+        var drawn = Listed(engine);
 
         Assert.Contains("1 项改动将在下次启动时生效。", drawn);
         Assert.Contains("「Zoom」已修改，重启后生效", drawn);
@@ -322,6 +324,14 @@ public sealed class PendingChangesTests
 
     private static string Posted(Jint.Engine engine, string verb) =>
         engine.Evaluate("posted.filter(function (text) { return text.indexOf('|" + verb + "|') >= 0 || text.endsWith('|" + verb + "'); }).join('\\n')").AsString();
+
+    /// <summary>What the screen drew, with the list of waiting changes opened.</summary>
+    private static string Listed(Jint.Engine engine)
+    {
+        engine.Execute("fire('click', { target: act('pendToggle') })");
+
+        return KnownFactsTests.Drawn(engine);
+    }
 
     private static string DrawnAfter(Jint.Engine engine, string script)
     {

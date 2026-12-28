@@ -72,7 +72,7 @@ public sealed class WorkshopPageTests
 
         Assert.Contains("Plan Inheritance", drawn);
         Assert.Contains("Keeps your plans.", drawn);
-        Assert.Contains("NEEDS YOUR CONFIRM", drawn);
+        Assert.Contains("Needs your confirm", drawn);
         Assert.Contains("Has scripts, loads after you confirm", drawn);
         Assert.Contains("Needs Core Lib", drawn);
         Assert.DoesNotContain("{0}", drawn);
@@ -143,8 +143,8 @@ public sealed class WorkshopPageTests
 
         var drawn = KnownFactsTests.Drawn(engine);
 
-        Assert.Contains("QUIT GAME", drawn);
-        Assert.DoesNotContain("RESTART GAME", drawn);
+        Assert.Contains("Quit game", drawn);
+        Assert.DoesNotContain("Restart game", drawn);
 
         engine.Execute("fire('click', { target: act('gmRestart') })");
         engine.Execute("fire('click', { target: act('gmRestartYes') })");
@@ -196,7 +196,7 @@ public sealed class WorkshopPageTests
 
         Assert.Contains("BepInEx/plugins/FastTravel/FastTravel.dll", drawn);
         Assert.Contains("connect to the internet", drawn);
-        Assert.Contains("REMOVED", drawn);
+        Assert.Contains("Removed", drawn);
         Assert.Contains("a different Twin.dll is already installed", drawn);
         Assert.DoesNotContain("3857170003", drawn);
 

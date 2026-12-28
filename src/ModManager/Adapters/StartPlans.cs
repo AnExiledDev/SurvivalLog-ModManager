@@ -6,7 +6,7 @@ using ModManager.Core;
 namespace ModManager.Adapters;
 
 /// <summary>
-/// SAFE START and FIND THE PROBLEM MOD while the game runs. Notes how each session ends, moves the DLLs for each
+/// "Safe start" and "Find the problem mod" while the game runs. Notes how each session ends, moves the DLLs for each
 /// start, and keeps the plan in a file, since every step needs the game started again. Main thread only.
 /// </summary>
 internal sealed class StartPlans

@@ -177,7 +177,7 @@ public sealed class NexusCache
 
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("schema", out var schema) || schema.ValueKind != JsonValueKind.Number || !schema.TryGetInt32(out var number) || number != Schema) return null;
 
-            // A copy saved before the list carried what BROWSE shows counts as never checked, so the list is read again
+            // A copy saved before the list carried what Browse shows counts as never checked, so the list is read again
             // at once; its files and manifests are kept.
             DateTimeOffset? checkedAt = root.TryGetProperty("browse", out _) && DateTimeOffset.TryParse(Json.StringOf(root, "checked"), System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.RoundtripKind, out var at) ? at : null;
 

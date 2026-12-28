@@ -5,8 +5,8 @@ namespace ModManager.Tests;
 
 /// <summary>
 /// The Mods screen follows Exiled's Toolkit's UI size: page.js hands the Toolkit its window, run in Jint on a fake root
-/// page (PageFake.js). The backdrop around the window fills the screen at any size, so handing it over would never let
-/// the window be fitted; the window itself is what is zoomed and what must fit. Tabs from other mods sit inside it.
+/// page (PageFake.js). It hands over the backdrop, which fills the screen, and names the window as the part that must fit.
+/// Tabs from other mods sit inside it.
 /// </summary>
 public class ScreenUiSizeTests
 {
@@ -17,8 +17,8 @@ public class ScreenUiSizeTests
 
         Assert.Equal(1, page.Number("handed.length"));
         Assert.Equal(1, page.Number("handed.filter(function (h) { return h.options.mod === 'ModManager'; }).length"));
-        Assert.True(page.Bool("handed[0].el === screenRoot().querySelector('.win')"));
-        Assert.True(page.Bool("!handed[0].options || handed[0].options.fit !== false"));
+        Assert.True(page.Bool("handed[0].el === screenRoot()"));
+        Assert.True(page.Bool("handed[0].options.fit === screenRoot().querySelector('.win')"));
     }
 
     [Fact]
@@ -27,7 +27,7 @@ public class ScreenUiSizeTests
         var page = new Page("delete window.ExiledUi");
 
         Assert.Equal(1, page.Number("window.__exiledUiWait.length"));
-        Assert.True(page.Bool("window.__exiledUiWait[0][0] === screenRoot().querySelector('.win')"));
+        Assert.True(page.Bool("window.__exiledUiWait[0][0] === screenRoot()"));
     }
 
     /// <summary>page.js on PageFake.js; <paramref name="before"/> runs between the two.</summary>

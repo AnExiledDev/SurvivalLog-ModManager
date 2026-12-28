@@ -2,7 +2,7 @@ using System;
 
 namespace ModManager.Core;
 
-/// <summary>A mod's changelog for its CHANGELOG tab, fetched the first time the player opens that tab.</summary>
+/// <summary>A mod's changelog for its "Changelog" tab, fetched the first time the player opens that tab.</summary>
 public abstract record ChangelogState
 {
     private ChangelogState()

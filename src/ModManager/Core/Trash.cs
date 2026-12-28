@@ -10,7 +10,7 @@ using ExiledToolkit.Kit;
 namespace ModManager.Core;
 
 /// <summary>
-/// One uninstalled mod in the trash: the files moved there and where each one was, so RESTORE puts them back. Each
+/// One uninstalled mod in the trash: the files moved there and where each one was, so "Restore" puts them back. Each
 /// lives in a folder of its own, named by its <see cref="Id"/>, with this record beside the files.
 /// </summary>
 public sealed record TrashItem(string Id, string Guid, string Name, string Version, DateTime TrashedUtc, IReadOnlyList<TrashFile> Files)
@@ -96,14 +96,14 @@ public sealed record TrashItem(string Id, string Guid, string Name, string Versi
         name != FileName && name.Trim('.').Length > 0 && name.IndexOfAny(new[] { '/', '\\', ':' }) < 0 && Path.GetFileName(name) == name;
 }
 
-/// <param name="From">Where the file was, in full, and where RESTORE puts it.</param>
+/// <param name="From">Where the file was, in full, and where "Restore" puts it.</param>
 /// <param name="Stored">Its name in the item's folder.</param>
 /// <param name="IsSettings">The mod's .cfg, moved only when the player ticked the box.</param>
 public sealed record TrashFile(string From, string Stored, bool IsSettings);
 
-/// <summary>What the TRASH page shows of one item.</summary>
+/// <summary>What the Trash page shows of one item.</summary>
 /// <param name="When">When it was uninstalled, in the PC's own time, as the page shows it.</param>
-/// <param name="IsThisSession">Uninstalled since the game started: its DLL is still running, so EMPTY TRASH leaves it.</param>
+/// <param name="IsThisSession">Uninstalled since the game started: its DLL is still running, so "Empty trash" leaves it.</param>
 public sealed record TrashEntry(string Id, string Name, string Version, string When, bool HasSettings, bool IsThisSession)
 {
     public static TrashEntry Of(TrashItem item, bool isThisSession) =>

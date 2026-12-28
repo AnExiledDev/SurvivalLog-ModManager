@@ -129,7 +129,7 @@ public sealed record ModEntry(string Guid, string Name, string Version, string F
     /// <summary>Whether the mod can go back to the files its last update replaced. Only loaded mods offer it.</summary>
     public RollbackState Rollback { get; init; } = new RollbackState.None();
 
-    /// <summary>The changelog for the mod's CHANGELOG tab; None when it names no changelog the screen can read.</summary>
+    /// <summary>The changelog for the mod's "Changelog" tab; None when it names no changelog the screen can read.</summary>
     public ChangelogState Changelog { get; init; } = new ChangelogState.None();
 
     /// <summary>The other mods that patch some of the same game methods.</summary>
@@ -153,7 +153,7 @@ public sealed record ModEntry(string Guid, string Name, string Version, string F
     /// <summary>What its DLL uses from the game's code, checked against this game build; null until it is checked.</summary>
     public GameFit? Fit { get; init; }
 
-    /// <summary>It has the UninstallPrep setting, which makes a save safe to load without the mod, so UNINSTALL points to it first.</summary>
+    /// <summary>It has the UninstallPrep setting, which makes a save safe to load without the mod, so "Uninstall" points to it first.</summary>
     public bool OffersUninstallPrep { get; init; }
 
     /// <summary>The Workshop item the Mod Manager installed it from; null when it came from anywhere else.</summary>
@@ -191,7 +191,7 @@ public sealed record ModsView(IReadOnlyList<ModEntry> Mods, IReadOnlyList<string
     /// <summary>What is wrong with how BepInEx and the mods are installed, the worst first.</summary>
     public IReadOnlyList<HealthFinding> Health { get; init; } = Array.Empty<HealthFinding>();
 
-    /// <summary>The mods for the game on Nexus and the wiki, for BROWSE.</summary>
+    /// <summary>The mods for the game on Nexus and the wiki, for Browse.</summary>
     public IReadOnlyList<BrowseMod> Browse { get; init; } = Array.Empty<BrowseMod>();
 
     public BrowseFeed BrowseFeed { get; init; } = BrowseFeed.Off;
@@ -201,13 +201,13 @@ public sealed record ModsView(IReadOnlyList<ModEntry> Mods, IReadOnlyList<string
     /// <summary>The game's hotkeys as the player bound them, so a mod's hotkey on one of those keys can be shown as a clash.</summary>
     public IReadOnlyList<GameKeyBinding> GameKeys { get; init; } = Array.Empty<GameKeyBinding>();
 
-    /// <summary>The last check of the game's tables for changes no mod reported, for HEALTH.</summary>
+    /// <summary>The last check of the game's tables for changes no mod reported, for Health.</summary>
     public DataCheck DataCheck { get; init; } = new DataCheck.Waiting();
 
-    /// <summary>The last check of the game's code for changes nothing accounts for, for HEALTH.</summary>
+    /// <summary>The last check of the game's code for changes nothing accounts for, for Health.</summary>
     public CodeCheck CodeCheck { get; init; } = new CodeCheck.Checking();
 
-    /// <summary>SAFE START or FIND THE PROBLEM MOD, for the bar at the bottom of the screen.</summary>
+    /// <summary>"Safe start" or "Find the problem mod", for the bar at the bottom of the screen.</summary>
     public PlanView StartPlan { get; init; } = new PlanView.None();
 
     /// <summary>The mods the safe start or the search moves, which nothing else may switch until it ends.</summary>
@@ -222,10 +222,10 @@ public sealed record ModsView(IReadOnlyList<ModEntry> Mods, IReadOnlyList<string
     /// <summary>The mods behind the newest errors of the last session, when it did not close normally; null when it did.</summary>
     public IReadOnlyList<string>? LastCrash { get; init; }
 
-    /// <summary>The mods in the game's mod list, for WORKSHOP.</summary>
+    /// <summary>The mods in the game's mod list, for Workshop.</summary>
     public GameModsView Game { get; init; } = GameModsView.Failed("not read yet");
 
-    /// <summary>The BepInEx mods the Mod Manager installs from the player's Workshop items, for WORKSHOP.</summary>
+    /// <summary>The BepInEx mods the Mod Manager installs from the player's Workshop items, for Workshop.</summary>
     public WorkshopView Workshop { get; init; } = WorkshopView.None;
 }
 

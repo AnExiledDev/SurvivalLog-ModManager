@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 
 namespace ModManager.Core;
 
-/// <summary>How a mod in BROWSE can be had.</summary>
+/// <summary>How a mod in Browse can be had.</summary>
 public enum BrowseSupport
 {
     Installed,
@@ -23,7 +23,7 @@ public enum BrowseSupport
     Unknown,
 }
 
-/// <summary>Whether BROWSE has its list.</summary>
+/// <summary>Whether Browse has its list.</summary>
 public enum BrowseFeed
 {
     /// <summary>Update checks are off, so neither Nexus nor the wiki is asked.</summary>
@@ -35,7 +35,7 @@ public enum BrowseFeed
     Ready,
 }
 
-/// <summary>One mod in BROWSE, from the Nexus list and the wiki's index together.</summary>
+/// <summary>One mod in Browse, from the Nexus list and the wiki's index together.</summary>
 /// <param name="Key">The mod's name on the page: its GUID when known, else its Nexus page number.</param>
 /// <param name="Guid">Null for a mod known only from Nexus.</param>
 public sealed record BrowseMod(string Key, string Name, string Summary, string Author, string Version, string UpdatedAt, int Endorsements, int Downloads, string? Thumbnail, int? NexusId, string? Guid, BrowseSupport Support)
@@ -45,7 +45,7 @@ public sealed record BrowseMod(string Key, string Name, string Summary, string A
     /// <summary>Mods this one needs that are not installed and cannot be installed from here, by name.</summary>
     public IReadOnlyList<BrowseNeed> Needs { get; init; } = Array.Empty<BrowseNeed>();
 
-    /// <summary>Installed by BROWSE this session, so UNDO can take it out again before the game ever loads it.</summary>
+    /// <summary>Installed by Browse this session, so "Undo" can take it out again before the game ever loads it.</summary>
     public bool IsFresh { get; init; }
 }
 
@@ -57,7 +57,7 @@ public sealed record BrowseNeed(string Name, int? NexusId);
 /// <param name="GitHub">The repository, as "owner/name", of a mod the wiki lists but keeps no copy of.</param>
 public sealed record FreshTarget(string Guid, string Name, string Dll, IndexRelease? WikiCopy, string? GitHub);
 
-/// <summary>A mod BROWSE installed this session: the files it wrote, and the mods its DLL needs.</summary>
+/// <summary>A mod Browse installed this session: the files it wrote, and the mods its DLL needs.</summary>
 public sealed record FreshInstall(IReadOnlyList<string> Files, IReadOnlyList<string> Needs);
 
 public static class Browse

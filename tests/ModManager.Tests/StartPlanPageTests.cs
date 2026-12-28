@@ -21,7 +21,7 @@ public class StartPlanPageTests
 
         var drawn = KnownFactsTests.Drawn(Page(view));
 
-        Assert.Contains("FIND THE PROBLEM MOD: ROUND 1", drawn);
+        Assert.Contains("Find the problem mod: round 1", drawn);
         Assert.Contains("Round 1 is set up for the next start. Quit the game and start it again.", drawn);
         Assert.Contains("3 mods could still be the problem.", drawn);
         Assert.Contains("Off in this round: Radar.", drawn);
@@ -39,7 +39,8 @@ public class StartPlanPageTests
             PlanHolds = new[] { "a" },
         };
 
-        var drawn = KnownFactsTests.Drawn(Page(view));
+        var engine = Page(view);
+        var drawn = DrawnAfter(engine, "fire('click', { target: act('pendToggle') })");
 
         Assert.Contains("1 change waits for the next start.", drawn);
         Assert.DoesNotContain("<span class=\"pn\">Radar</span>", drawn);
@@ -59,8 +60,8 @@ public class StartPlanPageTests
         var drawn = KnownFactsTests.Drawn(engine);
 
         Assert.Contains("Play until the problem would show up, then say how it went.", drawn);
-        Assert.Contains(">NO PROBLEM</div>", drawn);
-        Assert.Contains(">STILL BROKEN</div>", drawn);
+        Assert.Contains(">No problem</div>", drawn);
+        Assert.Contains(">Still broken</div>", drawn);
         Assert.DoesNotContain("data-act=\"quitGame\"", drawn);
 
         engine.Execute("fire('click', { target: act('planBroken') })");
@@ -131,7 +132,7 @@ public class StartPlanPageTests
 
         Assert.Contains("It couldn&#39;t find one mod that causes the problem.", notFound);
         Assert.Contains("Every mod is back on from the next start.", notFound);
-        Assert.Contains("<b>SAFE START</b>Stopped. Every mod it turned off is back on from the next start.", stopped);
+        Assert.Contains("<b>Safe start</b>Stopped. Every mod it turned off is back on from the next start.", stopped);
     }
 
     [Fact]
@@ -198,7 +199,7 @@ public class StartPlanPageTests
 
         var page = OpenHealth(Page(view));
 
-        Assert.Contains("FIND THE PROBLEM MOD is running. Its buttons are at the bottom of the screen.", page);
+        Assert.Contains("&quot;Find the problem mod&quot; is running. Its buttons are at the bottom of the screen.", page);
         Assert.DoesNotContain("data-act=\"safeStart\"", page);
     }
 

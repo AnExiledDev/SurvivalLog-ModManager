@@ -391,11 +391,11 @@ public class HealthTests
     public void The_Discord_button_is_at_the_top_of_every_page_and_asks_for_the_invite()
     {
         var shell = Resource("ModManager.page.js");
-        var header = shell.Substring(shell.IndexOf("<div class=\"hd\">", StringComparison.Ordinal));
+        var header = shell.Substring(shell.IndexOf("<div class=\"hd ex-head\">", StringComparison.Ordinal));
         var engine = Page(View(new[] { Loaded("g") }));
 
-        Assert.Contains("<div class=\"hd-discord\" data-act=\"discord\"><span data-word=\"discord\"></span></div>", header.Substring(0, header.IndexOf("close-btn", StringComparison.Ordinal)));
-        Assert.Contains(PageTexts.Lines, line => line.Name == "discord" && line.Phrase.En == "JOIN THE MODDING DISCORD");
+        Assert.Contains("<div class=\"key-btn hd-discord\" data-act=\"discord\"><span data-word=\"discord\"></span></div>", header.Substring(0, header.IndexOf("close-btn", StringComparison.Ordinal)));
+        Assert.Contains(PageTexts.Lines, line => line.Name == "discord" && line.Phrase.En == "Join the modding Discord");
         engine.Execute("fire('click', { target: act('discord') })");
 
         Assert.EndsWith("|discord", engine.Evaluate("posted.filter(function (text) { return text.endsWith('|discord'); }).join('\\n')").AsString());

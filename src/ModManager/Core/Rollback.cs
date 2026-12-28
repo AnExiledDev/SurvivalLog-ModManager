@@ -88,7 +88,7 @@ public static class Rollback
         rollback is RollbackState.Done done && BackupFolder.IsSameVersion(done.Version, runningVersion);
 
     /// <summary>
-    /// The version UNDO puts back after a rollback this session: the one the game is running, whose files the rollback
+    /// The version "Undo" puts back after a rollback this session: the one the game is running, whose files the rollback
     /// set aside. Null when no rollback changed what the next start runs.
     /// </summary>
     public static string? UndoTo(RollbackState rollback, string runningVersion) =>

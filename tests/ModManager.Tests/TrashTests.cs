@@ -551,7 +551,7 @@ public sealed class TrashTests : IDisposable
         var engine = Page(View(new[] { mod }, new TrashEntry("t1", "g", "1.0", "2026-11-08 10:15", false, true)));
         var drawn = KnownFactsTests.Drawn(engine);
 
-        Assert.Contains(">UNINSTALLED</span>", drawn);
+        Assert.Contains(">Uninstalled</span>", drawn);
         Assert.Contains("data-act=\"restore\" data-trash=\"t1\"", drawn);
         Assert.Contains("<b>Uninstalled.</b>", drawn);
         Assert.DoesNotContain("data-act=\"uninstall\"", drawn);

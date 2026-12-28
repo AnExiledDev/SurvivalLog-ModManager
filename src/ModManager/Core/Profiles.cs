@@ -78,7 +78,7 @@ public static class ShareCode
         return ShareCodec.Pack(Prefix, text.ToString());
     }
 
-    /// <summary>The profile in a pasted text: a share code anywhere in it, else a list from COPY MOD LIST.</summary>
+    /// <summary>The profile in a pasted text: a share code anywhere in it, else a list from "Copy mod list".</summary>
     public static (Profile? Profile, BilingualText? Problem) Read(string pasted)
     {
         var (text, problem) = ShareCodec.Unpack(pasted, Prefix, MaxCodeLength, MaxUnpackedBytes);
@@ -140,7 +140,7 @@ public static class ShareCode
         public static BilingualText TooBig => Texts.Both(Texts.ProfileFarTooBig);
     }
 
-    /// <summary>Reads the list COPY MOD LIST makes, so a list pasted in a bug report or a chat works as a profile too.</summary>
+    /// <summary>Reads the list "Copy mod list" makes, so a list pasted in a bug report or a chat works as a profile too.</summary>
     private static class ModList
     {
         private static readonly Regex Line = new("^- (.+) (\\S+) \\(([^,\\s()]+), [^()]+\\): (running|failed to load|off)(, (?:on|off|uninstalled) from the next start)?\\s*$", RegexOptions.CultureInvariant);
@@ -200,10 +200,10 @@ public abstract record ProfileStep
 
     public sealed record TurnOff(string Guid, string Name) : ProfileStep;
 
-    /// <summary>Not installed, and BROWSE can install it.</summary>
+    /// <summary>Not installed, and Browse can install it.</summary>
     public sealed record Install(string Guid, string Name) : ProfileStep
     {
-        /// <summary>How far its install from BROWSE has got, once USE started it.</summary>
+        /// <summary>How far its install from Browse has got, once "Use this setup" started it.</summary>
         public InstallState State { get; init; } = new InstallState.None();
     }
 
@@ -227,7 +227,7 @@ public abstract record ProfileStep
 /// <summary>A profile the player opened to see what it changes: a saved one, or one pasted in.</summary>
 public sealed record ProfileCheck(Profile Profile, bool IsPasted, IReadOnlyList<ProfileStep> Steps);
 
-/// <summary>What the PROFILES page shows.</summary>
+/// <summary>What the Profiles page shows.</summary>
 /// <param name="Problem">Why the last pasted text could not be read.</param>
 /// <param name="Note">What the last button did.</param>
 public sealed record ProfilesView(IReadOnlyList<Profile> Saved, ProfileCheck? Check, BilingualText? Problem, BilingualText? Note)
@@ -243,7 +243,7 @@ public static class ProfileNotes
 
     public static BilingualText Deleted(string name) => Texts.Both(Texts.ProfileDeleted, name);
 
-    /// <summary>Shown on PROFILES while the saved profiles can't be read.</summary>
+    /// <summary>Shown on Profiles while the saved profiles can't be read.</summary>
     public static BilingualText Unreadable => Texts.Both(Texts.ProfilesUnreadable);
 
     /// <summary>A save or delete refused because the saved profiles can't be read.</summary>
@@ -276,7 +276,7 @@ public static class ProfilePlan
     /// settings, a running mod it names gets exactly the profile's settings, so its other changed settings go back to
     /// their defaults. That holds only for a mod whose settings the profile read; one that was not running is left alone.
     /// </summary>
-    /// <param name="canInstall">Whether BROWSE can install a mod that is not installed.</param>
+    /// <param name="canInstall">Whether Browse can install a mod that is not installed.</param>
     /// <param name="nexusIdOf">The Nexus page of a mod that is not installed, when known.</param>
     public static IReadOnlyList<ProfileStep> For(Profile profile, IReadOnlyList<ModEntry> mods, Func<string, bool> canInstall, Func<string, int?> nexusIdOf)
     {

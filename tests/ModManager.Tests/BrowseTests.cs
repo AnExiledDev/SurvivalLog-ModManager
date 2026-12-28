@@ -286,7 +286,7 @@ public sealed class BrowseTests
         var engine = OnBrowse(View(BrowseFeed.Ready, Radar, Bags, lamp));
 
         var byEndorsements = KnownFactsTests.Drawn(engine);
-        Assert.Contains("MOST DOWNLOADED", byEndorsements);
+        Assert.Contains("Most downloaded", byEndorsements);
         Assert.True(byEndorsements.IndexOf("Bags") < byEndorsements.IndexOf("Lamp"));
 
         engine.Execute("drawn.length = 0; fire('click', { target: el('DIV', [], {}, { '[data-bwsort]': { dataset: { bwsort: 'downloads' } } }) })");
@@ -318,16 +318,16 @@ public sealed class BrowseTests
         var folded = KnownFactsTests.Drawn(engine);
 
         Assert.Contains("No Mod Manager support", folded);
-        Assert.Contains("bw-shame-more\">MORE", folded);
+        Assert.Contains("bw-shame-more\">More", folded);
         Assert.DoesNotContain("Manual download.", folded);
-        Assert.DoesNotContain("ASK THE AUTHOR", folded);
+        Assert.DoesNotContain("Ask the author", folded);
 
         engine.Execute("drawn.length = 0; fire('click', { target: card('bwShame', 'nexus:77') })");
         var opened = KnownFactsTests.Drawn(engine);
 
         Assert.Contains("Manual download. Its author has not set it up", opened);
-        Assert.Contains("ASK THE AUTHOR", opened);
-        Assert.Contains("bw-shame-more\">LESS", opened);
+        Assert.Contains("Ask the author", opened);
+        Assert.Contains("bw-shame-more\">Less", opened);
 
         engine.Execute("fire('click', { target: card('bwAsk', 'nexus:77') })");
 
@@ -403,7 +403,7 @@ public sealed class BrowseTests
         var drawn = KnownFactsTests.Drawn(OnBrowse(View(BrowseFeed.Ready, torch)));
 
         Assert.Contains("Turn on &quot;Wiki downloads&quot; in the Mod Manager", drawn);
-        Assert.Contains("OPEN ON NEXUS", drawn);
+        Assert.Contains("Open on Nexus", drawn);
         Assert.DoesNotContain("data-act=\"bwInstall\"", drawn);
         Assert.DoesNotContain("No Mod Manager support", drawn);
     }
@@ -414,7 +414,7 @@ public sealed class BrowseTests
         var torch = new BrowseMod("com.cat.torch", "Torch", "Light.", "Cat", "2.0.0", "2026-11-01", 3, 30, null, 77, "com.cat.torch", BrowseSupport.WikiOnly);
         var engine = OnBrowse(View(BrowseFeed.Ready, torch, Bags));
 
-        Assert.Contains("data-bwfilter=\"manual\"><span>MANUAL DOWNLOAD</span> <i>1</i>", KnownFactsTests.Drawn(engine));
+        Assert.Contains("data-bwfilter=\"manual\"><span>Manual download</span><i>1</i>", KnownFactsTests.Drawn(engine));
 
         engine.Execute("drawn.length = 0; fire('click', { target: el('DIV', [], {}, { '[data-bwfilter]': { dataset: { bwfilter: 'manual' } } }) })");
         var manual = KnownFactsTests.Drawn(engine);
@@ -440,6 +440,8 @@ public sealed class BrowseTests
     {
         var engine = OnBrowse(View(BrowseFeed.Ready, Bags with { Install = new InstallState.Installed("v1.0.0"), IsFresh = true }));
 
+        engine.Execute("fire('click', { target: act('pendToggle') })");
+
         Assert.Contains("Installed, starts at the next game start", KnownFactsTests.Drawn(engine));
 
         engine.Execute("fire('click', { target: el('DIV', [], { act: 'undo', undo: '0' }, { '[data-act]': { dataset: { act: 'undo', undo: '0' } } }) })");
@@ -453,7 +455,7 @@ public sealed class BrowseTests
         var drawn = KnownFactsTests.Drawn(OnBrowse(View(BrowseFeed.Ready, Radar with { Support = BrowseSupport.Unknown })));
 
         Assert.Contains("could not be read", drawn);
-        Assert.Contains("SUPPORT NOT KNOWN", drawn);
+        Assert.Contains("Support not known", drawn);
         Assert.DoesNotContain("No Mod Manager support", drawn);
     }
 
@@ -466,7 +468,7 @@ public sealed class BrowseTests
         Assert.DoesNotContain(-1, order);
         Assert.Equal(order.OrderBy(at => at), order);
         Assert.DoesNotContain("data-page=\"errors\"", shell);
-        Assert.Contains("<div class=\"hd-title on\" data-page=\"mods\">", shell);
+        Assert.Contains("page: 'mods',", shell);
     }
 
     [Fact]

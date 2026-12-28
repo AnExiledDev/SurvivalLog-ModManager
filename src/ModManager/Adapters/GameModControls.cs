@@ -149,7 +149,7 @@ internal sealed class GameModControls
 
     /// <summary>
     /// Says why the game can't restart. Since 1.2.24402 the game has no restart of its own (ModRestart only quits) and
-    /// its Mods page no longer sends canRestart, so the page shows QUIT GAME and only an old page asks for this.
+    /// its Mods page no longer sends canRestart, so the page shows "Quit game" and only an old page asks for this.
     /// </summary>
     public BilingualText? Restart() => Run("restart the game", () =>
         Texts.Both(Texts.NoRestart));

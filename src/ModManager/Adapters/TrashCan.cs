@@ -8,7 +8,7 @@ namespace ModManager.Adapters;
 
 /// <summary>
 /// The trash folder: one folder per uninstalled mod holding its DLL, and its .cfg when the player chose to remove it
-/// too, beside a record of where each file was. Nothing is deleted until EMPTY TRASH, and that leaves the mods
+/// too, beside a record of where each file was. Nothing is deleted until "Empty trash", and that leaves the mods
 /// uninstalled this session, whose DLLs the game still has loaded. Main thread only.
 /// </summary>
 internal sealed class TrashCan
@@ -75,7 +75,7 @@ internal sealed class TrashCan
         }
         catch (TrashPartial partial)
         {
-            // The DLL moves first, so it is in the trash and the settings file is still at home. Kept from EMPTY TRASH
+            // The DLL moves first, so it is in the trash and the settings file is still at home. Kept from "Empty trash"
             // like any mod uninstalled this session.
             _thisSession.Add(id);
 
@@ -121,7 +121,7 @@ internal sealed class TrashCan
         }
         catch (TrashPartial)
         {
-            // Some files are back and some are not: EMPTY TRASH must not delete the rest.
+            // Some files are back and some are not: "Empty trash" must not delete the rest.
             _thisSession.Add(item.Id);
 
             throw;
@@ -299,7 +299,7 @@ internal sealed class TrashCan
         }
         catch (Exception)
         {
-            // An empty or half-written item folder is harmless: it is not listed, and EMPTY TRASH removes it.
+            // An empty or half-written item folder is harmless: it is not listed, and "Empty trash" removes it.
         }
     }
 }

@@ -222,9 +222,9 @@ public class ModReportTests
         var view = ViewOf(Mod("com.a.rat", "Pack Rat", new ModState.Off(), On), Mod("com.b.bags", "Bags", new ModState.Off(), On));
 
         Assert.Contains(
-            "FIND THE PROBLEM MOD is running round 3. These mods are off for it: Pack Rat, Bags.\n",
+            "Find the problem mod is running round 3. These mods are off for it: Pack Rat, Bags.\n",
             ModReport.Text(view with { StartPlan = new PlanView.Round(3, new[] { "com.a.rat", "com.b.bags" }, 4, false, true, false) }));
-        Assert.Contains("SAFE START is running. These mods are off for it: Pack Rat, Bags.\n", ModReport.Text(view with { StartPlan = new PlanView.SafeNow(new[] { "com.a.rat", "com.b.bags" }) }));
+        Assert.Contains("Safe start is running. These mods are off for it: Pack Rat, Bags.\n", ModReport.Text(view with { StartPlan = new PlanView.SafeNow(new[] { "com.a.rat", "com.b.bags" }) }));
 
         // Set up for the next start only: this session runs every mod, and each mod's line already says what changes.
         Assert.DoesNotContain("off for it", ModReport.Text(view with { StartPlan = new PlanView.Round(3, new[] { "com.a.rat" }, 4, false, false, false) }));

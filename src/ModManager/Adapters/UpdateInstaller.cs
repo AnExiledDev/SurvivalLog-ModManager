@@ -74,7 +74,7 @@ internal sealed class UpdateInstaller
         Run(mod, download.Tag, () => Task.FromResult(Place(mod, download, dllPath, isSharedFolder, isApproved: true)));
     }
 
-    /// <summary>Mods BROWSE was asked to install that wait for the player, by GUID, with the bytes already checked.</summary>
+    /// <summary>Mods Browse was asked to install that wait for the player, by GUID, with the bytes already checked.</summary>
     private readonly ConcurrentDictionary<string, (FreshTarget Target, Downloaded Download)> _freshWaiting = new(StringComparer.Ordinal);
 
     /// <summary>
@@ -107,7 +107,7 @@ internal sealed class UpdateInstaller
     }
 
     /// <summary>
-    /// Main thread: deletes the files BROWSE wrote for the mod this session. The game has not loaded them, so they can
+    /// Main thread: deletes the files Browse wrote for the mod this session. The game has not loaded them, so they can
     /// go. Returns why some could not be deleted, or null when it is gone or there was nothing to take out.
     /// </summary>
     public string? UndoNew(string guid)

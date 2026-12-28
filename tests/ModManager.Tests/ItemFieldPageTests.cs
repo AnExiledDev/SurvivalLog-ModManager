@@ -101,7 +101,7 @@ public class ItemFieldPageTests
         Assert.Contains("<b>2</b> / 7 items", field);
         Assert.Contains("<code data-act=\"editText\"", field);
         Assert.Contains(">20004:5, 20104:3</code>", field);
-        Assert.Contains("ADD ITEM", field);
+        Assert.Contains("Add item", field);
 
         // The workbench card: 8 pieces, 6.5 kg, worth 5 x 10 + 3 x 4 = 62.
         Assert.Contains("<div class=\"t\">Small Turbine Package</div>", field);
@@ -206,7 +206,7 @@ public class ItemFieldPageTests
         // An entry with no picture shows the first letter of its name; no cards are drawn.
         Assert.Contains("<span class=\"noimg\">S</span>", field);
         Assert.DoesNotContain("class=\"slot", field);
-        Assert.Contains("data-act=\"pick\">+ ADD</div>", field);
+        Assert.Contains("data-act=\"pick\">+ Add</div>", field);
         Assert.Contains(">9076:Sleep, 9100:Skip</code>", field);
     }
 
@@ -252,8 +252,8 @@ public class ItemFieldPageTests
         Assert.Contains("data-cat=\"Beds\"><span>Beds</span><i>2</i>", picker);
         Assert.DoesNotContain("Used in recipes", picker);
         Assert.Contains("<div class=\"pk rows\">", picker);
-        Assert.Contains("<div class=\"el-nm\">Sleeping Bag<span>睡袋</span></div></div><span class=\"pk-grp\">Beds</span><span class=\"pk-btn\" data-act=\"pkAdd\" data-id=\"9080\">+ ADD</span>", picker);
-        Assert.Contains("<span class=\"pk-btn in\" data-act=\"pkDrop\" data-id=\"9076\"><b>&#x2713; ADDED</b>", picker);
+        Assert.Contains("<div class=\"el-nm\">Sleeping Bag<span>睡袋</span></div></div><span class=\"pk-grp\">Beds</span><span class=\"pk-btn\" data-act=\"pkAdd\" data-id=\"9080\">+ Add</span>", picker);
+        Assert.Contains("<span class=\"pk-btn in\" data-act=\"pkDrop\" data-id=\"9076\"><b>&#x2713; Added</b>", picker);
 
         var drawnBefore = engine.Evaluate("drawn.length").AsNumber();
 

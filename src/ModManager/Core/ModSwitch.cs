@@ -33,7 +33,7 @@ public abstract record ModSwitch
 
     /// <summary>
     /// Uninstalled this session: its DLL is in the trash, so BepInEx will not start it again. The game keeps running the
-    /// copy it loaded until it quits. RESTORE puts the files back, which is the only way back.
+    /// copy it loaded until it quits. "Restore" puts the files back, which is the only way back.
     /// </summary>
     /// <param name="TrashId">The trash item that holds its files.</param>
     public sealed record Uninstalled(string TrashId) : ModSwitch;
