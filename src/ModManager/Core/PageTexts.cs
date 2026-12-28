@@ -116,6 +116,7 @@ public static class PageTexts
         ("relWorksWith", new("Works with (optional)", "可配合（可选）")),
         ("relNot", new("Does not work with", "不兼容")),
         ("relNeededBy", new("Needed by", "被这些模组需要")),
+        ("relStopsThem", new("These mods need this one, so they will not start while it is off.", "这些模组需要本模组，本模组关闭时它们不会启动。")),
         ("relUsedBy", new("Used by (optional)", "可被这些模组使用（可选）")),
         ("hasVersion", new("{0}, needs {1}", "{0}，需要 {1}")),
         ("relStatus.missing", new("not installed", "未安装")),

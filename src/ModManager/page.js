@@ -359,6 +359,7 @@
 #slmm .rels { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; align-items: baseline; margin-top: 10px; }
 #slmm .rel-h { color: #a9a196; font-size: 12px; }
 #slmm .rel-items { display: flex; flex-wrap: wrap; gap: 5px; }
+#slmm .rel-why { flex: 0 0 100%; color: #ff8a78; font-size: 12px; }
 #slmm .rel { padding: 3px 10px; border-radius: 12px; background: #2c251e; color: #ece6da; font-size: 12px; }
 #slmm .rel[data-mod] { cursor: pointer; }
 #slmm .rel[data-mod]:hover { background: #40372d; }
@@ -760,7 +761,7 @@
     <div class="hd-name"><div class="ex-title" data-word="title"></div><div class="ex-sub"><span data-count="loaded"></span> <span data-word="loaded"></span> &middot; <span data-count="settings"></span> <span data-word="settings"></span></div></div>
     <div class="hd-tabs ex-tabs"><div class="ex-tab hd-title" data-page="browse"><span data-word="pageBrowse"></span></div><div class="ex-tab hd-title" data-page="mods"><span data-word="pageMods"></span></div><div class="ex-tab hd-title" data-page="workshop"><span data-word="pageWorkshop"></span><i data-count="workshop"></i></div><div class="ex-tab hd-title" data-page="profiles"><span data-word="pageProfiles"></span></div><div class="ex-tab hd-title" data-page="health"><span data-word="pageHealth"></span><i data-count="health"></i></div><div class="ex-tab hd-title" data-page="trash"><span data-word="pageTrash"></span><i data-count="trash"></i></div></div>
     <div class="ex-gap"></div>
-    <div class="hint-k"><span data-part="openKey"><span class="kbd" data-count="openKey"></span> <span data-word="toggle"></span></span></div>
+    <div class="hint-k"><span data-part="openKey"><span class="kbd" data-count="openKey"></span> <span data-word="toggle"></span></span><span class="kbd">ESC</span> <span data-word="close"></span></div>
     <div class="seg"><span data-lang="en">EN</span><span data-lang="zh">${CHINESE_NAME}</span></div>
     <div class="key-btn hd-discord" data-act="discord"><span data-word="discord"></span></div>
     <button class="ex-x" data-act="close">&#x2715;</button>
@@ -1850,7 +1851,9 @@
     for (const [list, kind, label, bad] of groups) {
       const members = list.filter(r => r.kind === kind);
 
-      if (members.length) html += '<div class="rel-h">' + esc(word(label)) + '</div><div class="rel-items">' + members.map(r => relationChip(r, bad(r))).join('') + '</div>';
+      const why = list === m.dependents && members.some(bad) ? '<small class="rel-why">' + esc(word('relStopsThem')) + '</small>' : '';
+
+      if (members.length) html += '<div class="rel-h">' + esc(word(label)) + '</div><div class="rel-items">' + members.map(r => relationChip(r, bad(r))).join('') + why + '</div>';
     }
 
     return '<div class="rels">' + html + '</div>';
