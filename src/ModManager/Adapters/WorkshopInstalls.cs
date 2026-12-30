@@ -450,6 +450,8 @@ internal sealed class WorkshopInstalls
                     zipOf[file.Relative] = zip;
 
                     entries.AddRange(zip.Entries.Where(entry => !entry.FullName.EndsWith("/", StringComparison.Ordinal)).Select(entry => new WorkshopEntry(entry.FullName, entry.Length, file.Relative)));
+
+                    if (entries.Count > WorkshopLayout.MaxFiles) return new WorkshopContent.Refused(WorkshopReason.TooManyFiles);
                 }
 
                 var layout = WorkshopLayout.Plan(entries, "Workshop-" + item.ItemId.ToString(CultureInfo.InvariantCulture));

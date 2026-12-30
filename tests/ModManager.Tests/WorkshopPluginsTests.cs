@@ -115,7 +115,7 @@ public sealed class WorkshopPluginsTests
         Assert.Contains("same place", Refusal(layout));
     }
 
-    // SLTFutureTech ships 1 DLL with 299 loose pictures and models, and was refused for having more than 100 files.
+    // One Workshop mod ships 1 DLL with 299 loose pictures and models, and was refused for having more than 100 files.
     [Theory]
     [InlineData(null)]
     [InlineData("mod.zip")]
@@ -371,7 +371,7 @@ public sealed class WorkshopPluginsTests
         Assert.Equal(WorkshopItemState.Installed, outcome.Record.State);
     }
 
-    // The record as Mod Manager 0.23.0 saved it when it refused SLTFutureTech.
+    // The record as Mod Manager 0.23.0 saved it when it refused a mod for its file count.
     private const string RefusedBefore = """
         { "schema": 1, "items": [ { "item": "42", "name": "", "folder": "C:/ws/42", "stamp": "new stamp", "state": "Skipped", "skip": "Refused",
           "why": "it has more than 100 files for the plugins folder", "guids": [], "powers": [], "files": [] } ] }
