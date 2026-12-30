@@ -635,6 +635,7 @@ public static class PageTexts
     public static readonly (string Name, Counted Counted)[] Counts =
     {
         ("settingCount", new(new("{0} setting", "{0} 项设置"), new("{0} settings", "{0} 项设置"))),
+        ("wsMoreFiles", new(new("and {0} more file", "另外还有 {0} 个文件"), new("and {0} more files", "另外还有 {0} 个文件"))),
         ("match", new(new("{0} match", "{0} 项匹配"), new("{0} matches", "{0} 项匹配"))),
         ("footerSome", new(new("{0} setting changed this session, and it is saved.", "本次修改了 {0} 项设置，已保存。"), new("{0} settings changed this session, and all of them are saved.", "本次修改了 {0} 项设置，已保存。"))),
         ("footerRestart", new(new("{0} mod turns on or off at the next start.", "{0} 个模组将在下次启动时开启或关闭。"), new("{0} mods turn on or off at the next start.", "{0} 个模组将在下次启动时开启或关闭。"))),

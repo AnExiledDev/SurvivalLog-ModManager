@@ -34,9 +34,14 @@ public abstract record WorkshopLayout
     /// <summary>The item has no DLL, so it is a mod for the game's mod loader only.</summary>
     public sealed record NoDll : WorkshopLayout;
 
-    public sealed record Refused(string Reason) : WorkshopLayout;
+    public sealed record Refused(WorkshopReason Reason) : WorkshopLayout;
 
-    public const int MaxFiles = ZipPlan.MaxEntries;
+    /// <summary>
+    /// The most files an item can hold, counting the ones inside its zips. It only stops a broken item from running for
+    /// long: some mods ship hundreds of loose pictures and models, so an update zip's limit is far too low here.
+    /// </summary>
+    public const int MaxFiles = 10_000;
+
     public const long MaxBytes = ZipPlan.MaxUnpackedBytes;
 
     /// <summary>BepInEx folders other than plugins. What sits in them is named on the page but never copied.</summary>
@@ -49,6 +54,8 @@ public abstract record WorkshopLayout
     /// </summary>
     public static WorkshopLayout Plan(IReadOnlyList<WorkshopEntry> entries, string ownFolder)
     {
+        if (entries.Count > MaxFiles) return new Refused(WorkshopReason.TooManyFiles);
+
         var files = entries.Select(entry => (Entry: entry, Parts: Parts(entry.Path))).Where(file => file.Parts.Length > 0 && !IsJunk(file.Parts)).ToList();
         var placed = new List<WorkshopPlacement>();
         var skipped = new List<string>();
@@ -93,7 +100,7 @@ public abstract record WorkshopLayout
 
         var folders = dlls.Select(file => (file.Entry.Zip, Folder: FolderOf(file.Parts))).Distinct().ToList();
 
-        if (folders.Count > 1) return new Refused("its DLLs are in more than one folder, so it is not clear which files make up the mod");
+        if (folders.Count > 1) return new Refused(new WorkshopReason(WorkshopWhy.SeveralFolders));
 
         var (zip, folder) = folders[0];
 
@@ -113,23 +120,21 @@ public abstract record WorkshopLayout
         return new Planned(withSymbols.Select(file => new WorkshopPlacement(file.Entry, top + "/" + file.Parts[0])).ToList(), Array.Empty<string>());
     }
 
-    private static string? Checked(IReadOnlyList<WorkshopPlacement> placed)
+    private static WorkshopReason? Checked(IReadOnlyList<WorkshopPlacement> placed)
     {
-        if (placed.Count > MaxFiles) return "it has more than " + MaxFiles + " files for the plugins folder";
-
-        if (placed.Sum(file => Math.Max(0, file.Source.Length)) > MaxBytes) return "its plugin files add up to more than " + MaxBytes / 1024 / 1024 + " MB";
+        if (placed.Sum(file => Math.Max(0, file.Source.Length)) > MaxBytes) return WorkshopReason.TooBig;
 
         var twice = placed.GroupBy(file => file.Target, StringComparer.OrdinalIgnoreCase).FirstOrDefault(group => group.Count() > 1);
 
-        if (twice != null) return "two of its files would go to the same place: " + twice.Key;
+        if (twice != null) return new WorkshopReason(WorkshopWhy.SamePlace, twice.Key);
 
         foreach (var file in placed)
         {
-            if (file.Target.Split('/').Any(part => part is "." or "..")) return "it has a file that would land outside the plugins folder: " + Shown(file.Source);
+            if (file.Target.Split('/').Any(part => part is "." or "..")) return new WorkshopReason(WorkshopWhy.OutsidePlugins, Shown(file.Source));
 
-            if (ZipPlan.HasBadName(file.Target)) return "it has a file name Windows would change or read differently: " + Shown(file.Source);
+            if (ZipPlan.HasBadName(file.Target)) return new WorkshopReason(WorkshopWhy.BadFileName, Shown(file.Source));
 
-            if (ZipPlan.IsProgram(file.Target)) return "it holds a program file, which is never installed: " + Shown(file.Source);
+            if (ZipPlan.IsProgram(file.Target)) return new WorkshopReason(WorkshopWhy.Program, Shown(file.Source));
         }
 
         return null;
@@ -220,6 +225,65 @@ public enum WorkshopSkip
     NoDll,
 }
 
+/// <summary>What kept a Workshop item, or its newest version, out of the plugins folder.</summary>
+public enum WorkshopWhy
+{
+    /// <summary>Text from somewhere else that is shown as it is: why the game blocks an item, or a reason saved before 0.23.1.</summary>
+    AsWritten,
+
+    TooManyFiles,
+    TooBig,
+    SeveralFolders,
+    SamePlace,
+    OutsidePlugins,
+    BadFileName,
+    Program,
+    ZipUnreadable,
+    FilesUnreadable,
+    NoPlugin,
+    FileTaken,
+    PluginTaken,
+}
+
+/// <summary>A <see cref="WorkshopWhy"/> with the file names and such that go in its line, so it can be shown in any language.</summary>
+public sealed class WorkshopReason
+{
+    public static readonly WorkshopReason TooManyFiles = new(WorkshopWhy.TooManyFiles, WorkshopLayout.MaxFiles.ToString("#,0", CultureInfo.InvariantCulture));
+    public static readonly WorkshopReason TooBig = new(WorkshopWhy.TooBig, (WorkshopLayout.MaxBytes / 1024 / 1024).ToString(CultureInfo.InvariantCulture));
+
+    public WorkshopReason(WorkshopWhy kind, params string[] details)
+    {
+        Kind = kind;
+        Details = details;
+    }
+
+    public WorkshopWhy Kind { get; }
+
+    public IReadOnlyList<string> Details { get; }
+
+    /// <summary>The reason in English, for the log and workshop.json.</summary>
+    public string English => Filled is { } line ? line.En : Written;
+
+    /// <summary>The reason in the player's language.</summary>
+    public BilingualText Text => Filled is { } line ? Both(line) : new BilingualText(Written, Written);
+
+    private string Written => Details.Count > 0 ? Details[0] : "";
+
+    private FilledPhrase? Filled => Kind == WorkshopWhy.AsWritten ? null : Texts.WorkshopWhys[Kind].With(Details.ToArray<object>());
+
+    /// <summary>A saved reason. One from before 0.23.1 has only its English.</summary>
+    public static WorkshopReason? Saved(string? kind, IReadOnlyList<string> details, string? english)
+    {
+        if (Enum.TryParse<WorkshopWhy>(kind, out var why) && Texts.WorkshopWhys.TryGetValue(why, out var line) && TextsCheck.Placeholders(line.En).Count == details.Count) return new WorkshopReason(why, details.ToArray());
+
+        return english == null ? null : new WorkshopReason(WorkshopWhy.AsWritten, english);
+    }
+
+    public override string ToString() => English;
+
+    private static BilingualText Both(FilledPhrase line) => new(line.Pick(false), line.Pick(true));
+}
+
 /// <summary>A file the Mod Manager copied from a Workshop item: its path below the plugins folder and its SHA-256.</summary>
 /// <param name="WasThere">
 /// The player had already put this file there by hand when the item was installed. The Mod Manager keeps it updated,
@@ -231,8 +295,17 @@ public sealed record WorkshopFile(string Target, string Sha256, bool WasThere = 
 /// <param name="Folder">Where Steam keeps the item, so an item gone from Steam's list can be told from a list that failed to load.</param>
 /// <param name="Stamp">The item's <see cref="WorkshopStamp"/> when it was last read.</param>
 /// <param name="Why">For a skipped item, or an installed one whose update was held back: the reason.</param>
-public sealed record WorkshopRecord(ulong ItemId, string Name, string Folder, string Stamp, WorkshopItemState State, WorkshopSkip Skip, IReadOnlyList<WorkshopFile> Files, IReadOnlyList<string> Guids, IReadOnlyList<string> Powers, string? Why)
+public sealed record WorkshopRecord(ulong ItemId, string Name, string Folder, string Stamp, WorkshopItemState State, WorkshopSkip Skip, IReadOnlyList<WorkshopFile> Files, IReadOnlyList<string> Guids, IReadOnlyList<string> Powers, WorkshopReason? Why)
 {
+    /// <summary>
+    /// Goes up when an item that was refused before may now be allowed, so it is read once more after the player updates
+    /// the Mod Manager. 1 is every version before 0.23.1, which refused more than 100 plugin files.
+    /// </summary>
+    public const int CurrentRules = 2;
+
+    /// <summary>The <see cref="CurrentRules"/> of the Mod Manager that last read the item.</summary>
+    public int Rules { get; init; } = CurrentRules;
+
     public bool HasDll => Files.Any(file => file.Target.EndsWith(".dll", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Installed, with a newer version of the item waiting that could not go in.</summary>
@@ -244,7 +317,6 @@ public sealed record WorkshopBook(IReadOnlyDictionary<ulong, WorkshopRecord> Ite
 {
     public const int Schema = 1;
     private const int MaxItems = 2000;
-    private const int MaxFilesPerItem = 500;
 
     public static readonly WorkshopBook Empty = new(new Dictionary<ulong, WorkshopRecord>());
 
@@ -261,7 +333,6 @@ public sealed record WorkshopBook(IReadOnlyDictionary<ulong, WorkshopRecord> Ite
         return new WorkshopBook(items);
     }
 
-    /// <summary>The item that installed the plugin with this GUID, if one did.</summary>
     /// <summary>The installed item whose files hold a plugin.</summary>
     public WorkshopRecord? OfGuid(string guid) => Items.Values.FirstOrDefault(record => record.State == WorkshopItemState.Installed && record.Guids.Contains(guid, StringComparer.Ordinal));
 
@@ -285,7 +356,14 @@ public sealed record WorkshopBook(IReadOnlyDictionary<ulong, WorkshopRecord> Ite
                 json.WriteString("state", record.State.ToString());
                 json.WriteString("skip", record.Skip.ToString());
 
-                if (record.Why != null) json.WriteString("why", record.Why);
+                json.WriteNumber("rules", record.Rules);
+
+                if (record.Why != null)
+                {
+                    json.WriteString("why", record.Why.English);
+                    json.WriteString("whyKind", record.Why.Kind.ToString());
+                    WriteTexts(json, "whyDetails", record.Why.Details);
+                }
 
                 WriteTexts(json, "guids", record.Guids);
                 WriteTexts(json, "powers", record.Powers);
@@ -344,12 +422,15 @@ public sealed record WorkshopBook(IReadOnlyDictionary<ulong, WorkshopRecord> Ite
         if (!Enum.TryParse<WorkshopItemState>(Json.StringOf(item, "state"), out var state) || !Enum.IsDefined(state)) return null;
 
         var skip = Enum.TryParse<WorkshopSkip>(Json.StringOf(item, "skip"), out var parsed) && Enum.IsDefined(parsed) ? parsed : WorkshopSkip.None;
-        var files = Json.ArrayOf(item, "files").Take(MaxFilesPerItem).Select(file => (Target: Json.StringOf(file, "target"), Sha256: Json.StringOf(file, "sha256"), WasThere: file.TryGetProperty("wasThere", out var wasThere) && wasThere.ValueKind == JsonValueKind.True)).Where(file => file.Target != null && file.Sha256 != null && NexusApi.IsSha256(file.Sha256)).Select(file => new WorkshopFile(file.Target!, file.Sha256!, file.WasThere)).ToList();
+        var files = Json.ArrayOf(item, "files").Take(WorkshopLayout.MaxFiles).Select(file => (Target: Json.StringOf(file, "target"), Sha256: Json.StringOf(file, "sha256"), WasThere: file.TryGetProperty("wasThere", out var wasThere) && wasThere.ValueKind == JsonValueKind.True)).Where(file => file.Target != null && file.Sha256 != null && NexusApi.IsSha256(file.Sha256)).Select(file => new WorkshopFile(file.Target!, file.Sha256!, file.WasThere)).ToList();
 
-        return new WorkshopRecord(itemId, Json.StringOf(item, "name") ?? "", Json.StringOf(item, "folder") ?? "", Json.StringOf(item, "stamp") ?? "", state, skip, files, Texts(item, "guids"), Texts(item, "powers"), Json.StringOf(item, "why"));
+        return new WorkshopRecord(itemId, Json.StringOf(item, "name") ?? "", Json.StringOf(item, "folder") ?? "", Json.StringOf(item, "stamp") ?? "", state, skip, files, TextList(item, "guids"), TextList(item, "powers"), WorkshopReason.Saved(Json.StringOf(item, "whyKind"), TextList(item, "whyDetails"), Json.StringOf(item, "why")))
+        {
+            Rules = Json.IntOf(item, "rules") ?? 1,
+        };
     }
 
-    private static IReadOnlyList<string> Texts(JsonElement item, string name) =>
+    private static IReadOnlyList<string> TextList(JsonElement item, string name) =>
         Json.ArrayOf(item, name).Where(text => text.ValueKind == JsonValueKind.String).Select(text => text.GetString() ?? "").Where(text => text.Length > 0).Take(50).ToList();
 
     private static void WriteTexts(Utf8JsonWriter json, string name, IReadOnlyList<string> texts)
@@ -414,7 +495,7 @@ public static class WorkshopSync
     /// </summary>
     /// <param name="planned">Each target with the SHA-256 of its new copy.</param>
     /// <param name="find">Where a target is now.</param>
-    public static (IReadOnlyList<WorkshopStep>? Steps, string? Conflict) Steps(WorkshopRecord? record, IReadOnlyList<(string Target, string Sha256)> planned, Func<string, WorkshopFound> find)
+    public static (IReadOnlyList<WorkshopStep>? Steps, WorkshopReason? Conflict) Steps(WorkshopRecord? record, IReadOnlyList<(string Target, string Sha256)> planned, Func<string, WorkshopFound> find)
     {
         // A removed item's leftover files are still the ones the Mod Manager wrote, when their bytes match.
         var ours = (record is { State: not WorkshopItemState.Skipped } ? record.Files : Array.Empty<WorkshopFile>()).ToDictionary(file => file.Target, file => file.Sha256, StringComparer.OrdinalIgnoreCase);
@@ -444,7 +525,7 @@ public static class WorkshopSync
 
             var isOurs = ours.TryGetValue(target, out var wrote) && string.Equals(found.Sha256, wrote, StringComparison.OrdinalIgnoreCase);
 
-            if (!isOurs) return (null, "a different " + target + " is already installed");
+            if (!isOurs) return (null, new WorkshopReason(WorkshopWhy.FileTaken, target));
 
             steps.Add(new WorkshopStep.Write(target, found.Spot, sha256));
         }
@@ -478,11 +559,11 @@ public static class WorkshopSync
 
         if (known is { State: WorkshopItemState.Removed } && look != WorkshopLook.Reinstall) return new(NoSteps, known with { Stamp = seen.Stamp });
 
-        if (seen.BlockReason is { } blocked) return new(installed == null ? NoSteps : Drops(installed, find), Skipped(seen, WorkshopSkip.Blocked, blocked, known?.Name ?? ""));
+        if (seen.BlockReason is { } blocked) return new(installed == null ? NoSteps : Drops(installed, find), Skipped(seen, WorkshopSkip.Blocked, new WorkshopReason(WorkshopWhy.AsWritten, blocked), known?.Name ?? ""));
 
         if (known != null && look == WorkshopLook.Normal && !NeedsRead(known, seen.Stamp)) return new(NoSteps, known);
 
-        WorkshopOutcome HeldOrSkipped(WorkshopSkip skip, string why, string name) =>
+        WorkshopOutcome HeldOrSkipped(WorkshopSkip skip, WorkshopReason? why, string name) =>
             installed == null ? new(NoSteps, Skipped(seen, skip, why, name)) : new(NoSteps, installed with { Stamp = seen.Stamp, Why = why });
 
         switch (read())
@@ -494,14 +575,14 @@ public static class WorkshopSync
                 return HeldOrSkipped(WorkshopSkip.Refused, refused.Reason, known?.Name ?? "");
 
             case WorkshopContent.NoPlugin:
-                return HeldOrSkipped(WorkshopSkip.NoPlugin, "none of its DLLs is a BepInEx plugin", known?.Name ?? "");
+                return HeldOrSkipped(WorkshopSkip.NoPlugin, new WorkshopReason(WorkshopWhy.NoPlugin), known?.Name ?? "");
 
             case WorkshopContent.Plugins plugins:
                 if (GuidClash(plugins.Guids, otherFileOf) is { } clash) return HeldOrSkipped(WorkshopSkip.Conflict, clash, plugins.Name);
 
                 var (steps, conflict) = Steps(known, plugins.Files, find);
 
-                if (steps == null) return HeldOrSkipped(WorkshopSkip.Conflict, conflict ?? "", plugins.Name);
+                if (steps == null) return HeldOrSkipped(WorkshopSkip.Conflict, conflict, plugins.Name);
 
                 var ours = known is { State: not WorkshopItemState.Skipped } ? known.Files.Select(file => file.Target).ToHashSet(StringComparer.OrdinalIgnoreCase) : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 var wasThere = WasThere(known);
@@ -526,9 +607,9 @@ public static class WorkshopSync
     public static IReadOnlyList<WorkshopStep> Unsubscribed(WorkshopRecord record, Func<string, WorkshopFound> find) =>
         record.State == WorkshopItemState.Skipped ? NoSteps : Drops(record, find);
 
-    /// <summary>An item is read again when it changed, or when what held it back may have cleared since.</summary>
+    /// <summary>An item is read again when it changed, or when what held it back may have cleared since: a refused one waits for a Mod Manager with new rules.</summary>
     private static bool NeedsRead(WorkshopRecord record, string stamp) =>
-        record.Stamp != stamp || record.IsHeldBack || record.Skip is WorkshopSkip.Conflict or WorkshopSkip.Blocked;
+        record.Stamp != stamp || record.IsHeldBack || record.Skip is WorkshopSkip.Conflict or WorkshopSkip.Blocked || (record.Skip == WorkshopSkip.Refused && record.Rules < WorkshopRecord.CurrentRules);
 
     private static readonly IReadOnlyList<WorkshopStep> NoSteps = Array.Empty<WorkshopStep>();
 
@@ -539,18 +620,18 @@ public static class WorkshopSync
     private static IReadOnlyList<WorkshopStep> Drops(WorkshopRecord record, Func<string, WorkshopFound> find) =>
         Steps(record, Array.Empty<(string, string)>(), find).Steps ?? NoSteps;
 
-    private static WorkshopRecord Skipped(WorkshopSeen seen, WorkshopSkip skip, string? why, string name) =>
+    private static WorkshopRecord Skipped(WorkshopSeen seen, WorkshopSkip skip, WorkshopReason? why, string name) =>
         new(seen.ItemId, name, seen.Folder, seen.Stamp, WorkshopItemState.Skipped, skip, Array.Empty<WorkshopFile>(), Array.Empty<string>(), Array.Empty<string>(), why);
 
     /// <summary>
     /// A GUID the item's plugins declare that some other DLL already has. Two DLLs with one GUID means BepInEx loads
     /// only one of them, so the item is held back instead.
     /// </summary>
-    public static string? GuidClash(IReadOnlyList<string> guids, Func<string, string?> otherFileOf)
+    public static WorkshopReason? GuidClash(IReadOnlyList<string> guids, Func<string, string?> otherFileOf)
     {
         foreach (var guid in guids)
         {
-            if (otherFileOf(guid) is { } other) return guid + " is already installed from " + other;
+            if (otherFileOf(guid) is { } other) return new WorkshopReason(WorkshopWhy.PluginTaken, guid, other);
         }
 
         return null;
@@ -628,7 +709,7 @@ public abstract record WorkshopContent
 
     public sealed record NoPlugin : WorkshopContent;
 
-    public sealed record Refused(string Reason) : WorkshopContent;
+    public sealed record Refused(WorkshopReason Reason) : WorkshopContent;
 
     /// <param name="Files">Each file for the plugins folder, with the SHA-256 of its bytes.</param>
     public sealed record Plugins(string Name, IReadOnlyList<(string Target, string Sha256)> Files, IReadOnlyList<string> Guids, IReadOnlyList<string> Powers) : WorkshopContent;

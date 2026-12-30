@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ExiledToolkit.Kit;
 
 namespace ModManager.Core;
@@ -150,6 +151,23 @@ public static class Texts
     public static readonly Phrase WorkshopRestart = new("Restart the game to load the new files.", "重启游戏后载入新文件。");
     public static readonly Phrase WorkshopRemoved = new("Took out {0}.", "已移除{0}。");
     public static readonly Phrase WorkshopSkipped = new("Could not install {0}. Click to see why.", "无法安装{0}。点击查看原因。");
+
+    /// <summary>Why a Workshop mod, or its newest version, wasn't copied. The Workshop page shows it after "Reason:".</summary>
+    public static readonly IReadOnlyDictionary<WorkshopWhy, Phrase> WorkshopWhys = new Dictionary<WorkshopWhy, Phrase>
+    {
+        [WorkshopWhy.TooManyFiles] = new("it has more than {0} files", "文件超过 {0} 个"),
+        [WorkshopWhy.TooBig] = new("its plugin files add up to more than {0} MB", "插件文件总共超过 {0} MB"),
+        [WorkshopWhy.SeveralFolders] = new("its DLLs are in more than one folder, so it is not clear which files make up the mod", "DLL 分散在多个文件夹里，无法确定哪些文件属于这个模组"),
+        [WorkshopWhy.SamePlace] = new("two of its files would go to the same place: {0}", "有两个文件会放到同一个位置：{0}"),
+        [WorkshopWhy.OutsidePlugins] = new("it has a file that would land outside the plugins folder: {0}", "有文件会放到 plugins 文件夹之外：{0}"),
+        [WorkshopWhy.BadFileName] = new("it has a file name Windows would change or read differently: {0}", "有文件名会被 Windows 更改或误读：{0}"),
+        [WorkshopWhy.Program] = new("it holds a program file, which is never installed: {0}", "含有程序文件，这类文件不会安装：{0}"),
+        [WorkshopWhy.ZipUnreadable] = new("its zip {0} could not be opened: {1}", "无法打开压缩包 {0}：{1}"),
+        [WorkshopWhy.FilesUnreadable] = new("its files could not be read: {0}", "无法读取文件：{0}"),
+        [WorkshopWhy.NoPlugin] = new("none of its DLLs is a BepInEx plugin", "它的 DLL 都不是 BepInEx 插件"),
+        [WorkshopWhy.FileTaken] = new("a different {0} is already installed", "已经安装了另一个 {0}"),
+        [WorkshopWhy.PluginTaken] = new("{0} is already installed from {1}", "{0} 已经从 {1} 安装"),
+    };
 
     /// <summary>The first two names of a longer list, as {1} and {2}, and how many more there are.</summary>
     public static readonly Counted AndMore = new(new("{1}, {2} and {0} more", "{1}、{2}和另外 {0} 个模组"), new("{1}, {2} and {0} more", "{1}、{2}和另外 {0} 个模组"));

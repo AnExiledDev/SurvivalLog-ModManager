@@ -572,6 +572,9 @@ public static class PageScript
         return json.Append('}').ToString();
     }
 
+    /// <summary>Some mods have hundreds of loose files, so the Workshop page names a few, DLLs first, and counts the rest.</summary>
+    private const int MaxWorkshopFilesShown = 10;
+
     private static string WorkshopItemJson(WorkshopRecord record)
     {
         var json = new StringBuilder("{");
@@ -593,8 +596,9 @@ public static class PageScript
             WorkshopSkip.NoDll => "noDll",
             _ => "",
         }));
-        json.Append(",\"why\":").Append(record.Why == null ? "null" : Str(record.Why));
-        json.Append(",\"files\":").Append(List(record.Files, file => Str(file.Target)));
+        json.Append(",\"why\":").Append(record.Why?.Text is { } why ? "{\"en\":" + Str(why.English) + ",\"zh\":" + Str(why.Chinese) + "}" : "null");
+        json.Append(",\"files\":").Append(List(record.Files.OrderByDescending(file => file.Target.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)).Take(MaxWorkshopFilesShown).ToList(), file => Str(file.Target)));
+        json.Append(",\"moreFiles\":").Append(Math.Max(0, record.Files.Count - MaxWorkshopFilesShown).ToString(CultureInfo.InvariantCulture));
         json.Append(",\"guids\":").Append(List(record.Guids, Str));
         json.Append(",\"powers\":").Append(List(record.Powers.Select(name => Enum.TryParse<Power>(name, out var power) && Enum.IsDefined(typeof(Power), power) ? PowerName(power) : null).OfType<string>(), Str));
 

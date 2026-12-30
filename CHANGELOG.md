@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.1
+
+- Workshop mods with more than 100 plugin files now install. We shouldn't have needed this update. Some mod authors don't pack their files properly and dump hundreds of loose pictures and models into your plugins folder. One mod we checked has 1 DLL and 299 loose files. Those files belong inside the DLL or in an asset bundle. Mod authors: please pack your files.
+- Workshop mods that were refused before are tried again by themselves the first time you start the game with this version. Restart the game once more to load them.
+- The reason a Workshop mod wasn't installed now shows in your language. Before, it was always in English.
+- The Workshop page shows up to 10 files for each mod and says how many more there are.
+
 ## 0.23.0
 
 - New look for the Mods screen, on every page. Everything the old one did is still there, with the pages and tabs in the same order.

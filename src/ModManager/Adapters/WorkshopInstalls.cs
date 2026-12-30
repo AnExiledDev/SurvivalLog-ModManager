@@ -25,7 +25,6 @@ internal sealed class WorkshopInstalls
     /// <summary>More than any player subscribes to, so a broken list can't run for long.</summary>
     private const int MaxItems = 2000;
 
-    private const int MaxFilesInItem = 10_000;
     private const int MaxDepth = 16;
 
     private static WorkshopInstalls? _hooked;
@@ -333,7 +332,7 @@ internal sealed class WorkshopInstalls
             var incoming = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
             var planned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            var outcome = WorkshopSync.Decide(seen, before, look, () => listing == null ? new WorkshopContent.Refused("it has more than " + MaxFilesInItem + " files") : Read(item, listing, incoming, planned), Find, guid => OtherFileOf(guid, item.ItemId, before, planned));
+            var outcome = WorkshopSync.Decide(seen, before, look, () => listing == null ? new WorkshopContent.Refused(WorkshopReason.TooManyFiles) : Read(item, listing, incoming, planned), Find, guid => OtherFileOf(guid, item.ItemId, before, planned));
 
             if (outcome.ChangesFiles) Apply(item.ItemId, outcome.Steps, incoming);
 
@@ -369,18 +368,18 @@ internal sealed class WorkshopInstalls
             if (after.State == WorkshopItemState.Installed && isWritten)
             {
                 (wasInstalled ? _updated : _installed).Add(name);
-                _log.Add((wasInstalled ? "updated" : "installed") + " " + name + " from Workshop item " + after.ItemId + ": " + string.Join(", ", after.Files.Select(file => file.Target)));
+                _log.Add((wasInstalled ? "updated" : "installed") + " " + name + " from Workshop item " + after.ItemId + ": " + after.Files.Count + " files, " + string.Join(", ", after.Files.Select(file => file.Target).Where(target => target.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))));
             }
             else if (wasInstalled && after.State == WorkshopItemState.Skipped)
             {
                 _removed.Add(name);
-                _log.Add("took out " + name + " (Workshop item " + after.ItemId + "): " + (after.Why ?? "it no longer has a BepInEx plugin"));
+                _log.Add("took out " + name + " (Workshop item " + after.ItemId + "): " + (after.Why?.English ?? "it no longer has a BepInEx plugin"));
             }
-            else if (after.Why != null && after.Why != before?.Why && after.Skip is not (WorkshopSkip.NoDll or WorkshopSkip.Blocked))
+            else if (after.Why != null && after.Why.English != before?.Why?.English && after.Skip is not (WorkshopSkip.NoDll or WorkshopSkip.Blocked))
             {
                 if (after.Skip is WorkshopSkip.Conflict or WorkshopSkip.Refused || after.IsHeldBack) _skipped.Add(name);
 
-                _log.Add((after.IsHeldBack ? "held back the update of " : "did not install ") + name + " (Workshop item " + after.ItemId + "): " + after.Why);
+                _log.Add((after.IsHeldBack ? "held back the update of " : "did not install ") + name + " (Workshop item " + after.ItemId + "): " + after.Why.English);
             }
         }
 
@@ -392,7 +391,7 @@ internal sealed class WorkshopInstalls
 
             foreach (var path in Directory.EnumerateFiles(folder, "*", options))
             {
-                if (files.Count >= MaxFilesInItem) return null;
+                if (files.Count >= WorkshopLayout.MaxFiles) return null;
 
                 var info = new FileInfo(path);
 
@@ -414,7 +413,7 @@ internal sealed class WorkshopInstalls
                 incoming.Clear();
                 planned.Clear();
 
-                return new WorkshopContent.Refused("its files could not be read: " + ex.Message);
+                return new WorkshopContent.Refused(ex is TooBigException ? WorkshopReason.TooBig : new WorkshopReason(WorkshopWhy.FilesUnreadable, ex.Message));
             }
         }
 
@@ -444,13 +443,11 @@ internal sealed class WorkshopInstalls
                     }
                     catch (Exception ex)
                     {
-                        return new WorkshopContent.Refused("its zip " + file.Relative + " could not be opened: " + ex.Message);
+                        return new WorkshopContent.Refused(new WorkshopReason(WorkshopWhy.ZipUnreadable, file.Relative, ex.Message));
                     }
 
                     zips.Add(zip);
                     zipOf[file.Relative] = zip;
-
-                    if (zip.Entries.Count > ZipPlan.MaxEntries) return new WorkshopContent.Refused("its zip " + file.Relative + " has more than " + ZipPlan.MaxEntries + " files");
 
                     entries.AddRange(zip.Entries.Where(entry => !entry.FullName.EndsWith("/", StringComparison.Ordinal)).Select(entry => new WorkshopEntry(entry.FullName, entry.Length, file.Relative)));
                 }
@@ -521,18 +518,22 @@ internal sealed class WorkshopInstalls
 
             using var stream = entry.Open();
 
-            return ReadUpTo(stream, left, path);
+            return ReadUpTo(stream, left);
         }
 
         private static byte[] Bounded(string path, long left)
         {
             using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
 
-            return ReadUpTo(stream, left, path);
+            return ReadUpTo(stream, left);
+        }
+
+        private sealed class TooBigException : Exception
+        {
         }
 
         /// <summary>A zip can claim one size and hold another, so the bytes are counted as they come.</summary>
-        private static byte[] ReadUpTo(Stream stream, long left, string path)
+        private static byte[] ReadUpTo(Stream stream, long left)
         {
             using var copy = new MemoryStream();
             var buffer = new byte[81920];
@@ -540,7 +541,7 @@ internal sealed class WorkshopInstalls
 
             while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
             {
-                if (copy.Length + read > left) throw new InvalidOperationException("its plugin files add up to more than " + WorkshopLayout.MaxBytes / 1024 / 1024 + " MB, at " + path);
+                if (copy.Length + read > left) throw new TooBigException();
 
                 copy.Write(buffer, 0, read);
             }
@@ -561,7 +562,7 @@ internal sealed class WorkshopInstalls
 
             var other = _book.Items.Values.FirstOrDefault(record => record.ItemId != itemId && record.State == WorkshopItemState.Installed && record.Guids.Contains(guid, StringComparer.Ordinal));
 
-            return other == null ? null : "Workshop item " + other.ItemId + " (" + other.Name + ")";
+            return other == null ? null : other.Name + " (" + other.ItemId + ")";
         }
 
         /// <summary>Where a target would be: in the plugins folder, then in each folder for turned-off plugins.</summary>

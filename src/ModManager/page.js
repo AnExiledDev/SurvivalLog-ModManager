@@ -2268,8 +2268,8 @@
   function workshopCard(item) {
     const tag = word('wsStates.' + (item.state === 'skipped' ? item.skip || 'skipped' : item.state)) || item.state;
     const level = item.skip === 'blocked' || item.skip === 'refused' ? 'err' : isWorkshopProblem(item) ? 'warn' : '';
-    const why = item.why && item.skip !== 'noPlugin' ? '<div class="hl-b">' + esc(wordLine('gmReason', item.why)) + '</div>' : '';
-    const files = item.files.length ? '<div class="hl-files">' + item.files.map(f => esc('BepInEx/plugins/' + f)).join('<br>') + '</div>' : '';
+    const why = item.why && item.skip !== 'noPlugin' ? '<div class="hl-b">' + esc(wordLine('gmReason', state.lang === 'zh' ? item.why.zh : item.why.en)) + '</div>' : '';
+    const files = item.files.length ? '<div class="hl-files">' + item.files.map(f => esc('BepInEx/plugins/' + f)).join('<br>') + (item.moreFiles ? '<br>' + esc(wordCount('wsMoreFiles', item.moreFiles)) : '') + '</div>' : '';
     const powers = item.powers.length ? '<div class="hl-b">' + esc(wordLine('wsPowers', andList(item.powers.map(p => word('powers.' + p) || p)))) + '</div>' : '';
     const again = item.state === 'removed' || item.state === 'held' || item.skip === 'conflict' ? '<div class="key-btn" data-act="wsReinstall" data-item="' + esc(item.id) + '">' + esc(word(item.state === 'removed' ? 'wsInstallAgain' : 'tryAgain')) + '</div>' : '';
 

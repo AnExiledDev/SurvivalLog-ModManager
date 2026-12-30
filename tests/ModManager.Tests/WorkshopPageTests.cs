@@ -33,7 +33,7 @@ public sealed class WorkshopPageTests
         new WorkshopRecord(3857170001, "Fast Travel", "f", "s", WorkshopItemState.Installed, WorkshopSkip.None, new[] { new WorkshopFile("FastTravel/FastTravel.dll", "ab") }, new[] { "dev.fasttravel" }, new[] { nameof(Power.Network) }, null),
         new WorkshopRecord(3857170002, "Old Map", "f", "s", WorkshopItemState.Removed, WorkshopSkip.None, new[] { new WorkshopFile("OldMap.dll", "cd") }, new[] { "dev.oldmap" }, Array.Empty<string>(), null),
         new WorkshopRecord(3857170003, "", "f", "s", WorkshopItemState.Skipped, WorkshopSkip.NoDll, Array.Empty<WorkshopFile>(), Array.Empty<string>(), Array.Empty<string>(), null),
-        new WorkshopRecord(3857170004, "Twin", "f", "s", WorkshopItemState.Skipped, WorkshopSkip.Conflict, Array.Empty<WorkshopFile>(), Array.Empty<string>(), Array.Empty<string>(), "a different Twin.dll is already installed"),
+        new WorkshopRecord(3857170004, "Twin", "f", "s", WorkshopItemState.Skipped, WorkshopSkip.Conflict, Array.Empty<WorkshopFile>(), Array.Empty<string>(), Array.Empty<string>(), new WorkshopReason(WorkshopWhy.FileTaken, "Twin.dll")),
     }, null);
 
     private static ModsView View(string game = Mods) =>
@@ -205,6 +205,31 @@ public sealed class WorkshopPageTests
 
         Assert.Equal("slmod|modmanager|workshopReinstall|3857170002", Posted(engine, "workshopReinstall"));
         Assert.Equal("slmod|modmanager|workshopRescan", Posted(engine, "workshopRescan"));
+    }
+
+    [Fact]
+    public void Why_a_workshop_mod_was_not_copied_shows_in_the_players_language()
+    {
+        var drawn = DrawnAfter(Page(), "fire('click', { target: el('SPAN', [], { lang: 'zh' }, { '[data-lang]': { dataset: { lang: 'zh' } } }) })");
+
+        Assert.Contains("\u5df2\u7ecf\u5b89\u88c5\u4e86\u53e6\u4e00\u4e2a Twin.dll", drawn);
+        Assert.DoesNotContain("is already installed", drawn);
+    }
+
+    [Fact]
+    public void A_mod_with_hundreds_of_files_shows_its_DLL_and_how_many_more_there_are()
+    {
+        var files = Enumerable.Range(0, 299).Select(i => new WorkshopFile("Tech/m" + i + ".json", "ab")).Append(new WorkshopFile("Tech/Tech.dll", "cd")).ToList();
+        var record = new WorkshopRecord(5, "Tech", "f", "s", WorkshopItemState.Installed, WorkshopSkip.None, files, new[] { "dev.tech" }, Array.Empty<string>(), null);
+        var engine = Page();
+
+        engine.Execute("drawn.length = 0;" + PageScript.Open(View() with { Workshop = new WorkshopView(WorkshopStatus.Done, new[] { record }, null) }, "workshop"));
+
+        var drawn = KnownFactsTests.Drawn(engine);
+
+        Assert.Contains("BepInEx/plugins/Tech/Tech.dll", drawn);
+        Assert.Contains("and 290 more files", drawn);
+        Assert.DoesNotContain("m200.json", drawn);
     }
 
     [Fact]

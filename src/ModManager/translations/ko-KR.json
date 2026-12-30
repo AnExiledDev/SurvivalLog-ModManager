@@ -2908,6 +2908,19 @@
         "other": "설정 {0}개"
       }
     },
+    "ModManager.PageTexts.Counts.wsMoreFiles.One": {
+      "en": "and {0} more file",
+      "zh": "另外还有 {0} 个文件",
+      "text": "외 파일 {0}개"
+    },
+    "ModManager.PageTexts.Counts.wsMoreFiles.Many": {
+      "en": "and {0} more files",
+      "zh": "另外还有 {0} 个文件",
+      "text": "외 파일 {0}개",
+      "counts": {
+        "other": "외 파일 {0}개"
+      }
+    },
     "ModManager.PageTexts.Counts.match.One": {
       "en": "{0} match",
       "zh": "{0} 项匹配",
@@ -3807,6 +3820,66 @@
       "en": "Could not install {0}. Click to see why.",
       "zh": "无法安装{0}。点击查看原因。",
       "text": "{0}을(를) 설치할 수 없습니다. 눌러서 이유를 보세요."
+    },
+    "ModManager.Texts.WorkshopWhys.TooManyFiles": {
+      "en": "it has more than {0} files",
+      "zh": "文件超过 {0} 个",
+      "text": "파일이 {0}개를 넘습니다"
+    },
+    "ModManager.Texts.WorkshopWhys.TooBig": {
+      "en": "its plugin files add up to more than {0} MB",
+      "zh": "插件文件总共超过 {0} MB",
+      "text": "플러그인 파일을 모두 합치면 {0} MB를 넘습니다"
+    },
+    "ModManager.Texts.WorkshopWhys.SeveralFolders": {
+      "en": "its DLLs are in more than one folder, so it is not clear which files make up the mod",
+      "zh": "DLL 分散在多个文件夹里，无法确定哪些文件属于这个模组",
+      "text": "DLL이 여러 폴더에 나뉘어 있어 어떤 파일이 이 모드의 것인지 알 수 없습니다"
+    },
+    "ModManager.Texts.WorkshopWhys.SamePlace": {
+      "en": "two of its files would go to the same place: {0}",
+      "zh": "有两个文件会放到同一个位置：{0}",
+      "text": "파일 두 개가 같은 위치에 놓이게 됩니다: {0}"
+    },
+    "ModManager.Texts.WorkshopWhys.OutsidePlugins": {
+      "en": "it has a file that would land outside the plugins folder: {0}",
+      "zh": "有文件会放到 plugins 文件夹之外：{0}",
+      "text": "plugins 폴더 밖에 놓이는 파일이 있습니다: {0}"
+    },
+    "ModManager.Texts.WorkshopWhys.BadFileName": {
+      "en": "it has a file name Windows would change or read differently: {0}",
+      "zh": "有文件名会被 Windows 更改或误读：{0}",
+      "text": "Windows가 바꾸거나 다르게 읽는 파일 이름이 있습니다: {0}"
+    },
+    "ModManager.Texts.WorkshopWhys.Program": {
+      "en": "it holds a program file, which is never installed: {0}",
+      "zh": "含有程序文件，这类文件不会安装：{0}",
+      "text": "설치하지 않는 프로그램 파일이 들어 있습니다: {0}"
+    },
+    "ModManager.Texts.WorkshopWhys.ZipUnreadable": {
+      "en": "its zip {0} could not be opened: {1}",
+      "zh": "无法打开压缩包 {0}：{1}",
+      "text": "ZIP 파일 {0}을(를) 열 수 없습니다: {1}"
+    },
+    "ModManager.Texts.WorkshopWhys.FilesUnreadable": {
+      "en": "its files could not be read: {0}",
+      "zh": "无法读取文件：{0}",
+      "text": "파일을 읽을 수 없습니다: {0}"
+    },
+    "ModManager.Texts.WorkshopWhys.NoPlugin": {
+      "en": "none of its DLLs is a BepInEx plugin",
+      "zh": "它的 DLL 都不是 BepInEx 插件",
+      "text": "DLL 중에 BepInEx 플러그인이 없습니다"
+    },
+    "ModManager.Texts.WorkshopWhys.FileTaken": {
+      "en": "a different {0} is already installed",
+      "zh": "已经安装了另一个 {0}",
+      "text": "다른 {0} 파일이 이미 설치되어 있습니다"
+    },
+    "ModManager.Texts.WorkshopWhys.PluginTaken": {
+      "en": "{0} is already installed from {1}",
+      "zh": "{0} 已经从 {1} 安装",
+      "text": "{0}은(는) 이미 {1}에서 설치되었습니다"
     },
     "ModManager.Texts.AndMore.One": {
       "en": "{1}, {2} and {0} more",

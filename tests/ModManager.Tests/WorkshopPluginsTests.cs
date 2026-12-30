@@ -23,7 +23,7 @@ public sealed class WorkshopPluginsTests
 
     private static IReadOnlyList<string> Targets(WorkshopLayout layout) => Placed(layout).Select(file => file.Target).OrderBy(target => target, StringComparer.Ordinal).ToList();
 
-    private static string Refusal(WorkshopLayout layout) => Assert.IsType<WorkshopLayout.Refused>(layout).Reason;
+    private static string Refusal(WorkshopLayout layout) => Assert.IsType<WorkshopLayout.Refused>(layout).Reason.English;
 
     // ===== Finding the plugin files =====
 
@@ -115,6 +115,17 @@ public sealed class WorkshopPluginsTests
         Assert.Contains("same place", Refusal(layout));
     }
 
+    // SLTFutureTech ships 1 DLL with 299 loose pictures and models, and was refused for having more than 100 files.
+    [Theory]
+    [InlineData(null)]
+    [InlineData("mod.zip")]
+    public void A_mod_with_hundreds_of_loose_files_installs_with_all_of_them(string? zip)
+    {
+        var entries = Enumerable.Range(0, 2999).Select(i => E("BepInEx/plugins/Tech/assets/m" + i + ".mesh.json", zip)).Append(E("BepInEx/plugins/Tech/Tech.dll", zip)).ToList();
+
+        Assert.Equal(3000, Placed(WorkshopLayout.Plan(entries, "own")).Count);
+    }
+
     [Fact]
     public void Too_many_or_too_large_plugin_files_are_refused()
     {
@@ -144,14 +155,14 @@ public sealed class WorkshopPluginsTests
     [Fact]
     public void The_record_survives_a_restart()
     {
-        var book = WorkshopBook.Empty.With(Installed(("Plan/Plan.dll", A))).With(new WorkshopRecord(7, "Data", "C:/ws/7", "s", WorkshopItemState.Skipped, WorkshopSkip.NoPlugin, Array.Empty<WorkshopFile>(), Array.Empty<string>(), Array.Empty<string>(), "no plugin"));
+        var book = WorkshopBook.Empty.With(Installed(("Plan/Plan.dll", A))).With(new WorkshopRecord(7, "Data", "C:/ws/7", "s", WorkshopItemState.Skipped, WorkshopSkip.NoPlugin, Array.Empty<WorkshopFile>(), Array.Empty<string>(), Array.Empty<string>(), new WorkshopReason(WorkshopWhy.FileTaken, "Data.dll")));
 
         var read = WorkshopBook.FromJson(book.ToJson());
 
         Assert.NotNull(read);
         Assert.Equal(new ulong[] { 7, 42 }, read!.Items.Keys.OrderBy(id => id));
         Assert.Equal(("Plan/Plan.dll", A), (read.Of(42)!.Files[0].Target, read.Of(42)!.Files[0].Sha256));
-        Assert.Equal((WorkshopItemState.Skipped, WorkshopSkip.NoPlugin, "no plugin"), (read.Of(7)!.State, read.Of(7)!.Skip, read.Of(7)!.Why));
+        Assert.Equal((WorkshopItemState.Skipped, WorkshopSkip.NoPlugin, WorkshopWhy.FileTaken, "a different Data.dll is already installed"), (read.Of(7)!.State, read.Of(7)!.Skip, read.Of(7)!.Why!.Kind, read.Of(7)!.Why!.English));
         Assert.Equal("C:/ws/42", read.Of(42)!.Folder);
         Assert.Equal(42UL, read.OfGuid("ann.plan")!.ItemId);
     }
@@ -163,6 +174,18 @@ public sealed class WorkshopPluginsTests
     public void A_record_that_cannot_be_read_is_ignored(string json)
     {
         Assert.Null(WorkshopBook.FromJson(json));
+    }
+
+    // Unsubscribing takes out the files on this list, so any it forgets are left behind.
+    [Fact]
+    public void The_record_keeps_every_file_of_a_mod_with_thousands()
+    {
+        var files = Enumerable.Range(0, 3000).Select(i => ("Tech/m" + i + ".json", A)).ToArray();
+
+        var read = WorkshopBook.FromJson(WorkshopBook.Empty.With(Installed(files)).ToJson())!.Of(42)!;
+
+        Assert.Equal(3000, read.Files.Count);
+        Assert.Equal(3000, WorkshopSync.Unsubscribed(read, _ => new WorkshopFound(WorkshopSpot.On, A)).Count);
     }
 
     // ===== Noticing what the player did =====
@@ -213,7 +236,7 @@ public sealed class WorkshopPluginsTests
         var (steps, conflict) = WorkshopSync.Steps(null, new[] { ("Plan/icon.png", B), ("Plan/Plan.dll", A) }, Disk(new() { ["Plan/Plan.dll"] = new(WorkshopSpot.On, C) }));
 
         Assert.Null(steps);
-        Assert.Contains("Plan/Plan.dll", conflict);
+        Assert.Contains("Plan/Plan.dll", conflict!.English);
     }
 
     [Fact]
@@ -251,7 +274,7 @@ public sealed class WorkshopPluginsTests
     {
         var other = new Dictionary<string, string> { ["ann.plan"] = "PlanInheritance.dll" };
 
-        Assert.Contains("PlanInheritance.dll", WorkshopSync.GuidClash(new[] { "ann.plan" }, guid => other.GetValueOrDefault(guid)));
+        Assert.Contains("PlanInheritance.dll", WorkshopSync.GuidClash(new[] { "ann.plan" }, guid => other.GetValueOrDefault(guid))!.English);
         Assert.Null(WorkshopSync.GuidClash(new[] { "ann.new" }, guid => other.GetValueOrDefault(guid)));
     }
 
@@ -316,10 +339,10 @@ public sealed class WorkshopPluginsTests
         var record = Installed(("Plan/Plan.dll", A)) with { Stamp = "old stamp" };
         var disk = Disk(new() { ["Plan/Plan.dll"] = new(WorkshopSpot.On, A) });
 
-        var held = WorkshopSync.Decide(Seen, record, WorkshopLook.Normal, Holds(new WorkshopContent.Refused("bad layout")), disk, NoOtherFiles);
+        var held = WorkshopSync.Decide(Seen, record, WorkshopLook.Normal, Holds(new WorkshopContent.Refused(WorkshopReason.TooBig)), disk, NoOtherFiles);
 
         Assert.Empty(held.Steps);
-        Assert.Equal((WorkshopItemState.Installed, "bad layout", "new stamp"), (held.Record.State, held.Record.Why, held.Record.Stamp));
+        Assert.Equal((WorkshopItemState.Installed, WorkshopWhy.TooBig, "new stamp"), (held.Record.State, held.Record.Why!.Kind, held.Record.Stamp));
         Assert.Equal(record.Files, held.Record.Files);
 
         var retried = WorkshopSync.Decide(Seen, held.Record, WorkshopLook.Normal, Holds(PlanPlugin(B)), disk, NoOtherFiles);
@@ -335,7 +358,7 @@ public sealed class WorkshopPluginsTests
 
         Assert.Empty(outcome.Steps);
         Assert.Equal((WorkshopItemState.Skipped, WorkshopSkip.Conflict), (outcome.Record.State, outcome.Record.Skip));
-        Assert.Contains("plugins/PlanInheritance.dll", outcome.Record.Why);
+        Assert.Contains("plugins/PlanInheritance.dll", outcome.Record.Why!.English);
     }
 
     [Fact]
@@ -348,6 +371,42 @@ public sealed class WorkshopPluginsTests
         Assert.Equal(WorkshopItemState.Installed, outcome.Record.State);
     }
 
+    // The record as Mod Manager 0.23.0 saved it when it refused SLTFutureTech.
+    private const string RefusedBefore = """
+        { "schema": 1, "items": [ { "item": "42", "name": "", "folder": "C:/ws/42", "stamp": "new stamp", "state": "Skipped", "skip": "Refused",
+          "why": "it has more than 100 files for the plugins folder", "guids": [], "powers": [], "files": [] } ] }
+        """;
+
+    [Fact]
+    public void A_mod_an_older_version_refused_is_tried_once_more_after_the_update()
+    {
+        var record = WorkshopBook.FromJson(RefusedBefore)!.Of(42)!;
+
+        Assert.Equal("it has more than 100 files for the plugins folder", record.Why!.Text.Chinese);
+
+        var installed = WorkshopSync.Decide(Seen, record, WorkshopLook.Normal, Holds(PlanPlugin(A)), Disk(new()), NoOtherFiles);
+
+        Assert.Equal(WorkshopItemState.Installed, installed.Record.State);
+    }
+
+    [Fact]
+    public void A_mod_that_is_still_refused_after_the_update_is_not_read_at_every_start()
+    {
+        var record = WorkshopBook.FromJson(RefusedBefore)!.Of(42)!;
+        var refused = WorkshopSync.Decide(Seen, record, WorkshopLook.Normal, Holds(new WorkshopContent.Refused(WorkshopReason.TooBig)), Disk(new()), NoOtherFiles).Record;
+        var saved = WorkshopBook.FromJson(WorkshopBook.Empty.With(refused).ToJson())!.Of(42)!;
+
+        var next = WorkshopSync.Decide(Seen, saved, WorkshopLook.Normal, NeverRead, Disk(new()), NoOtherFiles);
+
+        Assert.Equal((WorkshopSkip.Refused, WorkshopWhy.TooBig), (next.Record.Skip, next.Record.Why!.Kind));
+    }
+
+    [Fact]
+    public void Every_reason_has_a_line_to_show()
+    {
+        foreach (var why in Enum.GetValues<WorkshopWhy>().Where(why => why != WorkshopWhy.AsWritten)) Assert.True(Texts.WorkshopWhys.ContainsKey(why), why.ToString());
+    }
+
     [Fact]
     public void An_item_the_game_blocks_comes_out_and_is_not_read()
     {
@@ -356,7 +415,7 @@ public sealed class WorkshopPluginsTests
         var outcome = WorkshopSync.Decide(Seen with { BlockReason = "on the block list" }, record, WorkshopLook.Normal, NeverRead, Disk(new() { ["Plan/Plan.dll"] = new(WorkshopSpot.On, A) }), NoOtherFiles);
 
         Assert.Equal(new WorkshopStep.Drop("Plan/Plan.dll", WorkshopSpot.On), Assert.Single(outcome.Steps));
-        Assert.Equal((WorkshopItemState.Skipped, WorkshopSkip.Blocked, "on the block list", "Plan"), (outcome.Record.State, outcome.Record.Skip, outcome.Record.Why, outcome.Record.Name));
+        Assert.Equal((WorkshopItemState.Skipped, WorkshopSkip.Blocked, "on the block list", "Plan"), (outcome.Record.State, outcome.Record.Skip, outcome.Record.Why!.English, outcome.Record.Name));
     }
 
     [Fact]
