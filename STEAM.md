@@ -5,8 +5,8 @@ Required items: Exiled's Toolkit (3857695440). SteamCMD cannot set it; add it on
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
-[url=https://sldb.core-directive.com/mods/mod-manager/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 모드 페이지와 설치 가이드 / 日本語のMODページと導入ガイド / Страница мода и гайд по установке на русском / Page du mod et guide d'installation en français[/url]
+[img]https://sldb.core-directive.com/media/steam/languages-7.png?v=1[/img]
+[url=https://sldb.core-directive.com/mods/mod-manager/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 모드 페이지와 설치 가이드 / 日本語のMODページと導入ガイド / Страница мода и гайд по установке на русском / Page du mod et guide d'installation en français / Página del mod y guía de instalación en español[/url]
 
 [h2]Before you subscribe[/h2]
 [list]
@@ -29,7 +29,7 @@ Mod Manager adds a Mods screen to Survival Log. See every BepInEx mod you have, 
 [*][b]Health check:[/b] finds mods installed wrong, mods that clash, and the mod behind a crash.[/*]
 [*][b]Profiles:[/b] save your mods and settings, and share them as a short code.[/*]
 [*][b]Copy mod list:[/b] every mod, its version and this session's errors, ready to paste into a bug report.[/*]
-[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -68,7 +68,7 @@ Mod Manager 为 Survival Log 加入一个模组界面。查看你安装的每个
 [*][b]健康检查：[/b]找出安装错误的模组、互相冲突的模组，以及导致崩溃的模组。[/*]
 [*][b]配置方案：[/b]保存模组和设置，用短代码分享。[/*]
 [*][b]复制模组列表：[/b]所有模组、版本和本次的错误，可直接粘贴到问题反馈中。[/*]
-[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
+[*][b]七种语言：[/b]英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.2
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.23.1
 
 - Workshop mods with more than 100 plugin files now install. We shouldn't have needed this update. Some mod authors don't pack their files properly and dump hundreds of loose pictures and models into your plugins folder. One mod we checked has 1 DLL and 299 loose files. Those files belong inside the DLL or in an asset bundle. Mod authors: please pack your files.
